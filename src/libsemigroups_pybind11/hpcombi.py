@@ -16,6 +16,7 @@ __all__ = ["LIBSEMIGROUPS_HPCOMBI_ENABLED"]
 
 if LIBSEMIGROUPS_HPCOMBI_ENABLED:
     from _libsemigroups_pybind11 import (  # pylint: disable=no-name-in-module
+        hpcombi_BMat8 as BMat8,
         hpcombi_Perm16 as Perm16,
         hpcombi_PPerm16 as PPerm16,
         hpcombi_PTransf16 as PTransf16,
@@ -26,6 +27,8 @@ if LIBSEMIGROUPS_HPCOMBI_ENABLED:
     # The following fools sphinx into thinking that Vect16 etc are not
     # aliases.
 
+    BMat8.__module__ = __name__
+    BMat8.__name__ = "BMat8"
     Perm16.__module__ = __name__
     Perm16.__name__ = "Perm16"
     PPerm16.__module__ = __name__
@@ -37,4 +40,4 @@ if LIBSEMIGROUPS_HPCOMBI_ENABLED:
     Vect16.__module__ = __name__
     Vect16.__name__ = "Vect16"
 
-    __all__ += ["Perm16", "PPerm16", "PTransf16", "Transf16", "Vect16"]
+    __all__ += ["BMat8", "Perm16", "PPerm16", "PTransf16", "Transf16", "Vect16"]

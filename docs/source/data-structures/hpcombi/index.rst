@@ -39,6 +39,7 @@ Classes
 .. toctree::
     :maxdepth: 1
 
+    bmat8 
     perm16
     pperm16
     ptransf16

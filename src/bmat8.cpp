@@ -297,6 +297,9 @@ main diagonal equal to ``1`` and every other value equal to ``0``.
 :returns: A :any:`BMat8`.
 :rtype: BMat8
 
+:raises TypeError: if *dim* is negative.
+:raises LibsemigroupsError: if *dim* is greater than ``8``.
+
 :complexity: Constant.
 
 .. doctest::
@@ -325,6 +328,9 @@ This function returns a :any:`BMat8` chosen at random, where only the top-left
 
 :returns: A :any:`BMat8`.
 :rtype: BMat8
+
+:raises TypeError: if *dim* is negative.
+:raises LibsemigroupsError: if *dim* is ``0`` or greater than ``8``.
 )pbdoc");
 
     m.def("bmat8_transpose",
@@ -446,7 +452,7 @@ Returns the number of non-zero columns in a :any:`BMat8`.
 
 :any:`BMat8` objects do not know their "dimension" - in effect they are all of
 dimension 8. However, this function can be used to obtain the number of
-non-zero rows of a :any:`BMat8`.
+non-zero columns of a :any:`BMat8`.
 
 :param x: the matrix.
 :type x: BMat8
@@ -522,9 +528,8 @@ Returns the size of the column space of a :any:`BMat8`.
 :sig=(x: BMat8) -> int:
 Returns the minimum dimension of a :any:`BMat8`.
 
-This function returns the maximal *n* such that row *n* or column *n* in
-the boolean matrix *x* contains a ``1``. Equivalent to the maximum of
-:any:`number_of_rows` and :any:`number_of_cols`.
+This function returns the smallest *n* such that the top left *n* by *n* block
+of *x* contains every ``1``. It returns ``0`` for the zero matrix.
 
 :param x: the matrix.
 :type x: BMat8
@@ -537,9 +542,13 @@ the boolean matrix *x* contains a ``1``. Equivalent to the maximum of
 .. doctest::
 
    >>> from libsemigroups_pybind11 import BMat8, bmat8
-   >>> x = BMat8([[0, 1], [1, 0]])
+   >>> x = BMat8([[0, 0, 1], [0, 0, 0], [0, 0, 0]])
+   >>> bmat8.number_of_rows(x), bmat8.number_of_cols(x)
+   (1, 1)
    >>> bmat8.minimum_dim(x)
-   2
+   3
+   >>> bmat8.minimum_dim(BMat8(0))
+   0
 )pbdoc");
 
     m.def(

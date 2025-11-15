@@ -17,7 +17,7 @@ import pytest
 from libsemigroups_pybind11 import LIBSEMIGROUPS_HPCOMBI_ENABLED, LibsemigroupsError
 
 if LIBSEMIGROUPS_HPCOMBI_ENABLED:
-    from libsemigroups_pybind11.hpcombi import Perm16, PPerm16, PTransf16, Transf16, Vect16
+    from libsemigroups_pybind11.hpcombi import BMat8, Perm16, PPerm16, PTransf16, Transf16, Vect16
 
     ########################################################################
     # Vect16
@@ -577,3 +577,244 @@ if LIBSEMIGROUPS_HPCOMBI_ENABLED:
     def test_hpcombi_pperm16_mul_return_type():
         x = PPerm16([1, 0, 2])
         assert isinstance(x * x, PPerm16)
+
+    ########################################################################
+    # BMat8
+    ########################################################################
+
+    def test_hpcombi_bmat8_init_from_rows():
+        assert BMat8([[1]]) == BMat8(1 << 63)
+        assert BMat8([[1, 1], [0, 1]]) == BMat8(0xC040000000000000)
+        assert BMat8([[1] * 8] * 8) == BMat8(2**64 - 1)
+
+    @pytest.mark.parametrize("rows", [[], [[0] * 9] * 9, [[0, 1]], [[0, 1], [1]]])
+    def test_hpcombi_bmat8_invalid_rows(rows):
+        with pytest.raises(LibsemigroupsError):
+            BMat8(rows)
+
+    def test_hpcombi_bmat8_add():
+        x = BMat8([[1, 0], [1, 0]])
+        y = BMat8([[1, 1], [0, 0]])
+        expected = BMat8([[1, 1], [1, 0]])
+        assert x + y == (x | y) == expected
+        assert x == BMat8([[1, 0], [1, 0]])
+        alias = x
+        x += y
+        assert x is alias
+        assert x == expected
+        assert y == BMat8([[1, 1], [0, 0]])
+        x += x
+        assert x == expected
+
+    def test_hpcombi_bmat8_col_permuted():
+        x = BMat8([[1, 0, 0], [0, 0, 1], [1, 1, 0]])
+        p = Perm16([1, 2, 0])
+        assert x.col_permuted(p) == x * BMat8.col_permutation_matrix(p)
+        with pytest.raises(LibsemigroupsError):
+            x.col_permuted(Perm16.elementary_transposition(7))
+
+    def test_hpcombi_bmat8_col_space_basis():
+        x = BMat8([[1, 0, 1], [0, 1, 0], [1, 1, 1]])
+        assert x.col_space_basis() == BMat8([[1, 0, 0], [0, 1, 0], [1, 1, 0]])
+        assert x.col_space_basis() == x.transpose().row_space_basis().transpose()
+
+    @pytest.mark.parametrize("bitset", [BMat8.col_space_bitset, BMat8.col_space_bitset_ref])
+    def test_hpcombi_bmat8_col_space_bitset(bitset):
+        x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+        assert bitset(BMat8(0)) == 1
+        assert bitset(x) == sum(1 << i for i in (0, 64, 160, 224))
+        assert bitset(x) == x.transpose().row_space_bitset()
+        assert bitset(BMat8.one()) == (1 << 256) - 1
+
+    @pytest.mark.parametrize(
+        "included",
+        [BMat8.col_space_included, BMat8.col_space_included_bitset, BMat8.col_space_included_ref],
+    )
+    def test_hpcombi_bmat8_col_space_included(included):
+        x = BMat8([[1, 0], [1, 0]])
+        y = BMat8.one(2)
+        assert included(x, y)
+        assert not included(y, x)
+        assert included(x, x)
+        assert included(BMat8(0), x)
+        assert included(x, other=BMat8([[0, 1], [0, 1]]))
+
+    def test_hpcombi_bmat8_col_space_included2():
+        x = BMat8([[1, 0], [1, 0]])
+        y = BMat8([[0, 1], [0, 1]])
+        u, v = x.transpose(), y.transpose()
+        original = tuple(copy(m) for m in (x, y, u, v))
+        assert BMat8.col_space_included2(x, y, u, v) == (True, False)
+        assert (x, y, u, v) == original
+        assert BMat8.col_space_included2(a1=u, b1=v, a2=x, b2=y) == (False, True)
+
+    def test_hpcombi_bmat8_col_space_mask():
+        x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+        vects = Vect16([0, 1, 64, 128, 160, 192, 224, 255] * 2)
+        assert x.col_space_mask(vects) == Vect16([255, 0, 255, 0, 255, 0, 255, 0] * 2)
+
+    @pytest.mark.parametrize(
+        "size",
+        [
+            BMat8.col_space_size,
+            BMat8.col_space_size_bitset,
+            BMat8.col_space_size_incl,
+            BMat8.col_space_size_incl1,
+            BMat8.col_space_size_ref,
+        ],
+    )
+    def test_hpcombi_bmat8_col_space_size(size):
+        assert size(BMat8(0)) == 1
+        x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+        assert size(x) == 6
+        assert size(x) == x.transpose().row_space_size()
+        assert size(BMat8.one()) == 256
+
+    def test_hpcombi_bmat8_cols_as_ints():
+        x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+        assert x.cols_as_ints() == [160, 64, 0, 0, 0, 0, 0, 0]
+        assert x.cols() == x.transpose().rows()
+        assert BMat8(x.cols()) == x.transpose()
+
+    @pytest.mark.parametrize("a, b", [(1, 1), (1, 2), (2, 1)])
+    def test_hpcombi_bmat8_comparisons(a, b):
+        x, y = BMat8(a), BMat8(b)
+        assert (x <= y) == (a <= b)
+        assert (x >= y) == (a >= b)
+
+    def test_hpcombi_bmat8_minimum_dim():
+        assert BMat8(0).minimum_dim() == 0
+        for i in range(8):
+            for j in range(8):
+                x = BMat8(0)
+                x[i, j] = True
+                assert x.minimum_dim() == max(i, j) + 1
+
+    @pytest.mark.parametrize("multiply", [BMat8.mult_naive, BMat8.mult_naive_array])
+    def test_hpcombi_bmat8_mult_naive(multiply):
+        x = BMat8([[1, 1], [0, 1]])
+        y = BMat8([[1, 1], [1, 0]])
+        assert multiply(x, y) == x * y
+        assert multiply(y, x) == y * x
+
+    @pytest.mark.parametrize("scalar", [False, True, 0, 1])
+    def test_hpcombi_bmat8_mult_scalar(scalar):
+        x = BMat8(42)
+        left, right = scalar * x, x * scalar
+        assert left == right == BMat8(42 if scalar else 0)
+        assert left is not x and right is not x
+        assert x == BMat8(42)
+
+    def test_hpcombi_bmat8_mult_transpose():
+        x = BMat8([[1, 1], [0, 1]])
+        y = BMat8([[1, 1], [0, 0]])
+        assert x.mult_transpose(y) == BMat8([[1, 0], [1, 0]])
+        assert x.mult_transpose(that=y) == x * y.transpose()
+
+    def test_hpcombi_bmat8_number_of_cols():
+        assert BMat8(0).number_of_cols() == 0
+        assert BMat8([[1, 0, 1], [0, 0, 0], [0, 0, 0]]).number_of_cols() == 2
+        assert BMat8.one().number_of_cols() == 8
+
+    def test_hpcombi_bmat8_number_of_rows():
+        assert BMat8(0).number_of_rows() == 0
+        assert BMat8([[1, 0, 1], [0, 0, 0], [1, 0, 1]]).number_of_rows() == 2
+        assert BMat8.one().number_of_rows() == 8
+
+    @pytest.mark.parametrize(
+        "action", [BMat8.right_perm_action_on_basis, BMat8.right_perm_action_on_basis_ref]
+    )
+    def test_hpcombi_bmat8_right_perm_action_on_basis(action):
+        x = BMat8.one(3)
+        y = x.row_permuted(Perm16([1, 2, 0]))
+        p = action(x, y)
+        assert p == Perm16([2, 0, 1])
+        assert (x * y).row_permuted(p) == x
+        with pytest.raises(LibsemigroupsError):
+            action(x, BMat8(0))
+
+    def test_hpcombi_bmat8_row_permuted():
+        x = BMat8([[1, 0, 0], [0, 0, 1], [1, 1, 0]])
+        p = Perm16([1, 2, 0])
+        assert x.row_permuted(p) == BMat8.row_permutation_matrix(p) * x
+        with pytest.raises(LibsemigroupsError):
+            x.row_permuted(Perm16.elementary_transposition(7))
+
+    def test_hpcombi_bmat8_row_space_basis():
+        x = BMat8([[1, 0, 1], [0, 1, 0], [1, 1, 1]])
+        basis = x.row_space_basis()
+        assert basis == BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+        assert basis.row_space_basis() == basis
+
+    @pytest.mark.parametrize("bitset", [BMat8.row_space_bitset, BMat8.row_space_bitset_ref])
+    def test_hpcombi_bmat8_row_space_bitset(bitset):
+        assert bitset(BMat8(0)) == 1
+        assert bitset(BMat8.one(2)) == sum(1 << i for i in (0, 64, 128, 192))
+        assert bitset(BMat8.one()) == (1 << 256) - 1
+
+    @pytest.mark.parametrize(
+        "included",
+        [BMat8.row_space_included, BMat8.row_space_included_bitset, BMat8.row_space_included_ref],
+    )
+    def test_hpcombi_bmat8_row_space_included(included):
+        x = BMat8([[1, 1], [0, 0]])
+        y = BMat8.one(2)
+        assert included(x, y)
+        assert not included(y, x)
+        assert included(x, x)
+        assert included(BMat8(0), x)
+
+    def test_hpcombi_bmat8_row_space_mask():
+        x = BMat8.one(2)
+        vects = Vect16([0, 1, 64, 128, 192, 255, 2, 3] * 2)
+        assert x.row_space_mask(vects) == Vect16([255, 0, 255, 255, 255, 0, 0, 0] * 2)
+
+    @pytest.mark.parametrize(
+        "size",
+        [
+            BMat8.row_space_size,
+            BMat8.row_space_size_bitset,
+            BMat8.row_space_size_incl,
+            BMat8.row_space_size_incl1,
+            BMat8.row_space_size_ref,
+        ],
+    )
+    def test_hpcombi_bmat8_row_space_size(size):
+        assert size(BMat8(0)) == 1
+        assert size(BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])) == 6
+        assert size(BMat8.one()) == 256
+
+    def test_hpcombi_bmat8_rows_as_ints():
+        x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+        assert x.rows_as_ints() == [160, 64, 0, 0, 0, 0, 0, 0]
+        assert BMat8(x.rows()) == x
+
+    def test_hpcombi_bmat8_swap():
+        x, y = BMat8(0), BMat8.one(2)
+        assert x.swap(y) is None
+        assert x == BMat8.one(2)
+        assert y == BMat8(0)
+
+    @pytest.mark.parametrize(
+        "transpose",
+        [BMat8.transpose, BMat8.transpose_mask, BMat8.transpose_maskd, BMat8.transpose_naive],
+    )
+    def test_hpcombi_bmat8_transpose(transpose):
+        for i in range(8):
+            for j in range(8):
+                x = BMat8(0)
+                x[i, j] = True
+                expected = BMat8(0)
+                expected[j, i] = True
+                y = transpose(x)
+                assert isinstance(y, BMat8)
+                assert y == expected
+                assert y is not x
+                assert transpose(y) == x
+
+    def test_hpcombi_bmat8_transpose2():
+        x = BMat8([[0, 1], [0, 1]])
+        y = BMat8([[1, 1], [0, 0]])
+        expected = x.transpose(), y.transpose()
+        assert BMat8.transpose2(x, y) is None
+        assert (x, y) == expected

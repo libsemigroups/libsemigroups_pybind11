@@ -16,13 +16,17 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include <libsemigroups/config.hpp>  // for LIBSEMIGROUPS_HPCOMBI_ENABLED
+
+#ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+
 // C++ stl headers....
+#include <array>   // for array
 #include <memory>  // for make_unique
 
 // libsemigroups headers
+#include <libsemigroups/bmat8.hpp>
 #include <libsemigroups/hpcombi.hpp>
-
-#ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
 
 // pybind11....
 #include <pybind11/operators.h>
@@ -2428,16 +2432,1905 @@ This function returns a newly constructed :any:`PPerm16` with the same image as
    True
 )pbdoc");
     }  // init_hpcombi_pperm16
+
+    ////////////////////////////////////////////////////////////////////////
+    // BMat8
+    ////////////////////////////////////////////////////////////////////////
+
+    Perm16 checked_basis_permutation(BMat8 const&  self,
+                                     BMat8 const&  other,
+                                     Perm16 const& p) {
+      if (!p.validate(8) || (self * other).row_permuted(p) != self) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "right multiplication must permute the basis rows");
+      }
+      return p;
+    }
+
+    void init_hpcombi_bmat8(py::module& m) {
+      py::class_<HPCombi::BMat8> thing(m,
+                                       "hpcombi_BMat8",
+                                       R"pbdoc(
+Boolean matrices of dimension up to 8×8, stored as a single 64-bit integer.
+
+The methods for these small matrices over the boolean semiring are more
+optimised than the generic methods for boolean matrices. Note that all
+:any:`hpcombi.BMat8` are represented internally as an 8×8 matrix; any entries not
+defined by the user are taken to be ``0``. This does not affect the results of
+any calculation.
+
+Note that the :any:`hpcombi.BMat8` is very similar to
+:any:`libsemigroups_pybind11.BMat8` but the former uses SIMD instructions while
+the latter uses bit-twiddling hacks. It is likely that :any:`hpcombi.BMat8`
+objects have superior performance.
+
+Addition is entrywise OR. Both ``x + y`` and ``x | y`` return a new matrix,
+while ``x += y`` updates *x* in place.
+
+Multiplication on either side by ``True`` or ``1`` returns a copy of the
+matrix. Multiplication by ``False`` or ``0`` returns the zero matrix.
+Matrices are ordered by their integer representations (see
+:meth:`BMat8.to_int`).
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 1], [1, 0]])
+   >>> x[1, 1] = 1
+   >>> x
+   hpcombi.BMat8([[0, 1],
+                  [1, 1]])
+   >>> x[0, 1]
+   True
+   >>> x[1, 1]
+   True
+   >>> x * x
+   hpcombi.BMat8([[1, 1],
+                  [1, 1]])
+   >>> x < x * x
+   True
+   >>> x *= x
+   >>> x
+   hpcombi.BMat8([[1, 1],
+                  [1, 1]])
+   >>> x.to_int()
+   13889101250810609664
+   >>> bin(x.to_int())
+   '0b1100000011000000000000000000000000000000000000000000000000000000'
+   >>> x == BMat8([[1, 1, 0], [1, 1, 0], [0, 0, 0]]) # All BMat8's are really 8x8!
+   True
+   >>> y = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> y[0]  # The first row
+   [True, False, True, False, False, False, False, False]
+   >>> x + y
+   hpcombi.BMat8([[1, 1, 1],
+                  [1, 1, 0],
+                  [0, 0, 0]])
+   >>> x + y == (x | y)
+   True
+   >>> x += y
+   >>> x
+   hpcombi.BMat8([[1, 1, 1],
+                  [1, 1, 0],
+                  [0, 0, 0]])
+   >>> 1 * x == x
+   True
+   >>> x * 0
+   hpcombi.BMat8(0)
+   >>> x * 0 <= x <= 1 * x
+   True
+
+You can use :any:`hpcombi.BMat8` generators with :any:`FroidurePin` and
+:any:`Konieczny`. For :any:`LeftAction` and :any:`RightAction`, use
+:any:`hpcombi.BMat8` for both the generators and the seeds.
+:any:`ImageLeftAction` computes a basis for the column space of the product
+``x * pt``, and :any:`ImageRightAction` computes a basis for the row space
+of ``pt * x``.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import FroidurePin, Konieczny
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 1], [0, 0]])
+   >>> FroidurePin([x]).size()
+   2
+   >>> Konieczny([x]).size()
+   2
+)pbdoc");
+
+      ////////////////////////////////////////////////////////////////////////
+      // Special methods
+      ////////////////////////////////////////////////////////////////////////
+
+      thing.def("__copy__", [](BMat8 const& self) { return BMat8(self); });
+
+      thing.def(
+          "__getitem__",
+          [](BMat8 const& x, std::pair<size_t, size_t> tup) {
+            libsemigroups::BMat8().at(tup.first, tup.second);
+            return x(tup.first, tup.second);
+          },
+          py::is_operator());
+
+      thing.def(
+          "__getitem__",
+          [](BMat8 const& x, size_t r) {
+            if (r >= 8) {
+              LIBSEMIGROUPS_EXCEPTION(
+                  "the 1st argument (row index) must be < 8, found {}", r);
+            }
+            return x.to_array().at(r);
+          },
+          py::is_operator());
+
+      thing.def(
+          "__hash__",
+          [](BMat8 const& x) { return std::hash<BMat8>{}(x); },
+          py::is_operator());
+
+      thing.def("__len__", [](BMat8 const& x) { return 8; });
+
+      thing.def(
+          "__setitem__",
+          [](BMat8& x, std::pair<size_t, size_t> tup, bool val) {
+            libsemigroups::BMat8().at(tup.first, tup.second);
+            x.set(tup.first, tup.second, val);
+          },
+          py::is_operator());
+
+      thing.def("__repr__", [](BMat8 const& thing) {
+        return libsemigroups::detail::to_human_readable_repr(
+            thing, "hpcombi.BMat8", "[]");
+      });
+
+      ////////////////////////////////////////////////////////////////////////
+      // Operators
+      ////////////////////////////////////////////////////////////////////////
+
+      thing.def(py::self == py::self);
+      thing.def(py::self != py::self);
+      thing.def(py::self < py::self);
+      thing.def(py::self > py::self);
+      thing.def(
+          "__le__",
+          [](BMat8 const& self, BMat8 const& other) { return !(self > other); },
+          py::is_operator());
+      thing.def(
+          "__ge__",
+          [](BMat8 const& self, BMat8 const& other) { return !(self < other); },
+          py::is_operator());
+
+      thing.def(py::self * py::self);
+      auto scalar_product = [](BMat8 const& self, bool scalar) {
+        return scalar ? self : BMat8(0);
+      };
+      thing.def("__mul__", scalar_product, py::is_operator());
+      thing.def("__rmul__", scalar_product, py::is_operator());
+
+      thing.def(py::self | py::self);
+
+      // Addition over the boolean semiring is entrywise OR.
+      thing.def("__add__",
+                py::overload_cast<BMat8 const&>(&BMat8::operator|, py::const_),
+                py::is_operator());
+      thing.def(
+          "__iadd__",
+          [](BMat8& self, BMat8 const& other) -> BMat8& {
+            self = self | other;
+            return self;
+          },
+          py::return_value_policy::reference_internal,
+          py::is_operator());
+
+      // TODO implement is_regular_element (it's the only thing missing from
+      // HpCombi::BMat8 that's present in BMat8)
+
+      ////////////////////////////////////////////////////////////////////////
+      // Static methods
+      ////////////////////////////////////////////////////////////////////////
+
+      thing.def_static("col_permutation_matrix",
+                       &HPCombi::BMat8::col_permutation_matrix,
+                       py::arg("p"),
+                       R"pbdoc(
+:sig=(p: hpcombi.Perm16) -> hpcombi.BMat8:
+
+Returns the matrix associated to the permutation *p* by columns.
+
+This is the transpose of the matrix returned by
+:meth:`BMat8.row_permutation_matrix` for the same *p*.
+
+:param p: a permutation fixing the values in :math:`\{8,\ldots, 15\}`.
+:type p: hpcombi.Perm16
+
+:returns: The matrix whose column ``i`` has its only ``1`` in row ``p[i]``.
+:rtype: hpcombi.BMat8
+
+.. warning::
+   This method does not check that *p* fixes the values in
+   :math:`\{8,\ldots, 15\}`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> BMat8.col_permutation_matrix(Perm16([1, 2, 0]))
+   hpcombi.BMat8([[0, 0, 1, 0, 0, 0, 0, 0],
+                  [1, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 1, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 1, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 1, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 1, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 1, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 1]])
+)pbdoc");
+
+      thing.def_static(
+          "col_space_included2",
+          [](BMat8 a1, BMat8 b1, BMat8 a2, BMat8 b2) {
+            BMat8::transpose2(a1, a2);
+            BMat8::transpose2(b1, b2);
+            return BMat8::row_space_included2(a1, b1, a2, b2);
+          },
+          py::arg("a1"),
+          py::arg("b1"),
+          py::arg("a2"),
+          py::arg("b2"),
+          R"pbdoc(
+:sig=(a1: hpcombi.BMat8, b1: hpcombi.BMat8, a2: hpcombi.BMat8, b2: hpcombi.BMat8) -> tuple[bool, bool]:
+
+Tests two pairs of matrices for column space inclusion in parallel.
+
+The column space of a boolean matrix consists of all columns obtained by
+taking the entrywise OR of a subset of its columns. The empty subset gives
+the zero column.
+
+:param a1: the matrix on the left of the first inclusion.
+:type a1: hpcombi.BMat8
+
+:param b1: the matrix on the right of the first inclusion.
+:type b1: hpcombi.BMat8
+
+:param a2: the matrix on the left of the second inclusion.
+:type a2: hpcombi.BMat8
+
+:param b2: the matrix on the right of the second inclusion.
+:type b2: hpcombi.BMat8
+
+:returns:
+  A pair of booleans. The first is ``True`` if and only if the column space of
+  *a1* is contained in that of *b1*. The second is ``True`` if and only if
+  the column space of *a2* is contained in that of *b2*.
+:rtype: tuple[bool, bool]
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_included` and
+   :meth:`BMat8.row_space_included2`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0], [1, 0]])
+   >>> y = BMat8.one(2)
+   >>> BMat8.col_space_included2(x, y, y, x)
+   (True, False)
+)pbdoc");
+
+      thing.def_static(
+          "one",
+          [](size_t dim) {
+            // The first line here is what throws if dim is too big :-)
+            libsemigroups::bmat8::one<BMat8>(dim);
+            return HPCombi::BMat8::one(dim);
+          },
+          py::arg("dim") = 8,
+          R"pbdoc(
+:sig=(dim: int = 8) -> hpcombi.BMat8:
+
+Returns the identity :any:`hpcombi.BMat8` of a given dimension.
+
+This method returns the :any:`hpcombi.BMat8` with the first *dim* entries on
+the main diagonal equal to ``1`` and all other entries equal to ``0``.
+
+:param dim: the dimension of the identity, from ``1`` to ``8`` (default ``8``).
+:type dim: int
+
+:returns: The identity matrix of dimension *dim*.
+:rtype: hpcombi.BMat8
+
+:raises TypeError: if *dim* is negative.
+:raises LibsemigroupsError: if *dim* is greater than ``8``.
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> BMat8.one(4)
+   hpcombi.BMat8([[1, 0, 0, 0],
+                  [0, 1, 0, 0],
+                  [0, 0, 1, 0],
+                  [0, 0, 0, 1]])
+)pbdoc");
+
+      thing.def_static(
+          "random",
+          [](size_t dim) {
+            // The first line here is what throws if dim is too big :-)
+            libsemigroups::bmat8::random(dim);
+            return BMat8::random(dim);
+          },
+          py::arg("dim") = 8,
+          R"pbdoc(
+:sig=(dim: int = 8) -> hpcombi.BMat8:
+
+Construct a random :any:`hpcombi.BMat8` of dimension at most *dim*.
+
+This method returns a :any:`hpcombi.BMat8` chosen at random, where only the
+entries in the top-left *dim* by *dim* block can be non-zero.
+
+:param dim: the maximum dimension, from ``1`` to ``8`` (default ``8``).
+:type dim: int
+
+:returns: A random :any:`hpcombi.BMat8`.
+:rtype: hpcombi.BMat8
+
+:raises TypeError: if *dim* is negative.
+:raises LibsemigroupsError: if *dim* is ``0`` or greater than ``8``.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8.random(4)
+   >>> all(x[i, j] == 0 for i in range(8) for j in range(8)
+   ...     if i >= 4 or j >= 4)
+   True
+)pbdoc");
+
+      thing.def_static("row_permutation_matrix",
+                       &HPCombi::BMat8::row_permutation_matrix,
+                       py::arg("p"),
+                       R"pbdoc(
+:sig=(p: hpcombi.Perm16) -> hpcombi.BMat8:
+
+Returns the matrix associated to the permutation *p* by rows.
+
+:param p: a permutation fixing the values in :math:`\{8,\ldots, 15\}`.
+:type p: hpcombi.Perm16
+
+:returns: The matrix whose row ``i`` has its only ``1`` in column ``p[i]``.
+:rtype: hpcombi.BMat8
+
+.. warning: No checks are performed on the validity of the argument *p*.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> BMat8.row_permutation_matrix(Perm16([1, 2, 0]))
+   hpcombi.BMat8([[0, 1, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 1, 0, 0, 0, 0, 0],
+                  [1, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 1, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 1, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 1, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 1, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 1]])
+)pbdoc");
+
+      thing.def_static("row_space_included2",
+                       &HPCombi::BMat8::row_space_included2,
+                       py::arg("a1"),
+                       py::arg("b1"),
+                       py::arg("a2"),
+                       py::arg("b2"),
+                       R"pbdoc(
+:sig=(a1: hpcombi.BMat8, b1: hpcombi.BMat8, a2: hpcombi.BMat8, b2: hpcombi.BMat8) -> tuple[bool, bool]:
+
+Tests two pairs of matrices for row space inclusion in parallel.
+
+The row space of a boolean matrix consists of all rows obtained by taking
+the entrywise OR of a subset of its rows. The empty subset gives the zero
+row.
+
+:param a1: the matrix on the left of the first inclusion.
+:type a1: hpcombi.BMat8
+
+:param b1: the matrix on the right of the first inclusion.
+:type b1: hpcombi.BMat8
+
+:param a2: the matrix on the left of the second inclusion.
+:type a2: hpcombi.BMat8
+
+:param b2: the matrix on the right of the second inclusion.
+:type b2: hpcombi.BMat8
+
+:returns:
+  A pair of booleans. The first is ``True`` if and only if the row space of
+  *a1* is contained in that of *b1*. The second is ``True`` if and only if
+  the row space of *a2* is contained in that of *b2*.
+:rtype: tuple[bool, bool]
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 0]])
+   >>> y = BMat8.one(2)
+   >>> BMat8.row_space_included2(x, y, y, x)
+   (True, False)
+)pbdoc");
+
+      thing.def_static("transpose2",
+                       py::overload_cast<BMat8&, BMat8&>(&BMat8::transpose2),
+                       R"pbdoc(
+:sig=(x: hpcombi.BMat8, y: hpcombi.BMat8) -> None:
+
+Transpose two matrices in place.
+
+This method replaces *x* and *y* by their transposes. It computes both
+transposes in parallel using the technique described on page 15 of
+:cite:`Knuth2008aa`.
+
+:param x: the first boolean matrix to transpose.
+:type x: hpcombi.BMat8
+
+:param y: the second boolean matrix to transpose.
+:type y: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x, y = BMat8([[0, 1], [0, 1]]), BMat8([[1, 1], [0, 0]])
+   >>> BMat8.transpose2(x, y)
+   >>> x
+   hpcombi.BMat8([[0, 0],
+                  [1, 1]])
+   >>> y
+   hpcombi.BMat8([[1, 0],
+                  [1, 0]])
+)pbdoc");
+
+      ////////////////////////////////////////////////////////////////////////
+      // Constructors
+      ////////////////////////////////////////////////////////////////////////
+
+      thing.def(py::init<>(), R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> None:
+
+Default constructor.
+
+The entries of the constructed matrix are unspecified. Use ``BMat8(0)`` to
+construct the zero matrix.
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8()
+)pbdoc");
+
+      thing.def(py::init<uint64_t>(), R"pbdoc(
+:sig=(self: hpcombi.BMat8, val: int) -> None:
+
+Construct from an integer.
+
+This constructor reads the 64 bits of *val* from most to least significant,
+filling each row of the :any:`hpcombi.BMat8` from left to right, starting with
+the top row.
+
+:param val: the integer representation of the matrix.
+:type val: int
+
+:raises TypeError: if *val* is outside the range :math:`[0, 2^{64})`.
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> BMat8(0x4080000000000000) == BMat8([[0, 1], [1, 0]])
+   True
+)pbdoc");
+
+      thing.def(py::init([](std::vector<std::vector<bool>> const& rows) {
+                  // Use the checked constructor. Both types pack bits alike.
+                  return BMat8(libsemigroups::BMat8(rows).to_int());
+                }),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8, rows: list[list[bool]]) -> None:
+
+Construct from a list of rows.
+
+This constructor places the matrix given by *rows* in the top left corner
+of the :any:`hpcombi.BMat8` and fills the remaining entries with zeros.
+
+:param rows: the rows of a square matrix of dimension 1 to 8.
+:type rows: list[list[bool]]
+
+:raises LibsemigroupsError: if *rows* is empty or has more than 8 rows.
+:raises LibsemigroupsError: if any row has a length different from the
+   number of rows.
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 1]])
+   >>> x[0, 1]
+   True
+   >>> x[2, 2]
+   False
+)pbdoc");
+
+      ////////////////////////////////////////////////////////////////////////
+      // Other methods
+      ////////////////////////////////////////////////////////////////////////
+
+      auto row_space_bitset = [](BMat8 const& self) {
+        std::array<epu8, 2> bits;
+        self.row_space_bitset(bits[0], bits[1]);
+        // Each byte covers eight consecutive rows, least significant bit first.
+        py::bytes data(reinterpret_cast<char const*>(bits.data()),
+                       sizeof(bits));
+        return py::int_().attr("from_bytes")(data, "little");
+      };
+
+      auto row_space_bitset_ref = [](BMat8 const& self) {
+        return py::module_::import("builtins")
+            .attr("int")(self.row_space_bitset_ref().to_string(), 2);
+      };
+
+      thing.def(
+          "col_permuted",
+          [](BMat8 const& self, Perm16 const& p) {
+            if (!p.validate(8)) {
+              LIBSEMIGROUPS_EXCEPTION("expected a permutation fixing 8 to 15");
+            }
+            return self.col_permuted(p);
+          },
+          py::arg("p"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, p: hpcombi.Perm16) -> hpcombi.BMat8:
+
+Returns a copy of *self* with its columns permuted by *p*.
+
+The column at position *i* in the result is column ``p[i]`` of *self*.
+
+:param p: a permutation fixing the points 8 to 15.
+:type p: hpcombi.Perm16
+
+:returns: The matrix with permuted columns.
+:rtype: hpcombi.BMat8
+
+:raises LibsemigroupsError: if *p* is not a permutation fixing 8 to 15.
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_permutation_matrix`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> x = BMat8.one(3)
+   >>> x.col_permuted(Perm16([1, 2, 0]))
+   hpcombi.BMat8([[0, 0, 1],
+                  [1, 0, 0],
+                  [0, 1, 0]])
+)pbdoc");
+
+      thing.def("col_space_basis",
+                py::overload_cast<>(&BMat8::col_space_basis, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Find a basis for the column space of a :any:`hpcombi.BMat8`.
+
+This method returns a :any:`hpcombi.BMat8` whose non-zero columns form a basis
+for the column space of *self*. Matrices with the same column space have the
+same column space basis.
+
+:returns: A :any:`hpcombi.BMat8`.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.col_space_basis()
+   hpcombi.BMat8([[1, 0],
+                  [0, 1]])
+)pbdoc");
+
+      thing.def(
+          "col_space_bitset",
+          [row_space_bitset](BMat8 const& self) {
+            return row_space_bitset(self.transpose());
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the column space of *self* as a 256-bit integer.
+
+Bit *i* is set if the column with integer representation *i* belongs to
+the column space of *self*. The top entry of a column is its most
+significant bit. Bit 0 is always set because the zero column belongs to
+every column space.
+
+:returns: The bitset representing the column space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_size_bitset` and
+   :meth:`BMat8.cols_as_ints`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+   >>> bits = x.col_space_bitset()
+   >>> [i for i in range(256) if bits & (1 << i)]
+   [0, 64, 160, 224]
+)pbdoc");
+
+      thing.def(
+          "col_space_bitset_ref",
+          [row_space_bitset_ref](BMat8 const& self) {
+            return row_space_bitset_ref(self.transpose());
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns a bitset by enumerating the column space of *self*.
+
+Bit *i* is set if the column with integer representation *i* belongs to
+the column space of *self*. The top entry of a column is its most
+significant bit. Bit 0 is always set because the zero column belongs to
+every column space.
+
+:returns: The bitset representing the column space of *self*.
+:rtype: int
+
+:complexity: :math:`O(n)` where *n* is the size of the column space.
+
+.. seealso:: :meth:`BMat8.col_space_bitset`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+   >>> bits = x.col_space_bitset_ref()
+   >>> [i for i in range(256) if bits & (1 << i)]
+   [0, 64, 160, 224]
+)pbdoc");
+
+      thing.def(
+          "col_space_included",
+          [](BMat8 const& self, BMat8 const& other) {
+            return self.transpose().row_space_included(other.transpose());
+          },
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests whether the column space of *self* is contained in that of *other*.
+
+This method tests whether each column of *self* can be obtained by taking
+the entrywise OR of a subset of the columns of *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the column space of *self* is contained in that of
+   *other*, and ``False`` otherwise.
+:rtype: bool
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_included`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0], [1, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.col_space_included(y)
+   True
+   >>> y.col_space_included(x)
+   False
+)pbdoc");
+
+      thing.def(
+          "col_space_included_bitset",
+          [](BMat8 const& self, BMat8 const& other) {
+            return self.transpose().row_space_included_bitset(
+                other.transpose());
+          },
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests column space inclusion using bitsets.
+
+This method compares the bitsets returned by :meth:`BMat8.col_space_bitset`
+for *self* and *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the column space of *self* is contained in that of
+   *other*, and ``False`` otherwise.
+:rtype: bool
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_included`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0], [1, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.col_space_included_bitset(y)
+   True
+   >>> y.col_space_included_bitset(x)
+   False
+)pbdoc");
+
+      thing.def(
+          "col_space_included_ref",
+          [](BMat8 const& self, BMat8 const& other) {
+            return self.transpose().row_space_included_ref(other.transpose());
+          },
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests column space inclusion by enumerating both column spaces.
+
+This reference implementation compares the bitsets returned by
+:meth:`BMat8.col_space_bitset_ref` for *self* and *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the column space of *self* is contained in that of
+   *other*, and ``False`` otherwise.
+:rtype: bool
+
+:complexity: :math:`O(m + n)` where *m* and *n* are the column space sizes.
+
+.. seealso:: :meth:`BMat8.col_space_included`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0], [1, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.col_space_included_ref(y)
+   True
+   >>> y.col_space_included_ref(x)
+   False
+)pbdoc");
+
+      thing.def(
+          "col_space_mask",
+          [](BMat8 const& self, Vect16 const& vects) {
+            return Vect16(self.transpose().row_space_mask(vects));
+          },
+          py::arg("vects"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, vects: hpcombi.Vect16) -> hpcombi.Vect16:
+
+Tests 16 columns for membership in the column space of *self*.
+
+Each entry of *vects* encodes one column as an 8-bit integer, with the
+top entry of the column as its most significant bit.
+
+:param vects: the 16 columns to test.
+:type vects: hpcombi.Vect16
+
+:returns: A vector with entry ``255`` at position *i* if ``vects[i]`` is in
+   the column space of *self*, and ``0`` otherwise.
+:rtype: hpcombi.Vect16
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_bitset` and :meth:`BMat8.cols_as_ints`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Vect16
+   >>> x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+   >>> mask = x.col_space_mask(Vect16([0, 1, 64, 128, 160, 224]))
+   >>> [mask[i] for i in range(6)]
+   [255, 0, 255, 0, 255, 255]
+)pbdoc");
+
+      thing.def(
+          "col_space_size",
+          [](BMat8 const& self) { return self.transpose().row_space_size(); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the size of the column space of a :any:`hpcombi.BMat8`.
+
+The column space consists of all distinct columns obtained by taking the
+entrywise OR of a subset of the columns of *self*. The empty subset gives
+the zero column. This method computes the size of the row space of the
+transpose of *self*.
+
+:returns: The size of the column space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_size` and :meth:`BMat8.col_space_basis`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 1], [1, 0]])
+   >>> x.col_space_size()
+   4
+)pbdoc");
+
+      thing.def(
+          "col_space_size_bitset",
+          [](BMat8 const& self) {
+            return self.transpose().row_space_size_bitset();
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the columns in the column space using a bitset.
+
+This method sets one bit for each column in the column space of *self* and
+counts the set bits.
+
+:returns: The size of the column space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_bitset`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.col_space_size_bitset()
+   6
+)pbdoc");
+
+      thing.def(
+          "col_space_size_incl",
+          [](BMat8 const& self) {
+            return self.transpose().row_space_size_incl();
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the columns in the column space by testing inclusion.
+
+For each of the 256 possible columns, this method takes the entrywise OR of
+the columns of *self* contained in it. The candidate belongs to the column
+space if this OR equals the candidate. The method tests 16 candidates at a
+time.
+
+:returns: The size of the column space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_size_incl1`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.col_space_size_incl()
+   6
+)pbdoc");
+
+      thing.def(
+          "col_space_size_incl1",
+          [](BMat8 const& self) {
+            return self.transpose().row_space_size_incl1();
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the columns in the column space by testing inclusion.
+
+This variant of :meth:`BMat8.col_space_size_incl` rotates the input columns
+eight times per batch of 16 candidates, returning them to their original
+order after each batch.
+
+:returns: The size of the column space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.col_space_size`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.col_space_size_incl1()
+   6
+)pbdoc");
+
+      thing.def(
+          "col_space_size_ref",
+          [](BMat8 const& self) {
+            return self.transpose().row_space_size_ref();
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the size of the column space by enumerating its elements.
+
+Starting with a basis for the column space of *self*, this method repeatedly
+takes the entrywise OR with each basis column. It counts each distinct column
+once, including the zero column.
+
+:returns: The size of the column space of *self*.
+:rtype: int
+
+:complexity: :math:`O(n)` where *n* is the size of the column space.
+
+.. seealso:: :meth:`BMat8.col_space_bitset_ref`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.col_space_size_ref()
+   6
+)pbdoc");
+
+      thing.def(
+          "cols",
+          [](BMat8 const& self) { return self.transpose().to_array(); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> list[list[bool]]:
+
+Returns a list of the columns of a :any:`hpcombi.BMat8`.
+
+The returned list contains all 8 columns from left to right. Each column is
+a list of 8 boolean values ordered from top to bottom.
+
+:returns: The list of columns of the boolean matrix *self*.
+:rtype: list[list[bool]]
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.cols_as_ints` and :meth:`BMat8.rows`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+   >>> x.cols()[0]
+   [True, False, True, False, False, False, False, False]
+)pbdoc");
+
+      thing.def(
+          "cols_as_ints",
+          [](BMat8 const& self) { return self.transpose().rows(); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> list[int]:
+
+Returns the columns of *self* as a list of 8 integers.
+
+Each integer encodes one column, with the top entry as its most
+significant bit. The columns are listed from left to right.
+
+:returns: The integer representations of the columns of *self*.
+:rtype: list[int]
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.cols` and :meth:`BMat8.col_space_mask`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 0], [1, 0, 0]])
+   >>> x.cols_as_ints()
+   [160, 64, 0, 0, 0, 0, 0, 0]
+)pbdoc");
+
+      thing.def(
+          "copy",
+          [](BMat8 const& self) { return std::make_unique<BMat8>(self); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Copy a :any:`hpcombi.BMat8`.
+
+:returns: A copy of the argument.
+:rtype: hpcombi.BMat8
+)pbdoc");
+
+      thing.def(
+          "degree", [](BMat8 const& self) { return 8; }, R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the degree of *self*.
+
+This function always returns ``8``.
+
+:returns: The degree of the matrix, ``8``.
+:rtype: int
+)pbdoc");
+
+      thing.def(
+          "minimum_dim",
+          [](BMat8 const& self) {
+            return libsemigroups::detail::minimum_dim(self);
+          },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the minimum dimension of a :any:`hpcombi.BMat8`.
+
+This method returns the smallest *n* such that the top left *n* by *n* block
+of *self* contains every ``1``. It returns ``0`` for the zero matrix.
+
+:returns: The minimum dimension of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 0, 1], [0, 0, 0], [0, 0, 0]])
+   >>> x.number_of_rows(), x.number_of_cols()
+   (1, 1)
+   >>> x.minimum_dim()
+   3
+   >>> BMat8(0).minimum_dim()
+   0
+)pbdoc");
+
+      thing.def("mult_naive",
+                py::overload_cast<BMat8 const&>(&BMat8::mult_naive, py::const_),
+                py::arg("that"),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8, that: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the product of *self* and *that* over the boolean semiring.
+
+This method computes each entry directly by taking the boolean dot product
+of a row of *self* and a column of *that*.
+
+:param that: the right factor.
+:type that: hpcombi.BMat8
+
+:returns: The product of *self* and *that*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.mult_naive_array`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 1]])
+   >>> y = BMat8([[0, 1], [1, 0]])
+   >>> x.mult_naive(y)
+   hpcombi.BMat8([[1, 1],
+                  [1, 0]])
+)pbdoc");
+
+      thing.def(
+          "mult_naive_array",
+          py::overload_cast<BMat8 const&>(&BMat8::mult_naive_array, py::const_),
+          py::arg("that"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, that: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the product of *self* and *that* over the boolean semiring.
+
+This method converts the matrices to arrays before computing the boolean
+dot product of each row of *self* with each column of *that*.
+
+:param that: the right factor.
+:type that: hpcombi.BMat8
+
+:returns: The product of *self* and *that*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.mult_naive`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 1]])
+   >>> y = BMat8([[0, 1], [1, 0]])
+   >>> x.mult_naive_array(y)
+   hpcombi.BMat8([[1, 1],
+                  [1, 0]])
+)pbdoc");
+
+      thing.def(
+          "mult_transpose",
+          py::overload_cast<BMat8 const&>(&BMat8::mult_transpose, py::const_),
+          py::arg("that"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, that: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the product of *self* and the transpose of *that*.
+
+This method computes ``self * that.transpose()`` over the boolean semiring
+without constructing the transpose of *that*.
+
+:param that: the matrix whose transpose is the right factor.
+:type that: hpcombi.BMat8
+
+:returns: The product of *self* and the transpose of *that*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 1]])
+   >>> y = BMat8([[0, 1], [0, 0]])
+   >>> x.mult_transpose(y)
+   hpcombi.BMat8([[1, 0],
+                  [1, 0]])
+   >>> x.mult_transpose(y) == x * y.transpose()
+   True
+)pbdoc");
+
+      thing.def(
+          "number_of_cols",
+          [](BMat8 const& self) { return self.transpose().nr_rows(); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the number of non-zero columns in a :any:`hpcombi.BMat8`.
+
+Every :any:`hpcombi.BMat8` has 8 columns. This method counts the columns of
+*self* that contain at least one ``1``.
+
+:returns: The number of non-zero columns.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.number_of_rows`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.number_of_cols()
+   3
+)pbdoc");
+
+      thing.def("number_of_rows",
+                py::overload_cast<>(&BMat8::nr_rows, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the number of non-zero rows in a :any:`hpcombi.BMat8`.
+
+Every :any:`hpcombi.BMat8` has 8 rows. This method counts the rows of *self*
+that contain at least one ``1``.
+
+:returns: The number of non-zero rows.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.rows` returns all 8 rows, including the zero rows.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.number_of_rows()
+   2
+)pbdoc");
+
+      thing.def(
+          "right_perm_action_on_basis",
+          [](BMat8 const& self, BMat8 const& other) {
+            return checked_basis_permutation(
+                self, other, self.right_perm_action_on_basis(other));
+          },
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> hpcombi.Perm16:
+
+Returns the permutation of the basis rows induced by right multiplication.
+
+Let *self* be a matrix returned by :meth:`BMat8.row_space_basis`. Right
+multiplication by *other* must permute its non-zero rows. The returned
+permutation *p* gives the position of each original row in the product,
+so ``(self * other).row_permuted(p) == self``.
+
+:param other: the matrix acting on the right.
+:type other: hpcombi.BMat8
+
+:returns: The permutation of the basis rows, fixing all remaining points.
+:rtype: hpcombi.Perm16
+
+:raises LibsemigroupsError: if the product does not permute the basis rows.
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.right_perm_action_on_basis_ref`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> x = BMat8.one(3)
+   >>> y = x.row_permuted(Perm16([1, 2, 0]))
+   >>> x.right_perm_action_on_basis(y) == Perm16([2, 0, 1])
+   True
+)pbdoc");
+
+      thing.def(
+          "right_perm_action_on_basis_ref",
+          [](BMat8 const& self, BMat8 const& other) {
+#if defined(HPCOMBI_DEBUG) && !defined(NDEBUG)
+            // HPCombi 1.1.2 asserts that the multiplier itself is the basis.
+            // Use the vector implementation when this assertion would fail.
+            if (other.row_space_basis() != other
+                || (self * other).row_space_basis() != other) {
+              return checked_basis_permutation(
+                  self, other, self.right_perm_action_on_basis(other));
+            }
+#endif
+            return checked_basis_permutation(
+                self, other, self.right_perm_action_on_basis_ref(other));
+          },
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> hpcombi.Perm16:
+
+Computes the permutation of the basis rows by searching for each row.
+
+Let *self* be a matrix returned by :meth:`BMat8.row_space_basis`. Right
+multiplication by *other* must permute its non-zero rows. The returned
+permutation *p* gives the position of each original row in the product,
+so ``(self * other).row_permuted(p) == self``.
+
+:param other: the matrix acting on the right.
+:type other: hpcombi.BMat8
+
+:returns: The permutation of the basis rows, fixing all remaining points.
+:rtype: hpcombi.Perm16
+
+:raises LibsemigroupsError: if the product does not permute the basis rows.
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.right_perm_action_on_basis`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> x = BMat8.one(3)
+   >>> y = x.row_permuted(Perm16([1, 2, 0]))
+   >>> x.right_perm_action_on_basis_ref(y) == Perm16([2, 0, 1])
+   True
+)pbdoc");
+
+      thing.def(
+          "row_permuted",
+          [](BMat8 const& self, Perm16 const& p) {
+            if (!p.validate(8)) {
+              LIBSEMIGROUPS_EXCEPTION("expected a permutation fixing 8 to 15");
+            }
+            return self.row_permuted(p);
+          },
+          py::arg("p"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, p: hpcombi.Perm16) -> hpcombi.BMat8:
+
+Returns a copy of *self* with its rows permuted by *p*.
+
+The row at position *i* in the result is row ``p[i]`` of *self*.
+
+:param p: a permutation fixing the points 8 to 15.
+:type p: hpcombi.Perm16
+
+:returns: The matrix with permuted rows.
+:rtype: hpcombi.BMat8
+
+:raises LibsemigroupsError: if *p* is not a permutation fixing 8 to 15.
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_permutation_matrix`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Perm16
+   >>> x = BMat8.one(3)
+   >>> x.row_permuted(Perm16([1, 2, 0]))
+   hpcombi.BMat8([[0, 1, 0],
+                  [0, 0, 1],
+                  [1, 0, 0]])
+)pbdoc");
+
+      thing.def("row_space_basis",
+                py::overload_cast<>(&BMat8::row_space_basis, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Find a basis for the row space of a :any:`hpcombi.BMat8`.
+
+This method returns a :any:`hpcombi.BMat8` whose non-zero rows form a basis
+for the row space of *self*. Matrices with the same row space have the same
+row space basis.
+
+:returns: A :any:`hpcombi.BMat8`.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [1, 1, 1]])
+   >>> x.row_space_basis()
+   hpcombi.BMat8([[1, 0, 1],
+                  [0, 1, 0],
+                  [0, 0, 0]])
+)pbdoc");
+
+      thing.def("row_space_bitset", row_space_bitset, R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the row space of *self* as a 256-bit integer.
+
+Bit *i* is set if the row with integer representation *i* belongs to
+the row space of *self*. The leftmost entry of a row is its most significant
+bit. Bit 0 is always set because the zero row belongs to every row space.
+
+:returns: The bitset representing the row space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_size_bitset` and :meth:`BMat8.rows_as_ints`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8.one(2)
+   >>> bits = x.row_space_bitset()
+   >>> [i for i in range(256) if bits & (1 << i)]
+   [0, 64, 128, 192]
+)pbdoc");
+
+      thing.def("row_space_bitset_ref", row_space_bitset_ref, R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns a bitset by enumerating the row space of *self*.
+
+Bit *i* is set if the row with integer representation *i* belongs to
+the row space of *self*. The leftmost entry of a row is its most significant
+bit. Bit 0 is always set because the zero row belongs to every row space.
+
+:returns: The bitset representing the row space of *self*.
+:rtype: int
+
+:complexity: :math:`O(n)` where *n* is the size of the row space.
+
+.. seealso:: :meth:`BMat8.row_space_bitset`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8.one(2)
+   >>> bits = x.row_space_bitset_ref()
+   >>> [i for i in range(256) if bits & (1 << i)]
+   [0, 64, 128, 192]
+)pbdoc");
+
+      thing.def(
+          "row_space_included",
+          py::overload_cast<BMat8>(&BMat8::row_space_included, py::const_),
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests whether the row space of *self* is contained in that of *other*.
+
+This method tests whether each row of *self* can be obtained by taking
+the entrywise OR of a subset of the rows of *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the row space of *self* is contained in that of *other*,
+   and ``False`` otherwise.
+:rtype: bool
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_included2`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.row_space_included(y)
+   True
+   >>> y.row_space_included(x)
+   False
+)pbdoc");
+
+      thing.def("row_space_included_bitset",
+                py::overload_cast<BMat8>(&BMat8::row_space_included_bitset,
+                                         py::const_),
+                py::arg("other"),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests row space inclusion using bitsets.
+
+This method compares the bitsets returned by :meth:`BMat8.row_space_bitset`
+for *self* and *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the row space of *self* is contained in that of *other*,
+   and ``False`` otherwise.
+:rtype: bool
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_included`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.row_space_included_bitset(y)
+   True
+   >>> y.row_space_included_bitset(x)
+   False
+)pbdoc");
+
+      thing.def(
+          "row_space_included_ref",
+          py::overload_cast<BMat8>(&BMat8::row_space_included_ref, py::const_),
+          py::arg("other"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, other: hpcombi.BMat8) -> bool:
+
+Tests row space inclusion by enumerating both row spaces.
+
+This reference implementation compares the bitsets returned by
+:meth:`BMat8.row_space_bitset_ref` for *self* and *other*.
+
+:param other: the matrix on the right of the inclusion.
+:type other: hpcombi.BMat8
+
+:returns: ``True`` if the row space of *self* is contained in that of *other*,
+   and ``False`` otherwise.
+:rtype: bool
+
+:complexity: :math:`O(m + n)` where *m* and *n* are the two row space sizes.
+
+.. seealso:: :meth:`BMat8.row_space_included`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 1], [0, 0]])
+   >>> y = BMat8.one(2)
+   >>> x.row_space_included_ref(y)
+   True
+   >>> y.row_space_included_ref(x)
+   False
+)pbdoc");
+
+      thing.def(
+          "row_space_mask",
+          [](BMat8 const& self, Vect16 const& vects) {
+            return Vect16(self.row_space_mask(vects));
+          },
+          py::arg("vects"),
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8, vects: hpcombi.Vect16) -> hpcombi.Vect16:
+
+Tests 16 rows for membership in the row space of *self*.
+
+Each entry of *vects* encodes one row as an 8-bit integer, with the
+leftmost entry of the row as its most significant bit.
+
+:param vects: the 16 rows to test.
+:type vects: hpcombi.Vect16
+
+:returns: A vector with entry ``255`` at position *i* if ``vects[i]`` is in
+   the row space of *self*, and ``0`` otherwise.
+:rtype: hpcombi.Vect16
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_bitset` and :meth:`BMat8.rows_as_ints`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8, Vect16
+   >>> x = BMat8.one(2)
+   >>> mask = x.row_space_mask(Vect16([0, 1, 64, 128, 192]))
+   >>> [mask[i] for i in range(5)]
+   [255, 0, 255, 255, 255]
+)pbdoc");
+
+      thing.def("row_space_size",
+                py::overload_cast<>(&BMat8::row_space_size, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the size of the row space of a :any:`hpcombi.BMat8`.
+
+The row space consists of all distinct rows obtained by taking the entrywise
+OR of a subset of the rows of *self*. The empty subset gives the zero row.
+This method calls :meth:`BMat8.row_space_size_incl`.
+
+:returns: The size of the row space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_basis`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.row_space_size()
+   6
+)pbdoc");
+
+      thing.def("row_space_size_bitset",
+                py::overload_cast<>(&BMat8::row_space_size_bitset, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the rows in the row space using a bitset.
+
+This method sets one bit for each distinct row in the row space of *self*
+and counts the set bits.
+
+:returns: The size of the row space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_bitset`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.row_space_size_bitset()
+   6
+)pbdoc");
+
+      thing.def("row_space_size_incl",
+                py::overload_cast<>(&BMat8::row_space_size_incl, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the rows in the row space by testing inclusion.
+
+For each of the 256 possible rows, this method takes the entrywise OR of
+the rows of *self* contained in it. The candidate belongs to the row space
+if this OR equals the candidate. The method tests 16 candidates at a time.
+
+:returns: The size of the row space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_size_incl1`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.row_space_size_incl()
+   6
+)pbdoc");
+
+      thing.def("row_space_size_incl1",
+                py::overload_cast<>(&BMat8::row_space_size_incl1, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Counts the rows in the row space by testing inclusion.
+
+This variant of :meth:`BMat8.row_space_size_incl` rotates the input rows
+eight times per batch of 16 candidates, returning them to their original
+order after each batch.
+
+:returns: The size of the row space of *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.row_space_size`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.row_space_size_incl1()
+   6
+)pbdoc");
+
+      thing.def("row_space_size_ref",
+                py::overload_cast<>(&BMat8::row_space_size_ref, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the size of the row space by enumerating its elements.
+
+This reference implementation starts with a basis for the row space of *self*
+and repeatedly takes the entrywise OR with each basis row. It counts each
+distinct row once, including the zero row.
+
+:returns: The size of the row space of *self*.
+:rtype: int
+
+:complexity: :math:`O(n)` where *n* is the size of the row space.
+
+.. seealso:: :meth:`BMat8.row_space_bitset_ref`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 0], [0, 1, 1], [0, 1, 0]])
+   >>> x.row_space_size_ref()
+   6
+)pbdoc");
+
+      thing.def(
+          "rows",
+          [](BMat8 const& self) { return self.to_array(); },
+          R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> list[list[bool]]:
+
+Returns a list of the rows of a :any:`hpcombi.BMat8`.
+
+The returned list always contains 8 rows of 8 boolean values, even if *self*
+was constructed with fewer rows.
+
+:returns: The list of rows of the boolean matrix *self*.
+:rtype: list[list[bool]]
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 1], [1, 0]])
+   >>> x.rows()  # doctest: +NORMALIZE_WHITESPACE
+   [[False, True, False, False, False, False, False, False],
+    [True, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False],
+    [False, False, False, False, False, False, False, False]]
+)pbdoc");
+
+      thing.def("rows_as_ints",
+                py::overload_cast<>(&BMat8::rows, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> list[int]:
+
+Returns the rows of *self* as a list of 8 integers.
+
+Each integer encodes one row, with the leftmost entry as its most
+significant bit. The rows are listed from top to bottom.
+
+:returns: The integer representations of the rows of *self*.
+:rtype: list[int]
+
+:complexity: Constant.
+
+.. seealso:: :meth:`BMat8.rows` and :meth:`BMat8.row_space_mask`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.rows_as_ints()
+   [160, 64, 0, 0, 0, 0, 0, 0]
+)pbdoc");
+
+      thing.def("swap",
+                py::overload_cast<BMat8&>(&BMat8::swap),
+                py::arg("that"),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8, that: hpcombi.BMat8) -> None:
+
+Swaps the entries of *self* and *that* in place.
+
+:param that: the matrix to swap with *self*.
+:type that: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x, y = BMat8(0), BMat8.one(2)
+   >>> x.swap(y)
+   >>> x == BMat8.one(2) and y == BMat8(0)
+   True
+)pbdoc");
+
+      thing.def("to_int",
+                &HPCombi::BMat8::to_int,
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> int:
+
+Returns the integer representation of a :any:`hpcombi.BMat8`.
+
+This method interprets the 64 entries of *self* as the bits of a non-negative
+integer, reading each row from left to right and the rows from top to bottom.
+The top left entry is the most significant bit.
+
+:returns: The integer value of the matrix.
+:rtype: int
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[0, 1], [1, 0]])
+   >>> x.to_int()
+   4647714815446351872
+   >>> bin(x.to_int())
+   '0b100000010000000000000000000000000000000000000000000000000000000'
+)pbdoc");
+
+      thing.def("transpose",
+                py::overload_cast<>(&BMat8::transpose, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the transpose of a :any:`hpcombi.BMat8`.
+
+This method returns the transpose of *self* using the technique described
+on page 15 of :cite:`Knuth2008aa`.
+
+:returns: The transpose of *self*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.transpose()
+   hpcombi.BMat8([[1, 0, 0],
+                  [0, 1, 0],
+                  [1, 0, 0]])
+)pbdoc");
+
+      thing.def("transpose_mask",
+                py::overload_cast<>(&BMat8::transpose_mask, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the transpose of a :any:`hpcombi.BMat8` using ``movemask``.
+
+This method extracts two columns at a time using the ``movemask`` instruction.
+It shifts each byte by two bits before extracting the next pair.
+
+:returns: The transpose of *self*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.transpose_mask()
+   hpcombi.BMat8([[1, 0, 0],
+                  [0, 1, 0],
+                  [1, 0, 0]])
+)pbdoc");
+
+      thing.def("transpose_maskd",
+                py::overload_cast<>(&BMat8::transpose_maskd, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the transpose of a :any:`hpcombi.BMat8` using shifted copies.
+
+This method applies the ``movemask`` instruction to pairs of shifted copies of
+*self*. Each pair gives two rows of the transpose.
+
+:returns: The transpose of *self*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.transpose_maskd()
+   hpcombi.BMat8([[1, 0, 0],
+                  [0, 1, 0],
+                  [1, 0, 0]])
+)pbdoc");
+
+      thing.def("transpose_naive",
+                py::overload_cast<>(&BMat8::transpose_naive, py::const_),
+                R"pbdoc(
+:sig=(self: hpcombi.BMat8) -> hpcombi.BMat8:
+
+Returns the transpose of a :any:`hpcombi.BMat8` one entry at a time.
+
+This method reads the entries of *self* column by column and writes them
+row by row into the result.
+
+:returns: The transpose of *self*.
+:rtype: hpcombi.BMat8
+
+:complexity: Constant.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11.hpcombi import BMat8
+   >>> x = BMat8([[1, 0, 1], [0, 1, 0], [0, 0, 0]])
+   >>> x.transpose_naive()
+   hpcombi.BMat8([[1, 0, 0],
+                  [0, 1, 0],
+                  [1, 0, 0]])
+)pbdoc");
+    }  // init_hpcombi_bmat8
   }    // namespace
 }  // namespace HPCombi
 
 namespace libsemigroups {
   void init_hpcombi(py::module& m) {
+    // The order of the function calls below may be important
     HPCombi::init_hpcombi_vect16(m);
     HPCombi::init_hpcombi_ptransf16(m);
     HPCombi::init_hpcombi_transf16(m);
     HPCombi::init_hpcombi_perm16(m);
     HPCombi::init_hpcombi_pperm16(m);
+
+    HPCombi::init_hpcombi_bmat8(m);
   }
 }  // namespace libsemigroups
-#endif
+#endif  // LIBSEMIGROUPS_HPCOMBI_ENABLED

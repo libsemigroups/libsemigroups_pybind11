@@ -48,9 +48,11 @@ if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
     # Disable pylint which complains if HPCOMBI is not enabled
     # pylint: disable=no-name-in-module
     from _libsemigroups_pybind11 import (
+        KoniecznyHPCombiBMat8 as _KoniecznyHPCombiBMat8,
         KoniecznyHPCombiPPerm16 as _KoniecznyHPCombiPPerm16,
         KoniecznyHPCombiPTransf16 as _KoniecznyHPCombiPTransf16,
         KoniecznyHPCombiTransf16 as _KoniecznyHPCombiTransf16,
+        hpcombi_BMat8 as _HPCombiBMat8,
         hpcombi_PPerm16 as _HPCombiPPerm16,
         hpcombi_PTransf16 as _HPCombiPTransf16,
         hpcombi_Transf16 as _HPCombiTransf16,
@@ -77,6 +79,7 @@ class Konieczny(_CxxWrapper):
         (_Transf4,): _KoniecznyTransf4,
     } | (
         {
+            (_HPCombiBMat8,): _KoniecznyHPCombiBMat8,
             (_HPCombiPPerm16,): _KoniecznyHPCombiPPerm16,
             (_HPCombiPTransf16,): _KoniecznyHPCombiPTransf16,
             (_HPCombiTransf16,): _KoniecznyHPCombiTransf16,

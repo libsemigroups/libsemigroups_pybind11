@@ -175,10 +175,12 @@ if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
     # Disable pylint which complains if HPCOMBI is not enabled
     # pylint: disable=no-name-in-module
     from _libsemigroups_pybind11 import (
+        FroidurePinHPCombiBMat8 as _FroidurePinHPCombiBMat8,
         FroidurePinHPCombiPerm16 as _FroidurePinHPCombiPerm16,
         FroidurePinHPCombiPPerm16 as _FroidurePinHPCombiPPerm16,
         FroidurePinHPCombiPTransf16 as _FroidurePinHPCombiPTransf16,
         FroidurePinHPCombiTransf16 as _FroidurePinHPCombiTransf16,
+        hpcombi_BMat8 as _HPCombiBMat8,
         hpcombi_Perm16 as _HPCombiPerm16,
         hpcombi_PPerm16 as _HPCombiPPerm16,
         hpcombi_PTransf16 as _HPCombiPTransf16,
@@ -259,6 +261,7 @@ class FroidurePin(_CxxWrapper):
         (_KBEWordWtLenLexSet,): _FroidurePinKBEWordWtLenLexSet,
     } | (
         {
+            (_HPCombiBMat8,): _FroidurePinHPCombiBMat8,
             (_HPCombiPTransf16,): _FroidurePinHPCombiPTransf16,
             (_HPCombiTransf16,): _FroidurePinHPCombiTransf16,
             (_HPCombiPerm16,): _FroidurePinHPCombiPerm16,

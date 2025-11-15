@@ -431,6 +431,11 @@ def test_konieczny_return_policy():
 
 if LIBSEMIGROUPS_HPCOMBI_ENABLED:
 
+    def test_konieczny_hpcombi_bmat8():
+        check_case_000(hpcombi.BMat8)
+        check_case_001(hpcombi.BMat8)
+        check_case_003(hpcombi.BMat8)
+
     def test_konieczny_hpcombi_ptranf16():
         S = Konieczny(
             hpcombi.PTransf16([1, 0, 2, 3, 4, 5, 6, 7, 8]),
@@ -466,7 +471,7 @@ def test_froidure_pin_max_plus_trunc():
         BMat([[1, 0], [1, 1]]),
         Matrix(MatrixKind.MaxPlusTrunc, 11, [[1, 0], [0, 1]]),
     ]
-    + ([hpcombi.Transf16([1, 0])] if LIBSEMIGROUPS_HPCOMBI_ENABLED else []),
+    + ([hpcombi.BMat8.one(2), hpcombi.Transf16([1, 0])] if LIBSEMIGROUPS_HPCOMBI_ENABLED else []),
 )
 def test_konieczny_regular_d_class(generator):
     k = Konieczny([generator])

@@ -29,6 +29,7 @@
 // libsemigroups headers
 #include <libsemigroups/action.hpp>
 #include <libsemigroups/bmat8.hpp>
+#include <libsemigroups/hpcombi.hpp>
 #include <libsemigroups/transf.hpp>
 #include <libsemigroups/word-graph.hpp>
 
@@ -561,6 +562,13 @@ The valid values are:
 
     bind_right_action<BMat8, BMat8>(m, "RightActionBMat8BMat8");
     bind_left_action<BMat8, BMat8>(m, "LeftActionBMat8BMat8");
+
+#ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+    bind_right_action<HPCombi::BMat8, HPCombi::BMat8>(
+        m, "RightActionHPCombiBMat8HPCombiBMat8");
+    bind_left_action<HPCombi::BMat8, HPCombi::BMat8>(
+        m, "LeftActionHPCombiBMat8HPCombiBMat8");
+#endif
 
     bind_right_action<PPerm<0, uint8_t>, PPerm<0, uint8_t>>(
         m, "RightActionPPerm1PPerm1");
