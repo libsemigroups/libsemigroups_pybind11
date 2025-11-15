@@ -19,6 +19,7 @@
 // libsemigroups headers
 #include <libsemigroups/adapters.hpp>
 #include <libsemigroups/bmat8.hpp>
+#include <libsemigroups/hpcombi.hpp>
 #include <libsemigroups/transf.hpp>
 
 // pybind11....
@@ -186,6 +187,13 @@ This call operator returns the image of *pt* acted on by *x*.
     // One call to bind is required per list of types
     bind_imagerightaction<BMat8, BMat8>(m, "ImageRightActionBMat8BMat8");
     bind_imageleftaction<BMat8, BMat8>(m, "ImageLeftActionBMat8BMat8");
+
+#ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+    bind_imagerightaction<HPCombi::BMat8, HPCombi::BMat8>(
+        m, "ImageRightActionHPCombiBMat8HPCombiBMat8");
+    bind_imageleftaction<HPCombi::BMat8, HPCombi::BMat8>(
+        m, "ImageLeftActionHPCombiBMat8HPCombiBMat8");
+#endif
 
     bind_imagerightaction<PPerm<0, uint8_t>, PPerm<0, uint8_t>>(
         m, "ImageRightActionPPerm1PPerm1");

@@ -637,6 +637,7 @@ This function returns the element of *fp* obtained by evaluating *w*.
     bind_froidure_pin_stateful<detail::TCE>(m, "TCE");
 
 #ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+    bind_froidure_pin_stateless<HPCombi::BMat8>(m, "HPCombiBMat8");
     bind_froidure_pin_stateless<HPCombi::PPerm16>(m, "HPCombiPPerm16");
     bind_froidure_pin_stateless<HPCombi::PTransf16>(m, "HPCombiPTransf16");
     bind_froidure_pin_stateless<HPCombi::Perm16>(m, "HPCombiPerm16");

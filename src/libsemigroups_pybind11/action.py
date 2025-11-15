@@ -14,6 +14,7 @@ from typing import TypeVar as _TypeVar
 from typing_extensions import Self as _Self
 
 from _libsemigroups_pybind11 import (
+    LIBSEMIGROUPS_HPCOMBI_ENABLED as _LIBSEMIGROUPS_HPCOMBI_ENABLED,
     UNDEFINED as _UNDEFINED,
     BMat8 as _BMat8,
     LeftActionBMat8BMat8 as _LeftActionBMat8BMat8,
@@ -51,6 +52,13 @@ from .detail.cxx_wrapper import (
 )
 from .detail.decorators import copydoc as _copydoc
 
+if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
+    from _libsemigroups_pybind11 import (  # pylint: disable=no-name-in-module
+        LeftActionHPCombiBMat8HPCombiBMat8 as _LeftActionHPCombiBMat8HPCombiBMat8,
+        RightActionHPCombiBMat8HPCombiBMat8 as _RightActionHPCombiBMat8HPCombiBMat8,
+        hpcombi_BMat8 as _HPCombiBMat8,
+    )
+
 ########################################################################
 # Action python class
 ########################################################################
@@ -81,7 +89,24 @@ class Action(_CxxWrapper):
         (_Transf1, list, _ImageLeftAction, _side.left): _LeftActionTransf1List,
         (_Transf2, list, _ImageLeftAction, _side.left): _LeftActionTransf2List,
         (_Transf4, list, _ImageLeftAction, _side.left): _LeftActionTransf4List,
-    }
+    } | (
+        {
+            (
+                _HPCombiBMat8,
+                _HPCombiBMat8,
+                _ImageRightAction,
+                _side.right,
+            ): _RightActionHPCombiBMat8HPCombiBMat8,
+            (
+                _HPCombiBMat8,
+                _HPCombiBMat8,
+                _ImageLeftAction,
+                _side.left,
+            ): _LeftActionHPCombiBMat8HPCombiBMat8,
+        }
+        if _LIBSEMIGROUPS_HPCOMBI_ENABLED
+        else {}
+    )
 
     _cxx_type_to_py_template_params = dict(
         zip(

@@ -14,6 +14,7 @@ from datetime import timedelta
 import pytest
 
 from libsemigroups_pybind11 import (
+    LIBSEMIGROUPS_HPCOMBI_ENABLED,
     UNDEFINED,
     Bipartition,
     BMat8,
@@ -30,6 +31,7 @@ from libsemigroups_pybind11 import (
     Transf,
     congruence_kind,
     froidure_pin,
+    hpcombi,
     presentation,
     to,
 )
@@ -402,8 +404,15 @@ def test_froidure_pin_bmat(checks_for_froidure_pin, checks_for_generators):
         check(FroidurePin(gens))
 
 
-def test_froidure_pin_bmat8(checks_for_froidure_pin, checks_for_generators):
-    gens = [BMat8([[0, 1], [1, 0]]), BMat8([[1, 0], [1, 1]]), BMat8([[1, 0], [0, 0]])]
+@pytest.mark.parametrize(
+    "matrix_type", [BMat8] + ([hpcombi.BMat8] if LIBSEMIGROUPS_HPCOMBI_ENABLED else [])
+)
+def test_froidure_pin_bmat8(matrix_type, checks_for_froidure_pin, checks_for_generators):
+    gens = [
+        matrix_type([[0, 1], [1, 0]]),
+        matrix_type([[1, 0], [1, 1]]),
+        matrix_type([[1, 0], [0, 0]]),
+    ]
     assert FroidurePin(gens).size() == 16
 
     for check in checks_for_generators:

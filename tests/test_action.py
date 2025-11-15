@@ -13,14 +13,18 @@ arising from action.*pp in libsemigroups.
 import pytest
 
 from libsemigroups_pybind11 import (
+    LIBSEMIGROUPS_HPCOMBI_ENABLED,
     Action,
     BMat8,
+    ImageLeftAction,
+    ImageRightAction,
     LeftAction,
     LibsemigroupsError,
     PPerm,
     ReportGuard,
     RightAction,
     Transf,
+    hpcombi,
     side,
 )
 from libsemigroups_pybind11.bmat8 import col_space_basis, row_space_basis
@@ -212,6 +216,27 @@ def test_action_001(right_actions, left_actions):
 
     assert len(cols) == 553
     assert cols != rows
+
+
+if LIBSEMIGROUPS_HPCOMBI_ENABLED:
+
+    @pytest.mark.parametrize(
+        "action_type, image_type, expected",
+        [
+            (LeftAction, ImageLeftAction, hpcombi.BMat8([[1, 0], [1, 0]])),
+            (RightAction, ImageRightAction, hpcombi.BMat8([[1, 1], [0, 0]])),
+        ],
+    )
+    def test_action_hpcombi_bmat8(action_type, image_type, expected):
+        pt = hpcombi.BMat8.one(1)
+        x = hpcombi.BMat8([[1, 1], [1, 1]])
+        image = image_type(point=pt, element=x)
+        assert image(pt, x) == expected
+        assert image(x, x) == expected
+        action = action_type(seeds=[pt], generators=[x])
+        assert action.apply(pt, x) == expected
+        assert list(action) == [pt, expected]
+        assert list(action.generators()) == [x]
 
 
 def test_action_pperm(right_actions):

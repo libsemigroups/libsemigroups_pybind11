@@ -13,6 +13,7 @@ from typing import TypeVar as _TypeVar
 from typing_extensions import Self as _Self
 
 from _libsemigroups_pybind11 import (
+    LIBSEMIGROUPS_HPCOMBI_ENABLED as _LIBSEMIGROUPS_HPCOMBI_ENABLED,
     # TODO(1) Transf
     # TODO(1) other pperms
     BMat8 as _BMat8,
@@ -32,6 +33,13 @@ from .detail.cxx_wrapper import (
     to_py as _to_py,
 )
 from .detail.decorators import copydoc as _copydoc
+
+if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
+    from _libsemigroups_pybind11 import (  # pylint: disable=no-name-in-module
+        ImageLeftActionHPCombiBMat8HPCombiBMat8 as _ImageLeftActionHPCombiBMat8HPCombiBMat8,
+        ImageRightActionHPCombiBMat8HPCombiBMat8 as _ImageRightActionHPCombiBMat8HPCombiBMat8,
+        hpcombi_BMat8 as _HPCombiBMat8,
+    )
 
 ########################################################################
 # The ImageAction protected class
@@ -83,7 +91,11 @@ class ImageRightAction(_ImageAction):
         (_BMat8, _BMat8): _ImageRightActionBMat8BMat8,
         (_PPerm1, _PPerm1): _ImageRightActionPPerm1PPerm1,
         (_PPerm1, list): _ImageRightActionPPerm1List,
-    }
+    } | (
+        {(_HPCombiBMat8, _HPCombiBMat8): _ImageRightActionHPCombiBMat8HPCombiBMat8}
+        if _LIBSEMIGROUPS_HPCOMBI_ENABLED
+        else {}
+    )
 
     _cxx_type_to_py_template_params = dict(
         zip(
@@ -96,7 +108,7 @@ class ImageRightAction(_ImageAction):
     _all_wrapped_cxx_types = {*_py_template_params_to_cxx_type.values()}
 
     @_copydoc(_ImageRightActionPPerm1PPerm1.__call__)
-    def __call__(self: _Self, pt: Point, x: Element) -> Point:
+    def __call__(self: _Self, pt: Point, x: Element) -> Point:  # pylint: disable=arguments-differ
         return _to_py(_to_cxx(self)(_to_cxx(pt), _to_cxx(x)))
 
 
@@ -126,7 +138,11 @@ class ImageLeftAction(_ImageAction):
     _py_template_params_to_cxx_type = {
         (_BMat8, _BMat8): _ImageLeftActionBMat8BMat8,
         (_PPerm1, _PPerm1): _ImageLeftActionPPerm1PPerm1,
-    }
+    } | (
+        {(_HPCombiBMat8, _HPCombiBMat8): _ImageLeftActionHPCombiBMat8HPCombiBMat8}
+        if _LIBSEMIGROUPS_HPCOMBI_ENABLED
+        else {}
+    )
 
     _cxx_type_to_py_template_params = dict(
         zip(
@@ -139,7 +155,7 @@ class ImageLeftAction(_ImageAction):
     _all_wrapped_cxx_types = {*_py_template_params_to_cxx_type.values()}
 
     @_copydoc(_ImageLeftActionPPerm1PPerm1.__call__)
-    def __call__(self: _Self, pt: Point, x: Element) -> Point:
+    def __call__(self: _Self, pt: Point, x: Element) -> Point:  # pylint: disable=arguments-differ
         return _to_py(_to_cxx(self)(_to_cxx(pt), _to_cxx(x)))
 
 

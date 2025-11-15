@@ -23,6 +23,7 @@
 // libsemigroups headers
 #include <libsemigroups/bmat-adapters.hpp>
 #include <libsemigroups/bmat8.hpp>
+#include <libsemigroups/hpcombi.hpp>
 #include <libsemigroups/konieczny.hpp>
 #include <libsemigroups/matrix.hpp>
 #include <libsemigroups/max-plus-trunc-mat.hpp>
@@ -62,6 +63,7 @@ the size, partial order of :math:`\mathscr{D}`-classes, and frames for each
 Currently :any:`Konieczny` supports the following element types:
 
 * :any:`BMat8`
+* :any:`hpcombi.BMat8` when HPCombi is enabled
 * boolean matrices (:any:`MatrixKind.Boolean`)
 * :any:`Transf`
 * :any:`PPerm`
@@ -850,6 +852,7 @@ This class inherits the methods of :any:`Konieczny.DClass`. Use
     bind_konieczny<MaxPlusTruncMat<0, 0, 0, int64_t>>(m, "MaxPlusTruncMat");
 
 #ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+    bind_konieczny<HPCombi::BMat8>(m, "HPCombiBMat8");
     bind_konieczny<HPCombi::PTransf16>(m, "HPCombiPTransf16");
     bind_konieczny<HPCombi::Transf16>(m, "HPCombiTransf16");
     bind_konieczny<HPCombi::PPerm16>(m, "HPCombiPPerm16");
