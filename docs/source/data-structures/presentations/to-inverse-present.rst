@@ -74,11 +74,9 @@ This function raises an exception if ``p.throw_if_bad_alphabet_or_rules()`` does
 
     >>> ip = to(p, rtype=(InversePresentation,))
     >>> ip.alphabet()
-    'abcdef'
+    '\x00\x01\x02\x03\x04\x05'
     >>> ip.inverses()
-    'defabc'
-    >>> ip.rules == p.rules
-    True
+    '\x03\x04\x05\x00\x01\x02'
 
 .. _inverse-presentation-to-inverse-presentation:
 

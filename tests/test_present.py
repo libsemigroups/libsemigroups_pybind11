@@ -480,28 +480,10 @@ def check_add_commutes_rules(W):
     assert p.rules == [W([0, 1, 2, 1]), W([0, 0]), W([0, 1]), W([1, 0])]
 
     presentation.add_commutes_rules(p, W([1, 1]), W([2]))
-    assert p.rules == [
-        W([0, 1, 2, 1]),
-        W([0, 0]),
-        W([0, 1]),
-        W([1, 0]),
-        W([2, 1]),
-        W([1, 2]),
-        W([2, 1]),
-        W([1, 2]),
-    ]
+    assert p.rules == [W([0, 1, 2, 1]), W([0, 0]), W([0, 1]), W([1, 0]), W([2, 1]), W([1, 2])]
 
     presentation.add_commutes_rules(p, W([2]))
-    assert p.rules == [
-        W([0, 1, 2, 1]),
-        W([0, 0]),
-        W([0, 1]),
-        W([1, 0]),
-        W([2, 1]),
-        W([1, 2]),
-        W([2, 1]),
-        W([1, 2]),
-    ]
+    assert p.rules == [W([0, 1, 2, 1]), W([0, 0]), W([0, 1]), W([1, 0]), W([2, 1]), W([1, 2])]
 
     presentation.add_commutes_rules(p, W([2, 0]))
     assert p.rules == [
@@ -509,8 +491,6 @@ def check_add_commutes_rules(W):
         W([0, 0]),
         W([0, 1]),
         W([1, 0]),
-        W([2, 1]),
-        W([1, 2]),
         W([2, 1]),
         W([1, 2]),
         W([2, 0]),
@@ -523,8 +503,6 @@ def check_add_commutes_rules(W):
         W([0, 0]),
         W([0, 1]),
         W([1, 0]),
-        W([2, 1]),
-        W([1, 2]),
         W([2, 1]),
         W([1, 2]),
         W([2, 0]),
@@ -1112,9 +1090,9 @@ def test_helpers_reduce_complements_017():
     assert p.rules == ["bb", "a", "bcb", "a", "abcb", "a", "bbcb", "a"]
     assert p.alphabet() == "abc"
     presentation.normalize_alphabet(p)
-    assert p.letter(0) == "a"
-    assert p.letter(1) == "b"
-    assert p.letter(2) == "c"
+    assert p.letter(0) == chr(0)
+    assert p.letter(1) == chr(1)
+    assert p.letter(2) == chr(2)
 
     p.throw_if_bad_alphabet_or_rules()
 
@@ -1131,9 +1109,9 @@ def test_helpers_normalize_inverse_alphabet():
     p = InversePresentation("xXyY").inverses("XxYy")
     p.rules = ["xyX", "Yx"]
     presentation.normalize_alphabet(p)
-    assert p.alphabet() == "abcd"
-    assert p.rules == ["acb", "da"]
-    assert p.inverses() == "badc"
+    assert p.alphabet() == "\0\1\2\3"
+    assert p.rules == ["\0\2\1", "\3\0"]
+    assert p.inverses() == "\1\0\3\2"
     p.throw_if_bad_alphabet_rules_or_inverses()
 
 
@@ -1176,6 +1154,7 @@ def test_helpers_remove_redundant_generators_022():
     presentation.remove_redundant_generators(p)
     assert p.rules == [[0, 0, 0], [0]]
     p.rules = p.rules + [[1, 1, 1], [0]]
+    p.alphabet_from_rules()
     presentation.remove_redundant_generators(p)
     assert p.rules == [[1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1]]
 
@@ -1363,7 +1342,7 @@ def test_033():
     presentation.add_rule(p, "aaaaaaaab", "aaaaaaaaab")
     assert presentation.is_strongly_compressible(p)
     assert presentation.strongly_compress(p)
-    assert p.rules == ["a", "aa"]
+    assert p.rules == ["\0", "\1\0"]
 
     p.rules = ["adadnadnasnamdnamdna", "akdjskadjksajdaldja"]
     p.alphabet_from_rules()
@@ -1371,7 +1350,10 @@ def test_033():
     assert presentation.is_strongly_compressible(p)
     assert presentation.strongly_compress(p)
     assert presentation.reduce_to_2_generators(p)
-    assert p.rules == ["aaaaaaaaaaaaaaaaaaa", "baaaaaaaaaaaaaaaaa"]
+    assert p.rules == [
+        "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",
+        "\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",
+    ]
 
     # Only works for 1-relation monoids at present
     p.alphabet("ab")
@@ -1385,15 +1367,15 @@ def test_034():
     p = Presentation("ab")
     presentation.add_rule(p, "abaaaabab", "abbabaaaab")
     assert presentation.strongly_compress(p)
-    assert p.rules == ["abccdae", "fgeabccd"]
+    assert p.rules == ["\0\1\2\2\3\0\4", "\5\6\4\0\1\2\2\3"]
 
     q = copy.copy(p)
     assert presentation.reduce_to_2_generators(q)
-    assert q.rules == ["aaaaaaa", "baaaaaaa"]
+    assert q.rules == ["\0\0\0\0\0\0\0", "\1\0\0\0\0\0\0\0"]
 
     q = copy.copy(p)
     assert presentation.reduce_to_2_generators(q, 1)
-    assert q.rules == ["abbbbab", "bbbabbbb"]
+    assert q.rules == ["\0\1\1\1\1\0\1", "\1\1\1\0\1\1\1\1"]
 
 
 def test_035():
@@ -1402,32 +1384,32 @@ def test_035():
     assert presentation.is_strongly_compressible(p)
     assert presentation.strongly_compress(p)
     presentation.reverse(p)
-    assert p.rules == ["cba", "baadbaa"]
+    assert p.rules == ["\2\1\0", "\1\0\0\3\1\0\0"]
 
     q = copy.copy(p)
     assert presentation.reduce_to_2_generators(q)
-    assert q.rules == ["aba", "baaabaa"]
-    assert p.rules == ["cba", "baadbaa"]
+    assert q.rules == ["\0\1\0", "\1\0\0\0\1\0\0"]
+    assert p.rules == ["\2\1\0", "\1\0\0\3\1\0\0"]
 
     q = copy.copy(p)
     assert presentation.reduce_to_2_generators(q, 1)
-    assert q.rules == ["abb", "bbbbbbb"]
+    assert q.rules == ["\0\1\1", "\1\1\1\1\1\1\1"]
 
     with pytest.raises(LibsemigroupsError):
         presentation.reduce_to_2_generators(q, 2)
 
     q = copy.copy(p)
-    presentation.add_rule(q, "aabb", "aaabaaab")
+    presentation.add_rule(q, "\0\0\1\1", "\0\0\0\1\0\0\0\1")
 
     assert not presentation.reduce_to_2_generators(q, 1)
 
-    q.rules = ["aaaaa", "a"]
+    q.rules = ["\0\0\0\0\0", "\0"]
     assert not presentation.reduce_to_2_generators(q)
 
-    q.rules = ["aaaaa", ""]
+    q.rules = ["\0\0\0\0\0", ""]
     assert not presentation.reduce_to_2_generators(q)
 
-    q.rules = ["abcacbabab", ""]
+    q.rules = ["\0\1\2\0\2\1\0\1\0\1", ""]
     assert not presentation.reduce_to_2_generators(q)
 
 
@@ -1436,11 +1418,11 @@ def test_036():
     p.rules = ["aabb", "aaabaab"]
     assert presentation.is_strongly_compressible(p)
     assert presentation.strongly_compress(p)
-    assert p.rules == ["abc", "aabdab"]
+    assert p.rules == ["\0\1\2", "\0\0\1\3\0\1"]
     assert not presentation.reduce_to_2_generators(p)
     presentation.reverse(p)
     assert presentation.reduce_to_2_generators(p)
-    assert p.rules == ["aba", "baabaa"]
+    assert p.rules == ["\0\1\0", "\1\0\0\1\0\0"]
 
 
 def test_inverse_presentation_constructors_037():
