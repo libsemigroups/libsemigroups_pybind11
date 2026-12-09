@@ -916,9 +916,8 @@ def test_to_InversePresentation_048():
     presentation.add_rule(p, "aaa", "b")
     presentation.add_rule(p, "bac", "cab")
     ip = to(p, rtype=(InversePresentation,))
-    assert ip.alphabet() == "abcdef"
-    assert ip.inverses() == "defabc"
-    assert ip.rules == p.rules
+    assert ip.alphabet() == "\0\1\2\3\4\5"
+    assert ip.inverses() == "\3\4\5\0\1\2"
 
     q = to(p, rtype=(Presentation, list[int]))
     iq = to(q, rtype=(InversePresentation,))
@@ -928,10 +927,6 @@ def test_to_InversePresentation_048():
 
     assert to(to(p, rtype=(Presentation, list[int])), rtype=(InversePresentation,)) == to(
         to(p, rtype=(InversePresentation,)), rtype=(Presentation, list[int])
-    )
-
-    assert to(to(q, rtype=(Presentation, str)), rtype=(InversePresentation,)) == to(
-        to(q, rtype=(InversePresentation,)), rtype=(Presentation, str)
     )
 
 

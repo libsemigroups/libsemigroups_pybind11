@@ -706,7 +706,7 @@ the alphabet.
 
 )pbdoc");
       thing.def("init",
-                &Presentation_::init,
+                py::overload_cast<>(&Presentation_::init),
                 R"pbdoc(
 :sig=(self: Presentation) -> Presentation:
 
@@ -1473,7 +1473,8 @@ such that ``!p.in_alphabet(letter(p, i))`` if such a letter exists.
 
 )pbdoc");
       m.def("presentation_greedy_reduce_length",
-            &presentation::greedy_reduce_length<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::greedy_reduce_length<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
@@ -1493,7 +1494,8 @@ word.
   if :any:`longest_subword_reducing_length` or :any:`replace_subword` does.
   )pbdoc");
       m.def("presentation_greedy_reduce_length_and_number_of_gens",
-            &presentation::greedy_reduce_length_and_number_of_gens<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::greedy_reduce_length_and_number_of_gens<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
@@ -1715,7 +1717,7 @@ already normalized, then no changes are made to the presentation.
    >>> p.rules = ["xyX", "Yx"]
    >>> presentation.normalize_alphabet(p)
    >>> p.alphabet(), p.rules, p.inverses()
-   ('abcd', ['acb', 'da'], 'badc')
+   ('\x00\x01\x02\x03', ['\x00\x02\x01', '\x03\x00'], '\x01\x00\x03\x02')
 )pbdoc");
       m.def("presentation_reduce_complements",
             &presentation::reduce_complements<Word>,
@@ -1793,7 +1795,8 @@ duplicate rules.
 
 :complexity: Linear in the number of rules.)pbdoc");
       m.def("presentation_remove_redundant_generators",
-            &presentation::remove_redundant_generators<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::remove_redundant_generators<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
