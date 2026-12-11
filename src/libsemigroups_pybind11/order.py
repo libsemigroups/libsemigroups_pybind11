@@ -65,6 +65,7 @@ from .detail.decorators import copydoc as _copydoc
 
 class _ConfiguredCmp(_CxxWrapper):
     _configuration_name: str
+    has_alphabet: bool
 
     def __init__(self: _Self, *args, **kwargs) -> None:
         super().__init__(*args, optional_kwargs=("alphabet", self._configuration_name), **kwargs)
@@ -87,6 +88,7 @@ class _ConfiguredCmp(_CxxWrapper):
             has_alphabet = len(args) == 2
             has_configuration = bool(args)
 
+        self.has_alphabet = has_alphabet
         if not has_alphabet and not has_configuration:
             self.py_template_params = ()
             self.init_cxx_obj()
@@ -147,10 +149,12 @@ class LexCmp(_CxxWrapper):
         else:
             alphabet = kwargs.get("alphabet")
 
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
@@ -191,19 +195,20 @@ class RevLexCmp(_CxxWrapper):
 
         if len(args) == 1 and kwargs:
             raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
+                "expected either 1 positional argument or the keyword "
+                'argument "alphabet", but found both'
             )
 
         if len(args) == 1:
             alphabet = args[0]
         else:
             alphabet = kwargs.get("alphabet")
-
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
@@ -253,10 +258,12 @@ class LenLexCmp(_CxxWrapper):
         else:
             alphabet = kwargs.get("alphabet")
 
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
@@ -306,10 +313,12 @@ class RevLenLexCmp(_CxxWrapper):
         else:
             alphabet = kwargs.get("alphabet")
 
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
@@ -359,10 +368,12 @@ class RPOCmp(_CxxWrapper):
         else:
             alphabet = kwargs.get("alphabet")
 
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
@@ -412,10 +423,12 @@ class RevRPOCmp(_CxxWrapper):
         else:
             alphabet = kwargs.get("alphabet")
 
+        self.has_alphabet = False
         if len(args) == 0 and "alphabet" not in kwargs:
             self.py_template_params = ()
             self.init_cxx_obj()
         elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
             self.py_template_params = alphabet.py_template_params
             self.init_cxx_obj(alphabet)
         else:
