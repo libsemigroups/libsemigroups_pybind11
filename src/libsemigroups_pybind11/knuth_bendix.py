@@ -24,7 +24,6 @@ from _libsemigroups_pybind11 import (
     KnuthBendixWordRevRPOTrie as _KnuthBendixWordRevRPOTrie,
     KnuthBendixWordRPOSet as _KnuthBendixWordRPOSet,
     KnuthBendixWordRPOTrie as _KnuthBendixWordRPOTrie,
-    Order as _Order,
     knuth_bendix_by_overlap_length as _knuth_bendix_by_overlap_length,
     knuth_bendix_is_reduced as _knuth_bendix_is_reduced,
     knuth_bendix_non_trivial_classes as _knuth_bendix_non_trivial_classes,
@@ -41,11 +40,14 @@ from .detail.cxx_wrapper import (
     wrap_cxx_free_fn as _wrap_cxx_free_fn,
 )
 from .detail.decorators import copydoc as _copydoc
+from .order import LenLexCmp as _LenLexCmp, RevRPOCmp as _RevRPOCmp, RPOCmp as _RPOCmp, _ClassCmp
 from .presentation import Presentation as _Presentation
 
 ########################################################################
 # The KnuthBendix class
 ########################################################################
+
+_default_order_parameter = _LenLexCmp()
 
 
 class KnuthBendix(_CongruenceCommon):
@@ -54,18 +56,18 @@ class KnuthBendix(_CongruenceCommon):
     _py_template_params_to_cxx_type = {
         (list[int],): _KnuthBendixWordLenLexTrie,
         (str,): _KnuthBendixStringLenLexTrie,
-        (list[int], "Trie", _Order.lenlex): _KnuthBendixWordLenLexTrie,
-        (str, "Trie", _Order.lenlex): _KnuthBendixStringLenLexTrie,
-        (list[int], "Set", _Order.lenlex): _KnuthBendixWordLenLexSet,
-        (str, "Set", _Order.lenlex): _KnuthBendixStringLenLexSet,
-        (list[int], "Trie", _Order.rpo): _KnuthBendixWordRPOTrie,
-        (str, "Trie", _Order.rpo): _KnuthBendixStringRPOTrie,
-        (list[int], "Set", _Order.rpo): _KnuthBendixWordRPOSet,
-        (str, "Set", _Order.rpo): _KnuthBendixStringRPOSet,
-        (list[int], "Trie", _Order.rev_rpo): _KnuthBendixWordRevRPOTrie,
-        (str, "Trie", _Order.rev_rpo): _KnuthBendixStringRevRPOTrie,
-        (list[int], "Set", _Order.rev_rpo): _KnuthBendixWordRevRPOSet,
-        (str, "Set", _Order.rev_rpo): _KnuthBendixStringRevRPOSet,
+        (list[int], "Trie", _LenLexCmp): _KnuthBendixWordLenLexTrie,
+        (str, "Trie", _LenLexCmp): _KnuthBendixStringLenLexTrie,
+        (list[int], "Set", _LenLexCmp): _KnuthBendixWordLenLexSet,
+        (str, "Set", _LenLexCmp): _KnuthBendixStringLenLexSet,
+        (list[int], "Trie", _RPOCmp): _KnuthBendixWordRPOTrie,
+        (str, "Trie", _RPOCmp): _KnuthBendixStringRPOTrie,
+        (list[int], "Set", _RPOCmp): _KnuthBendixWordRPOSet,
+        (str, "Set", _RPOCmp): _KnuthBendixStringRPOSet,
+        (list[int], "Trie", _RevRPOCmp): _KnuthBendixWordRevRPOTrie,
+        (str, "Trie", _RevRPOCmp): _KnuthBendixStringRevRPOTrie,
+        (list[int], "Set", _RevRPOCmp): _KnuthBendixWordRevRPOSet,
+        (str, "Set", _RevRPOCmp): _KnuthBendixStringRevRPOSet,
     }
 
     _cxx_type_to_py_template_params = dict(
@@ -81,7 +83,9 @@ class KnuthBendix(_CongruenceCommon):
     options = _KnuthBendixStringLenLexTrie.options
 
     @_copydoc(_KnuthBendixStringLenLexTrie.__init__)
-    def __init__(self, *args, rewriting_system="Trie", order=_Order.lenlex, **kwargs) -> None:
+    def __init__(
+        self, *args, rewriting_system="Trie", order=_default_order_parameter, **kwargs
+    ) -> None:
         if "rewriter" in kwargs:
             # TODO(v2) remove this entire if-statement
             warn(
@@ -98,12 +102,11 @@ class KnuthBendix(_CongruenceCommon):
                     'expected the keyword argument "rewriter" to be '
                     f'"RewriteFromLeft" or "RewriteTrie", but found "{rewriter}"'
                 )
+            order = _LenLexCmp
             if kwargs["rewriter"] == "RewriteFromLeft":
                 rewriting_system = "Set"
-                order = _Order.lenlex
             else:
                 rewriting_system = "Trie"
-                order = _Order.lenlex
 
         msg = f"""expected either:
 1) 2 positional arguments of types congruence_kind and Presentation; or
@@ -117,12 +120,22 @@ Found {len(args)} positional arguments and keyword arguments
             return
         # args + kwargs are o/w checked by super().__init__ above
         if len(args) == 2:
-            if isinstance(args[1], _Presentation):
-                self.py_template_params = args[1].py_template_params + (rewriting_system, order)
-            else:
+            if not isinstance(args[1], _Presentation):
                 raise TypeError(
                     f"expected the 2nd argument to be a Presentation, but found {type(args[1])}"
                 )
+            if not isinstance(order, _ClassCmp):
+                raise TypeError(
+                    "expected the 3rd argument to be reduction ordering (LenLexCmp, RPOCmp, ...),"
+                    f" but found {type(order)}"
+                )
+            if order.has_alphabet:
+                raise TypeError(
+                    "the 3rd argument must not have an alphabet defined (to avoid "
+                    "conflicting with the alphabet of the 2nd argument (Presentation))"
+                )
+
+            self.py_template_params = args[1].py_template_params + (rewriting_system, type(order))
         self.init_cxx_obj(*args)
 
 
