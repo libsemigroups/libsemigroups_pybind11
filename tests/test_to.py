@@ -42,9 +42,11 @@ from libsemigroups_pybind11 import (
     InversePresentation,
     Kambites,
     KnuthBendix,
+    LenLexCmp,
     LibsemigroupsError,
-    Order,
     Presentation,
+    RevRPOCmp,
+    RPOCmp,
     Stephen,
     ToddCoxeter,
     Transf,
@@ -241,46 +243,46 @@ def check_froidure_pin_to_congruence(Word):
 
 
 def test_to_FroidurePin_000():
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=Order.lenlex)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=LenLexCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringLenLexSet)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=Order.rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=RPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringRPOSet)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=Order.rev_rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Set", order=RevRPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringRevRPOSet)
 
 
 def test_to_FroidurePin_001():
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=Order.lenlex)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=LenLexCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringLenLexTrie)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=Order.rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=RPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringRPOTrie)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=Order.rev_rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, str, rewriting_system="Trie", order=RevRPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEStringRevRPOTrie)
 
 
 def test_to_FroidurePin_002():
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=Order.lenlex)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=LenLexCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordLenLexSet)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=Order.rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=RPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordRPOSet)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=Order.rev_rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Set", order=RevRPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordRevRPOSet)
 
 
 def test_to_FroidurePin_003():
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=Order.lenlex)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=LenLexCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordLenLexTrie)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=Order.rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=RPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordRPOTrie)
 
-    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=Order.rev_rpo)
+    fp = check_cong_to_froidure_pin(KnuthBendix, int, rewriting_system="Trie", order=RevRPOCmp())
     assert isinstance(to_cxx(fp), FroidurePinKBEWordRevRPOTrie)
 
 
@@ -392,57 +394,57 @@ def test_to_FroidurePin_013():
 
 
 def test_to_ToddCoxeter_014():
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=Order.lenlex)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=LenLexCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=Order.rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=RPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=Order.rev_rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Set", order=RevRPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
 
 def test_to_ToddCoxeter_015():
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=Order.lenlex)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=LenLexCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=Order.rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=RPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=Order.rev_rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, str, rewriting_system="Trie", order=RevRPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (str,)
 
 
 def test_to_ToddCoxeter_016():
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=Order.lenlex)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=LenLexCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=Order.rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=RPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=Order.rev_rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Set", order=RevRPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
 
 def test_to_ToddCoxeter_017():
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=Order.lenlex)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=LenLexCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=Order.rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=RPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
-    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=Order.rev_rpo)
+    tc = check_cong_to_todd_coxeter(KnuthBendix, int, rewriting_system="Trie", order=RevRPOCmp())
     assert isinstance(tc, ToddCoxeter)
     assert tc.py_template_params == (list[int],)
 
@@ -730,39 +732,39 @@ def test_to_Presentation_023():
 
 
 def test_to_Presentation_024():
-    check_knuth_bendix_to_pres(str, str, "Set", Order.lenlex)
-    check_knuth_bendix_to_pres(str, list[int], "Set", Order.lenlex)
-    check_knuth_bendix_to_pres(str, str, "Set", Order.rpo)
-    check_knuth_bendix_to_pres(str, list[int], "Set", Order.rpo)
-    check_knuth_bendix_to_pres(str, str, "Set", Order.rev_rpo)
-    check_knuth_bendix_to_pres(str, list[int], "Set", Order.rev_rpo)
+    check_knuth_bendix_to_pres(str, str, "Set", LenLexCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Set", LenLexCmp())
+    check_knuth_bendix_to_pres(str, str, "Set", RPOCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Set", RPOCmp())
+    check_knuth_bendix_to_pres(str, str, "Set", RevRPOCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Set", RevRPOCmp())
 
 
 def test_to_Presentation_025():
-    check_knuth_bendix_to_pres(str, str, "Trie", Order.lenlex)
-    check_knuth_bendix_to_pres(str, list[int], "Trie", Order.lenlex)
-    check_knuth_bendix_to_pres(str, str, "Trie", Order.rpo)
-    check_knuth_bendix_to_pres(str, list[int], "Trie", Order.rpo)
-    check_knuth_bendix_to_pres(str, str, "Trie", Order.rev_rpo)
-    check_knuth_bendix_to_pres(str, list[int], "Trie", Order.rev_rpo)
+    check_knuth_bendix_to_pres(str, str, "Trie", LenLexCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Trie", LenLexCmp())
+    check_knuth_bendix_to_pres(str, str, "Trie", RPOCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Trie", RPOCmp())
+    check_knuth_bendix_to_pres(str, str, "Trie", RevRPOCmp())
+    check_knuth_bendix_to_pres(str, list[int], "Trie", RevRPOCmp())
 
 
 def test_to_Presentation_026():
-    check_knuth_bendix_to_pres(list[int], str, "Set", Order.lenlex)
-    check_knuth_bendix_to_pres(list[int], list[int], "Set", Order.lenlex)
-    check_knuth_bendix_to_pres(list[int], str, "Set", Order.rpo)
-    check_knuth_bendix_to_pres(list[int], list[int], "Set", Order.rpo)
-    check_knuth_bendix_to_pres(list[int], str, "Set", Order.rev_rpo)
-    check_knuth_bendix_to_pres(list[int], list[int], "Set", Order.rev_rpo)
+    check_knuth_bendix_to_pres(list[int], str, "Set", LenLexCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Set", LenLexCmp())
+    check_knuth_bendix_to_pres(list[int], str, "Set", RPOCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Set", RPOCmp())
+    check_knuth_bendix_to_pres(list[int], str, "Set", RevRPOCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Set", RevRPOCmp())
 
 
 def test_to_Presentation_027():
-    check_knuth_bendix_to_pres(list[int], str, "Trie", Order.lenlex)
-    check_knuth_bendix_to_pres(list[int], list[int], "Trie", Order.lenlex)
-    check_knuth_bendix_to_pres(list[int], str, "Trie", Order.rpo)
-    check_knuth_bendix_to_pres(list[int], list[int], "Trie", Order.rpo)
-    check_knuth_bendix_to_pres(list[int], str, "Trie", Order.rev_rpo)
-    check_knuth_bendix_to_pres(list[int], list[int], "Trie", Order.rev_rpo)
+    check_knuth_bendix_to_pres(list[int], str, "Trie", LenLexCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Trie", LenLexCmp())
+    check_knuth_bendix_to_pres(list[int], str, "Trie", RPOCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Trie", RPOCmp())
+    check_knuth_bendix_to_pres(list[int], str, "Trie", RevRPOCmp())
+    check_knuth_bendix_to_pres(list[int], list[int], "Trie", RevRPOCmp())
 
 
 # From FroidurePin
@@ -938,102 +940,102 @@ def test_to_InversePresentation_048():
 
 
 def test_to_KnuthBendix_049():
-    kb = check_froidure_pin_to_knuth_bendix(str, "Set", Order.lenlex)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Set", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (str, "Set", Order.lenlex)
+    assert kb.py_template_params == (str, "Set", LenLexCmp)
 
-    kb = check_froidure_pin_to_knuth_bendix(str, "Set", Order.rpo)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Set", RPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (str, "Set", Order.rpo)
+    assert kb.py_template_params == (str, "Set", RPOCmp)
 
-    kb = check_froidure_pin_to_knuth_bendix(str, "Set", Order.rev_rpo)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Set", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (str, "Set", Order.rev_rpo)
+    assert kb.py_template_params == (str, "Set", RevRPOCmp)
 
 
 def test_to_KnuthBendix_050():
-    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", Order.lenlex)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", Order.rpo)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", RPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (str, "Trie", Order.rpo)
+    assert kb.py_template_params == (str, "Trie", RPOCmp)
 
-    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", Order.rev_rpo)
+    kb = check_froidure_pin_to_knuth_bendix(str, "Trie", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (str, "Trie", Order.rev_rpo)
+    assert kb.py_template_params == (str, "Trie", RevRPOCmp)
 
 
 def test_to_KnuthBendix_051():
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", Order.lenlex)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", Order.rpo)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", RPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (list[int], "Set", Order.rpo)
+    assert kb.py_template_params == (list[int], "Set", RPOCmp)
 
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", Order.rev_rpo)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Set", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (list[int], "Set", Order.rev_rpo)
+    assert kb.py_template_params == (list[int], "Set", RevRPOCmp)
 
 
 def test_to_KnuthBendix_052():
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", Order.lenlex)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", Order.rpo)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", RPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (list[int], "Trie", Order.rpo)
+    assert kb.py_template_params == (list[int], "Trie", RPOCmp)
 
-    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", Order.rev_rpo)
+    kb = check_froidure_pin_to_knuth_bendix(list[int], "Trie", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
-    assert kb.py_template_params == (list[int], "Trie", Order.rev_rpo)
+    assert kb.py_template_params == (list[int], "Trie", RevRPOCmp)
 
 
 # From ToddCoxeter + Rewriter
 
 
 def test_to_KnuthBendix_053():
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", Order.lenlex)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", Order.rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", RPOCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", Order.rev_rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Set", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
 
 
 def test_to_KnuthBendix_054():
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", Order.lenlex)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", Order.rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", RPOCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", Order.rev_rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(str, "Trie", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
 
 
 def test_to_KnuthBendix_055():
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", Order.lenlex)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", Order.rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", RPOCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", Order.rev_rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Set", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
 
 
 def test_to_KnuthBendix_056():
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", Order.lenlex)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", LenLexCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", Order.rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", RPOCmp())
     assert isinstance(kb, KnuthBendix)
 
-    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", Order.rev_rpo)
+    kb = check_todd_coxeter_to_knuth_bendix(list[int], "Trie", RevRPOCmp())
     assert isinstance(kb, KnuthBendix)
 
 
@@ -1102,12 +1104,12 @@ def test_to_Congruence_010():
         (str, "str"),
         (Presentation, "Presentation"),
         ("Set", '"Set"'),
-        (Order.lenlex, "Order.lenlex"),
+        (LenLexCmp, "LenLexCmp"),
         ((Presentation,), "(Presentation,)"),
         ((Presentation, list[int]), "(Presentation, list[int])"),
         (
-            (KnuthBendix, list[int], "Trie", Order.lenlex),
-            '(KnuthBendix, list[int], "Trie", Order.lenlex)',
+            (KnuthBendix, list[int], "Trie", LenLexCmp()),
+            '(KnuthBendix, list[int], "Trie", <LenLexCmp object>)',
         ),
     ],
 )
@@ -1121,7 +1123,7 @@ def test_to_invalid_word_type():
 
     message = str(exc_info.value)
     assert "\n    * (Presentation, list[int])\n" in message
-    assert '\n    * (KnuthBendix, list[int], "Trie", Order.lenlex)\n' in message
+    assert '\n    * (KnuthBendix, list[int], "Trie", LenLexCmp)\n' in message
     assert message.endswith("but found: (Presentation, list[str])")
 
 
