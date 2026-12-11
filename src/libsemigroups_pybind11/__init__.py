@@ -51,6 +51,7 @@ from .hpcombi import LIBSEMIGROUPS_HPCOMBI_ENABLED
 from .is_obviously_infinite import is_obviously_infinite
 from .kambites import Kambites
 from .knuth_bendix import KnuthBendix
+from .knuth_bendix_iterator import KnuthBendixIterator
 from .konieczny import Konieczny
 from .matrix import Matrix, MatrixKind
 from .order import (
@@ -307,6 +308,7 @@ __all__ = [
     "ToddCoxeter",
     "Transf",
     # Free functions from submodules
+    "KnuthBendixIterator",
     "du_narendran_rusinowitch",
     "is_obviously_infinite",
     "to",

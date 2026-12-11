@@ -15,6 +15,7 @@ This page describes the functionality for the Knuth-Bendix procedure in
     :maxdepth: 1
 
     knuth-bendix
+    knuth-bendix-iterator
     knuth-bendix.options
     helpers
     to-knuth-bendix
