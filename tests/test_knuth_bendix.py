@@ -17,9 +17,10 @@ from libsemigroups_pybind11 import (
     LIMIT_MAX,
     POSITIVE_INFINITY,
     KnuthBendix,
+    LenLexCmp,
     LibsemigroupsError,
-    Order,
     Presentation,
+    RPOCmp,
     StringRange,
     congruence_kind,
     is_obviously_infinite,
@@ -60,9 +61,9 @@ def test_initialisation():
         kb2.run()
 
         with pytest.raises(TypeError):
-            KnuthBendix(kb, rewriting_system="Set", order=Order.lenlex)
+            KnuthBendix(kb, rewriting_system="Set", order=LenLexCmp())
 
-        kb = KnuthBendix(kind, p, rewriting_system="Set", order=Order.lenlex)
+        kb = KnuthBendix(kind, p, rewriting_system="Set", order=LenLexCmp())
 
 
 def test_attributes():
@@ -342,7 +343,7 @@ def test_rpo():
     presentation.add_rule(p, "bbb", "")
     presentation.add_rule(p, "ababab", "")
 
-    kb = KnuthBendix(congruence_kind.twosided, p, order=Order.rpo)
+    kb = KnuthBendix(congruence_kind.twosided, p, order=RPOCmp())
     kb.run()
     assert list(kb.active_rules()) == [("bbb", ""), ("aa", ""), ("bba", "abab"), ("baba", "abb")]
 

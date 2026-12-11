@@ -12,7 +12,6 @@ from collections.abc import Iterator as _Iterator
 from typing import Any as _Any, get_origin as _get_origin
 
 from _libsemigroups_pybind11 import (
-    Order as _Order,
     to_alphabet_string as _to_alphabet_string,
     to_alphabet_word as _to_alphabet_word,
     to_congruence_string as _to_congruence_string,
@@ -53,6 +52,7 @@ from .congruence import Congruence as _Congruence
 from .detail.cxx_wrapper import to_cxx as _to_cxx
 from .froidure_pin import FroidurePin as _FroidurePin
 from .knuth_bendix import KnuthBendix as _KnuthBendix
+from .order import LenLexCmp as _LenLexCmp, RevRPOCmp as _RevRPOCmp, RPOCmp as _RPOCmp, _ClassCmp
 from .presentation import InversePresentation as _InversePresentation, Presentation as _Presentation
 from .todd_coxeter import ToddCoxeter as _ToddCoxeter
 
@@ -90,24 +90,24 @@ _RETURN_TYPE_TO_CONVERTER_FUNCTION = {
     (_InversePresentation, list[int]): _to_inverse_presentation_word,
     (_InversePresentation, str): _to_inverse_presentation_string,
     (_KnuthBendix,): _to_knuth_bendix,
-    (_KnuthBendix, "Set", _Order.lenlex): _to_knuth_bendix_LenLexSet,
-    (_KnuthBendix, "Trie", _Order.lenlex): _to_knuth_bendix_LenLexTrie,
-    (_KnuthBendix, list[int], "Set", _Order.lenlex): _to_knuth_bendix_word_LenLexSet,
-    (_KnuthBendix, list[int], "Trie", _Order.lenlex): _to_knuth_bendix_word_LenLexTrie,
-    (_KnuthBendix, str, "Set", _Order.lenlex): _to_knuth_bendix_string_LenLexSet,
-    (_KnuthBendix, str, "Trie", _Order.lenlex): _to_knuth_bendix_string_LenLexTrie,
-    (_KnuthBendix, "Set", _Order.rpo): _to_knuth_bendix_RPOSet,
-    (_KnuthBendix, "Trie", _Order.rpo): _to_knuth_bendix_RPOTrie,
-    (_KnuthBendix, list[int], "Set", _Order.rpo): _to_knuth_bendix_word_RPOSet,
-    (_KnuthBendix, list[int], "Trie", _Order.rpo): _to_knuth_bendix_word_RPOTrie,
-    (_KnuthBendix, str, "Set", _Order.rpo): _to_knuth_bendix_string_RPOSet,
-    (_KnuthBendix, str, "Trie", _Order.rpo): _to_knuth_bendix_string_RPOTrie,
-    (_KnuthBendix, "Set", _Order.rev_rpo): _to_knuth_bendix_RevRPOSet,
-    (_KnuthBendix, "Trie", _Order.rev_rpo): _to_knuth_bendix_RevRPOTrie,
-    (_KnuthBendix, list[int], "Set", _Order.rev_rpo): _to_knuth_bendix_word_RevRPOSet,
-    (_KnuthBendix, list[int], "Trie", _Order.rev_rpo): _to_knuth_bendix_word_RevRPOTrie,
-    (_KnuthBendix, str, "Set", _Order.rev_rpo): _to_knuth_bendix_string_RevRPOSet,
-    (_KnuthBendix, str, "Trie", _Order.rev_rpo): _to_knuth_bendix_string_RevRPOTrie,
+    (_KnuthBendix, "Set", _LenLexCmp): _to_knuth_bendix_LenLexSet,
+    (_KnuthBendix, "Trie", _LenLexCmp): _to_knuth_bendix_LenLexTrie,
+    (_KnuthBendix, list[int], "Set", _LenLexCmp): _to_knuth_bendix_word_LenLexSet,
+    (_KnuthBendix, list[int], "Trie", _LenLexCmp): _to_knuth_bendix_word_LenLexTrie,
+    (_KnuthBendix, str, "Set", _LenLexCmp): _to_knuth_bendix_string_LenLexSet,
+    (_KnuthBendix, str, "Trie", _LenLexCmp): _to_knuth_bendix_string_LenLexTrie,
+    (_KnuthBendix, "Set", _RPOCmp): _to_knuth_bendix_RPOSet,
+    (_KnuthBendix, "Trie", _RPOCmp): _to_knuth_bendix_RPOTrie,
+    (_KnuthBendix, list[int], "Set", _RPOCmp): _to_knuth_bendix_word_RPOSet,
+    (_KnuthBendix, list[int], "Trie", _RPOCmp): _to_knuth_bendix_word_RPOTrie,
+    (_KnuthBendix, str, "Set", _RPOCmp): _to_knuth_bendix_string_RPOSet,
+    (_KnuthBendix, str, "Trie", _RPOCmp): _to_knuth_bendix_string_RPOTrie,
+    (_KnuthBendix, "Set", _RevRPOCmp): _to_knuth_bendix_RevRPOSet,
+    (_KnuthBendix, "Trie", _RevRPOCmp): _to_knuth_bendix_RevRPOTrie,
+    (_KnuthBendix, list[int], "Set", _RevRPOCmp): _to_knuth_bendix_word_RevRPOSet,
+    (_KnuthBendix, list[int], "Trie", _RevRPOCmp): _to_knuth_bendix_word_RevRPOTrie,
+    (_KnuthBendix, str, "Set", _RevRPOCmp): _to_knuth_bendix_string_RevRPOSet,
+    (_KnuthBendix, str, "Trie", _RevRPOCmp): _to_knuth_bendix_string_RevRPOTrie,
     (_Presentation,): _to_presentation,
     (_Presentation, str): _to_presentation_string,
     (_Presentation, list[int]): _to_presentation_word,
@@ -177,6 +177,8 @@ def to(*args, rtype: tuple):
 
     """
     cxx_args = [_to_cxx(arg) for arg in args]
+    rtype = tuple(x if not isinstance(x, _ClassCmp) else type(x) for x in rtype)
+
     if rtype not in _RETURN_TYPE_TO_CONVERTER_FUNCTION:
         raise TypeError(
             "expected the first keyword argument to be one of:"

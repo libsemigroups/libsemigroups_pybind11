@@ -106,11 +106,11 @@ Additionally, specify *rtype* to be a tuple with first item :any:`KnuthBendix`, 
 
 and the third item one of:
 
-    - :any:`Order.lenlex` for constructing a :any:`KnuthBendix`
+    - :any:`LenLexCmp` for constructing a :any:`KnuthBendix`
       with short-lex reduction ordering.
-    - :any:`Order.rpo` for constructing a :any:`KnuthBendix`
+    - :any:`RPOCmp` for constructing a :any:`KnuthBendix`
       with recursive-path reduction ordering.
-    - :any:`Order.rev_rpo` for constructing a :any:`KnuthBendix`
+    - :any:`RevRPOCmp` for constructing a :any:`KnuthBendix`
       with reverse recursive-path reduction ordering.
 
 This function converts a :any:`ToddCoxeter` object *tc* to a :any:`KnuthBendix`
@@ -126,7 +126,7 @@ the semigroup defined by *tc*.
     ...     congruence_kind,
     ...     to,
     ...     KnuthBendix,
-    ...     Order,
+    ...     LenLexCmp,
     ...     Presentation,
     ...     presentation,
     ...     ToddCoxeter,
@@ -142,7 +142,7 @@ the semigroup defined by *tc*.
     >>> kb = to(
     ...     congruence_kind.twosided,               # knd
     ...     tc,                                     # tc
-    ...     rtype=(KnuthBendix, 'Set', Order.lenlex)
+    ...     rtype=(KnuthBendix, 'Set', LenLexCmp)
     ... )
     >>> kb.run()
 
@@ -164,40 +164,40 @@ following values for *args*:
 
 Additionally, specify one of the following for *rtype*:
 
-    - ``(KnuthBendix, str, 'Trie', Order.lenlex)`` for constructing a
+    - ``(KnuthBendix, str, 'Trie', LenLexCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using the
       trie based rewriting system and short-lex reduction ordering.
-    - ``(KnuthBendix, list[int], 'Trie', Order.lenlex)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Trie', LenLexCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using the
       trie based rewriting system and short-lex reduction ordering.
-    - ``(KnuthBendix, str, 'Set', Order.lenlex)`` for constructing a
+    - ``(KnuthBendix, str, 'Set', LenLexCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using a set based rewriting
       system and short-lex reduction ordering.
-    - ``(KnuthBendix, list[int], 'Set', Order.lenlex)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Set', LenLexCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using a set based
       rewriting system and short-lex reduction ordering.
-    - ``(KnuthBendix, str, 'Trie', Order.rpo)`` for constructing a
+    - ``(KnuthBendix, str, 'Trie', RPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using the
       trie based rewriting system and recursive-path reduction ordering.
-    - ``(KnuthBendix, list[int], 'Trie', Order.rpo)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Trie', RPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using the
       trie based rewriting system and recursive-path reduction ordering.
-    - ``(KnuthBendix, str, 'Set', Order.rpo)`` for constructing a
+    - ``(KnuthBendix, str, 'Set', RPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using a set based rewriting
       system and recursive-path reduction ordering.
-    - ``(KnuthBendix, list[int], 'Set', Order.rpo)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Set', RPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using a set based
       rewriting system and short-lex reduction ordering.
-    - ``(KnuthBendix, str, 'Trie', Order.rev_rpo)`` for constructing a
+    - ``(KnuthBendix, str, 'Trie', RevRPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using the
       trie based rewriting system and reverse recursive-path reduction ordering.
-    - ``(KnuthBendix, list[int], 'Trie', Order.rev_rpo)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Trie', RevRPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using the
       trie based rewriting system and reverse recursive-path reduction ordering.
-    - ``(KnuthBendix, str, 'Set', Order.rev_rpo)`` for constructing a
+    - ``(KnuthBendix, str, 'Set', RevRPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``str`` using a set based rewriting
       system and reverse recursive-path reduction ordering.
-    - ``(KnuthBendix, list[int], 'Set', Order.rev_rpo)`` for constructing a
+    - ``(KnuthBendix, list[int], 'Set', RevRPOCmp)`` for constructing a
       :any:`KnuthBendix` on words with type ``list[int]`` using a set based
       rewriting system and reverse recursive-path reduction.
 
@@ -213,12 +213,13 @@ the semigroup defined by *fpb*.
 
     >>> from libsemigroups_pybind11 import (
     ...     Bipartition,
-    ...     congruence_kind,
     ...     FroidurePin,
-    ...     to,
     ...     KnuthBendix,
     ...     Presentation,
+    ...     RPOCmp,
+    ...     congruence_kind,
     ...     presentation,
+    ...     to,
     ... )
 
     >>> b1 = Bipartition([[1, -1], [2, -2], [3, -3], [4, -4]])
@@ -230,7 +231,7 @@ the semigroup defined by *fpb*.
     >>> kb = to(
     ...     congruence_kind.twosided,                           # knd
     ...     S,                                                  # tc
-    ...     rtype=(KnuthBendix, list[int], 'Set', Order.rpo)
+    ...     rtype=(KnuthBendix, list[int], 'Set', RPOCmp)
     ... )
     >>> kb.run()
 
