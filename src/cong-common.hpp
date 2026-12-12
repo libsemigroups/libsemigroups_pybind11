@@ -19,7 +19,10 @@
 #ifndef SRC_CONG_COMMON_HPP_
 #define SRC_CONG_COMMON_HPP_
 
+#include <cstddef>
 #include <string_view>
+
+#include <libsemigroups/types.hpp>  // for congruence_kind
 
 #include <pybind11/pybind11.h>  // for class_, make_iterator, enum_, init
 
@@ -57,6 +60,14 @@ namespace libsemigroups {
   void def_init_default(py::class_<Thing, ThingBase>& thing,
                         std::string_view              name,
                         doc                           extra_doc = {});
+
+  template <typename Order>
+  void validate_knuth_bendix_order(congruence_kind knd,
+                                   size_t          alphabet_size,
+                                   size_t          nr_values);
+
+  template <typename Thing, typename ThingBase>
+  void def_configured_knuth_bendix(py::class_<Thing, ThingBase>& thing);
 
   template <typename Thing, typename ThingBase>
   void def_construct_kind_presentation(py::class_<Thing, ThingBase>& thing,

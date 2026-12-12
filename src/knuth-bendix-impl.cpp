@@ -21,6 +21,9 @@
 // C std headers....
 #include <cstddef>  // for size_t
 
+#include <type_traits>
+#include <vector>
+
 // libsemigroups....
 
 #include <libsemigroups/knuth-bendix.hpp>  // for KnuthBendixImpl, KnuthBendixImpl::option...
@@ -112,9 +115,14 @@ The valid values are:
       //////////////////////////////////////////////////////////////////////////
 
       def_construct_default(thing, "KnuthBendix");
-      def_init_default(thing, "KnuthBendix");
-      def_construct_kind_presentation(thing, "KnuthBendix");
-      def_init_kind_presentation(thing, "KnuthBendix");
+      if constexpr (std::is_constructible_v<typename Rewriter::reduction_order,
+                                            std::vector<size_t>>) {
+        def_configured_knuth_bendix(thing);
+      } else {
+        def_init_default(thing, "KnuthBendix");
+        def_construct_kind_presentation(thing, "KnuthBendix");
+        def_init_kind_presentation(thing, "KnuthBendix");
+      }
       def_copy(thing, "KnuthBendix");
       // The next function has a reference hence the different "KnuthBendix".
       def_number_of_classes(thing, "KnuthBendix");
@@ -501,12 +509,26 @@ infinite; ``False`` is returned if it is not.
   }  // namespace detail
 
   void init_detail_knuth_bendix_impl(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     detail::bind_detail_knuth_bendix_impl<LenLexSet>(
         m, "KnuthBendixImplLenLexSet");
@@ -520,5 +542,38 @@ infinite; ``False`` is returned if it is not.
         m, "KnuthBendixImplRevRPOSet");
     detail::bind_detail_knuth_bendix_impl<RevRPOTrie>(
         m, "KnuthBendixImplRevRPOTrie");
+
+    detail::bind_detail_knuth_bendix_impl<LenWtLexSet>(
+        m, "KnuthBendixImplLenWtLexSet");
+    detail::bind_detail_knuth_bendix_impl<LenWtLexTrie>(
+        m, "KnuthBendixImplLenWtLexTrie");
+
+    detail::bind_detail_knuth_bendix_impl<RevLenLexSet>(
+        m, "KnuthBendixImplRevLenLexSet");
+    detail::bind_detail_knuth_bendix_impl<RevLenLexTrie>(
+        m, "KnuthBendixImplRevLenLexTrie");
+
+    detail::bind_detail_knuth_bendix_impl<RevLenWtLexSet>(
+        m, "KnuthBendixImplRevLenWtLexSet");
+    detail::bind_detail_knuth_bendix_impl<RevLenWtLexTrie>(
+        m, "KnuthBendixImplRevLenWtLexTrie");
+
+    detail::bind_detail_knuth_bendix_impl<RevWrSet>(m,
+                                                    "KnuthBendixImplRevWrSet");
+    detail::bind_detail_knuth_bendix_impl<RevWrTrie>(
+        m, "KnuthBendixImplRevWrTrie");
+
+    detail::bind_detail_knuth_bendix_impl<RevWtLenLexSet>(
+        m, "KnuthBendixImplRevWtLenLexSet");
+    detail::bind_detail_knuth_bendix_impl<RevWtLenLexTrie>(
+        m, "KnuthBendixImplRevWtLenLexTrie");
+
+    detail::bind_detail_knuth_bendix_impl<WrSet>(m, "KnuthBendixImplWrSet");
+    detail::bind_detail_knuth_bendix_impl<WrTrie>(m, "KnuthBendixImplWrTrie");
+
+    detail::bind_detail_knuth_bendix_impl<WtLenLexSet>(
+        m, "KnuthBendixImplWtLenLexSet");
+    detail::bind_detail_knuth_bendix_impl<WtLenLexTrie>(
+        m, "KnuthBendixImplWtLenLexTrie");
   }
 }  // namespace libsemigroups

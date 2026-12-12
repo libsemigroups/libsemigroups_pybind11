@@ -63,12 +63,17 @@ from .detail.cxx_wrapper import (
 from .detail.decorators import copydoc as _copydoc
 
 
-class _ConfiguredCmp(_CxxWrapper):
+class _ClassCmp(_CxxWrapper):
+    has_alphabet: bool
+
+
+class _ConfiguredCmp(_ClassCmp):
     _configuration_name: str
 
     def __init__(self: _Self, *args, **kwargs) -> None:
         super().__init__(*args, optional_kwargs=("alphabet", self._configuration_name), **kwargs)
         if _to_cxx(self) is not None:
+            self.has_alphabet = bool(self.py_template_params)
             return
 
         if len(args) > 2:
@@ -87,6 +92,7 @@ class _ConfiguredCmp(_CxxWrapper):
             has_alphabet = len(args) == 2
             has_configuration = bool(args)
 
+        self.has_alphabet = has_alphabet
         if not has_alphabet and not has_configuration:
             self.py_template_params = ()
             self.init_cxx_obj()
@@ -108,7 +114,40 @@ class _ConfiguredCmp(_CxxWrapper):
             )
 
 
-class LexCmp(_CxxWrapper):
+class _NonConfiguredCmp(_ClassCmp):
+    def __init__(self: _Self, *args, **kwargs) -> None:
+        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
+        if _to_cxx(self) is not None:
+            self.has_alphabet = bool(self.py_template_params)
+            return
+
+        if len(args) > 1:
+            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
+
+        if len(args) == 1 and kwargs:
+            raise TypeError(
+                'expected either 1 positional argument or the keyword argument "alphabet", '
+                "but found both"
+            )
+
+        if len(args) == 1:
+            alphabet = args[0]
+        else:
+            alphabet = kwargs.get("alphabet")
+
+        self.has_alphabet = False
+        if len(args) == 0 and "alphabet" not in kwargs:
+            self.py_template_params = ()
+            self.init_cxx_obj()
+        elif isinstance(alphabet, _Alphabet):
+            self.has_alphabet = True
+            self.py_template_params = alphabet.py_template_params
+            self.init_cxx_obj(alphabet)
+        else:
+            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+
+
+class LexCmp(_NonConfiguredCmp):
     __doc__ = _LexCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -129,39 +168,14 @@ class LexCmp(_CxxWrapper):
 
     @_copydoc(_LexCmpString.__init__, _LexCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_LexCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
         return super().__call__(x, y)
 
 
-class RevLexCmp(_CxxWrapper):
+class RevLexCmp(_NonConfiguredCmp):
     __doc__ = _RevLexCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -182,39 +196,14 @@ class RevLexCmp(_CxxWrapper):
 
     @_copydoc(_RevLexCmpString.__init__, _RevLexCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_RevLexCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
         return super().__call__(x, y)
 
 
-class LenLexCmp(_CxxWrapper):
+class LenLexCmp(_NonConfiguredCmp):
     __doc__ = _LenLexCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -235,39 +224,14 @@ class LenLexCmp(_CxxWrapper):
 
     @_copydoc(_LenLexCmpString.__init__, _LenLexCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_LenLexCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
         return super().__call__(x, y)
 
 
-class RevLenLexCmp(_CxxWrapper):
+class RevLenLexCmp(_NonConfiguredCmp):
     __doc__ = _RevLenLexCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -288,39 +252,14 @@ class RevLenLexCmp(_CxxWrapper):
 
     @_copydoc(_RevLenLexCmpString.__init__, _RevLenLexCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_RevLenLexCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
         return super().__call__(x, y)
 
 
-class RPOCmp(_CxxWrapper):
+class RPOCmp(_NonConfiguredCmp):
     __doc__ = _RPOCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -341,39 +280,14 @@ class RPOCmp(_CxxWrapper):
 
     @_copydoc(_RPOCmpString.__init__, _RPOCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_RPOCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
         return super().__call__(x, y)
 
 
-class RevRPOCmp(_CxxWrapper):
+class RevRPOCmp(_NonConfiguredCmp):
     __doc__ = _RevRPOCmpString.__doc__
 
     _py_template_params_to_cxx_type = {
@@ -394,32 +308,7 @@ class RevRPOCmp(_CxxWrapper):
 
     @_copydoc(_RevRPOCmpString.__init__, _RevRPOCmpDefault.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
-        super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
-        if _to_cxx(self) is not None:
-            return
-
-        if len(args) > 1:
-            raise TypeError(f"expected at most 1 positional argument, found {len(args)}")
-
-        if len(args) == 1 and kwargs:
-            raise TypeError(
-                'expected either 1 positional argument or the keyword argument "alphabet", '
-                "but found both"
-            )
-
-        if len(args) == 1:
-            alphabet = args[0]
-        else:
-            alphabet = kwargs.get("alphabet")
-
-        if len(args) == 0 and "alphabet" not in kwargs:
-            self.py_template_params = ()
-            self.init_cxx_obj()
-        elif isinstance(alphabet, _Alphabet):
-            self.py_template_params = alphabet.py_template_params
-            self.init_cxx_obj(alphabet)
-        else:
-            raise TypeError(f"expected the argument to be an Alphabet, but found {type(alphabet)}")
+        super().__init__(*args, **kwargs)
 
     @_copydoc(_RevRPOCmpString.__call__)
     def __call__(self: _Self, x: str | list[int], y: str | list[int]) -> bool:
