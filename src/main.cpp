@@ -128,6 +128,7 @@ namespace libsemigroups {
     init_kambites(m);
     init_kbe(m);
     init_knuth_bendix(m);
+    init_knuth_bendix_iterator(m);
     init_konieczny(m);
     init_obvinf(m);
     init_paths(m);
