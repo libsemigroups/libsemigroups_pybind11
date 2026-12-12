@@ -73,6 +73,7 @@ class _ConfiguredCmp(_ClassCmp):
     def __init__(self: _Self, *args, **kwargs) -> None:
         super().__init__(*args, optional_kwargs=("alphabet", self._configuration_name), **kwargs)
         if _to_cxx(self) is not None:
+            self.has_alphabet = bool(self.py_template_params)
             return
 
         if len(args) > 2:
@@ -117,6 +118,7 @@ class _NonConfiguredCmp(_ClassCmp):
     def __init__(self: _Self, *args, **kwargs) -> None:
         super().__init__(*args, optional_kwargs=("alphabet",), **kwargs)
         if _to_cxx(self) is not None:
+            self.has_alphabet = bool(self.py_template_params)
             return
 
         if len(args) > 1:

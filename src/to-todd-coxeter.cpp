@@ -51,12 +51,26 @@ namespace libsemigroups {
   }  // namespace
 
   void init_to_todd_coxeter(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     // KnuthBendix
     bind_to_todd_coxeter_kb<std::string, LenLexSet>(m);
@@ -73,6 +87,41 @@ namespace libsemigroups {
     bind_to_todd_coxeter_kb<std::string, RevRPOTrie>(m);
     bind_to_todd_coxeter_kb<word_type, RevRPOSet>(m);
     bind_to_todd_coxeter_kb<word_type, RevRPOTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, LenWtLexSet>(m);
+    bind_to_todd_coxeter_kb<std::string, LenWtLexTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, LenWtLexSet>(m);
+    bind_to_todd_coxeter_kb<word_type, LenWtLexTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, RevLenLexSet>(m);
+    bind_to_todd_coxeter_kb<std::string, RevLenLexTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, RevLenLexSet>(m);
+    bind_to_todd_coxeter_kb<word_type, RevLenLexTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, RevLenWtLexSet>(m);
+    bind_to_todd_coxeter_kb<std::string, RevLenWtLexTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, RevLenWtLexSet>(m);
+    bind_to_todd_coxeter_kb<word_type, RevLenWtLexTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, RevWrSet>(m);
+    bind_to_todd_coxeter_kb<std::string, RevWrTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, RevWrSet>(m);
+    bind_to_todd_coxeter_kb<word_type, RevWrTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, RevWtLenLexSet>(m);
+    bind_to_todd_coxeter_kb<std::string, RevWtLenLexTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, RevWtLenLexSet>(m);
+    bind_to_todd_coxeter_kb<word_type, RevWtLenLexTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, WrSet>(m);
+    bind_to_todd_coxeter_kb<std::string, WrTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, WrSet>(m);
+    bind_to_todd_coxeter_kb<word_type, WrTrie>(m);
+
+    bind_to_todd_coxeter_kb<std::string, WtLenLexSet>(m);
+    bind_to_todd_coxeter_kb<std::string, WtLenLexTrie>(m);
+    bind_to_todd_coxeter_kb<word_type, WtLenLexSet>(m);
+    bind_to_todd_coxeter_kb<word_type, WtLenLexTrie>(m);
 
     // WordGraph
     m.def("to_todd_coxeter_word",
