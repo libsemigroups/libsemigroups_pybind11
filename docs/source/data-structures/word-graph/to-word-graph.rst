@@ -20,7 +20,7 @@ has the child's label in the forest. The out-degree is one greater than the
 maximum edge label, or zero if there are no edges. Roots have no incoming
 forest edges. It is necessary for the forest to have different labels for
 different children with the same parent, otherwise it is not possible to
-distinguish them in a :ref:`WordGraph` object.  
+distinguish them in a :any:`WordGraph` object.  
 
 .. doctest::
 
