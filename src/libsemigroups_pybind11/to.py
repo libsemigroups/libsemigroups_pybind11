@@ -52,7 +52,7 @@ from _libsemigroups_pybind11 import (
 
 from .alphabet import Alphabet as _Alphabet
 from .congruence import Congruence as _Congruence
-from .detail.cxx_wrapper import to_cxx as _to_cxx
+from .detail.cxx_wrapper import to_cxx as _to_cxx, to_py as _to_py
 from .froidure_pin import FroidurePin as _FroidurePin
 from .knuth_bendix import KnuthBendix as _KnuthBendix
 from .presentation import InversePresentation as _InversePresentation, Presentation as _Presentation
@@ -202,7 +202,7 @@ def to(*args, rtype: tuple):
             "\n    * " + "\n    * ".join(possible_rtypes) + "\n"
         )
         raise TypeError(message) from error
-    return result if constructor is _WordGraph else constructor(result)
+    return _to_py(result)
 
 
 __all__ = ["to"]
