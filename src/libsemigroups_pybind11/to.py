@@ -13,6 +13,7 @@ from typing import Any as _Any, get_origin as _get_origin
 
 from _libsemigroups_pybind11 import (
     Order as _Order,
+    WordGraph as _WordGraph,
     to_alphabet_string as _to_alphabet_string,
     to_alphabet_word as _to_alphabet_word,
     to_congruence_string as _to_congruence_string,
@@ -46,6 +47,7 @@ from _libsemigroups_pybind11 import (
     to_todd_coxeter as _to_todd_coxeter,
     to_todd_coxeter_string as _to_todd_coxeter_string,
     to_todd_coxeter_word as _to_todd_coxeter_word,
+    to_word_graph as _to_word_graph,
 )
 
 from .alphabet import Alphabet as _Alphabet
@@ -114,6 +116,7 @@ _RETURN_TYPE_TO_CONVERTER_FUNCTION = {
     (_ToddCoxeter,): _to_todd_coxeter,
     (_ToddCoxeter, str): _to_todd_coxeter_string,
     (_ToddCoxeter, list[int]): _to_todd_coxeter_word,
+    (_WordGraph,): _to_word_graph,
 }
 
 _VALID_TYPES = (_nice_name(x) for x in _RETURN_TYPE_TO_CONVERTER_FUNCTION)
@@ -146,8 +149,9 @@ def to(*args, rtype: tuple):
             * :doc:`/main-algorithms/froidure-pin/to-froidure-pin`;
             * :doc:`/data-structures/presentations/to-inverse-present`;
             * :doc:`/main-algorithms/knuth-bendix/to-knuth-bendix`;
-            * :doc:`/data-structures/presentations/to-present`; and
-            * :doc:`/main-algorithms/todd-coxeter/to-todd-coxeter`.
+            * :doc:`/data-structures/presentations/to-present`;
+            * :doc:`/main-algorithms/todd-coxeter/to-todd-coxeter`; and
+            * :doc:`/data-structures/word-graph/to-word-graph`.
 
 
     .. doctest::
@@ -198,7 +202,7 @@ def to(*args, rtype: tuple):
             "\n    * " + "\n    * ".join(possible_rtypes) + "\n"
         )
         raise TypeError(message) from error
-    return constructor(result)
+    return result if constructor is _WordGraph else constructor(result)
 
 
 __all__ = ["to"]

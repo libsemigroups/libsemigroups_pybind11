@@ -23,5 +23,6 @@ This page contains links to the documentation for the parts of
     meeter
     paths
     word-graph
+    to-word-graph
     paths-helpers
     word-graph-helpers

@@ -34,6 +34,9 @@ A summary of the possible conversions available in |libsemigroups_pybind11| of
 A tick indicates that this conversion is implemented, and a cross that it is not
 yet implemented.
 
+Conversions from :any:`Forest` to :any:`WordGraph`
+are also available; see :doc:`word-graph/to-word-graph`.
+
 Full API
 --------
 
