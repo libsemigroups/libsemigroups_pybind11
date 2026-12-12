@@ -33,6 +33,9 @@ created by that tool (via a `Co-authored-by:` line).
   fetch upstream changes from `github.com/libsemigroups/libsemigroups_pybind11`,
   and create a new branch incorporating the current upstream `main`. Preserve
   existing user changes; do not reset or discard them to update the checkout.
+- Create feature branches with `git switch --no-track -c <branch> origin/main`
+  (or the equivalent for the upstream remote). Do not configure them to track
+  upstream `main`; set an upstream only when publishing the feature branch.
 - Do not make assumptions about how `libsemigroups` source code functions
   without reviewing the relevant `libsemigroups` source code. Inspect the
   declarations and implementations for the version being bound before making

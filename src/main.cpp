@@ -149,5 +149,6 @@ namespace libsemigroups {
     init_to_present(m);
     init_to_present(m);
     init_to_todd_coxeter(m);
+    init_to_word_graph(m);
   }
 }  // namespace libsemigroups
