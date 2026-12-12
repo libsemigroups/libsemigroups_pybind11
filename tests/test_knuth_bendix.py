@@ -18,15 +18,24 @@ from libsemigroups_pybind11 import (
     POSITIVE_INFINITY,
     KnuthBendix,
     LenLexCmp,
+    LenWtLexCmp,
     LibsemigroupsError,
     Presentation,
+    RevLenLexCmp,
+    RevLenWtLexCmp,
+    RevRPOCmp,
+    RevWrCmp,
+    RevWtLenLexCmp,
     RPOCmp,
     StringRange,
+    WrCmp,
+    WtLenLexCmp,
     congruence_kind,
     is_obviously_infinite,
     knuth_bendix,
     presentation,
 )
+from libsemigroups_pybind11.detail.cxx_wrapper import to_cxx
 
 from .cong_common import check_congruence_common_return_policy
 from .runner import check_runner
@@ -36,6 +45,65 @@ def check_initialisation(*args):
     for rws in ("Set", "Trie"):
         kb = KnuthBendix(*args, rewriting_system=rws)
         kb.run()
+
+
+@pytest.mark.parametrize("system", ["Set", "Trie"])
+@pytest.mark.parametrize(("word", "letter"), [("String", "a"), ("Word", [0])])
+@pytest.mark.parametrize(
+    "order",
+    [
+        LenLexCmp(),
+        LenWtLexCmp([1]),
+        RPOCmp(),
+        RevLenLexCmp(),
+        RevLenWtLexCmp([1]),
+        RevRPOCmp(),
+        RevWrCmp([1]),
+        RevWtLenLexCmp([1]),
+        WrCmp([1]),
+        WtLenLexCmp([1]),
+    ],
+)
+def test_rewriting_systems(system, word, letter, order):
+    p = Presentation(letter)
+    presentation.add_rule(p, letter * 2, letter)
+    kb = KnuthBendix(congruence_kind.twosided, p, rewriting_system=system, order=order)
+    name = f"KnuthBendix{word}{type(order).__name__.removesuffix('Cmp')}{system}"
+    assert type(to_cxx(kb)).__name__ == name
+    assert kb.number_of_classes() == 1
+    assert kb.copy().reduce(letter * 3) == letter
+    assert list(knuth_bendix.normal_forms(kb)) == [letter]
+    assert kb.overlap_policy() == kb.options.overlap.ABC
+
+
+@pytest.mark.parametrize(
+    "order_type", [LenWtLexCmp, RevLenWtLexCmp, WrCmp, RevWrCmp, WtLenLexCmp, RevWtLenLexCmp]
+)
+def test_configured_order_values(order_type):
+    p = Presentation("ab")
+    presentation.add_rule(p, "a", "b")
+    for values in ([1, 2], [2, 1]):
+        order = order_type(values)
+        expected = "a" if order([0], [1]) else "b"
+        kb = KnuthBendix(congruence_kind.twosided, p, order=order)
+        assert kb.reduce("a") == kb.reduce("b") == expected
+
+        kb = KnuthBendix(word=str, rewriting_system="Set", order=order.copy())
+        assert kb.init(congruence_kind.twosided, p) is kb
+        kb = kb.copy()
+        assert kb.init().init(congruence_kind.twosided, p) is kb
+        assert kb.reduce("a") == kb.reduce("b") == expected
+
+
+def test_wreath_configuration():
+    p = Presentation("ab")
+    with pytest.raises(ValueError, match="expected at least 2 levels"):
+        KnuthBendix(congruence_kind.twosided, p, order=WrCmp([1]))
+    with pytest.raises(ValueError, match="expected at least 3 levels"):
+        KnuthBendix(congruence_kind.onesided, p, order=WrCmp([1, 2]))
+    kb = KnuthBendix(congruence_kind.onesided, p, order=WrCmp([1, 2, 1]))
+    kb.add_generating_pair("a", "b")
+    assert kb.contains("a", "b")
 
 
 def test_initialisation():

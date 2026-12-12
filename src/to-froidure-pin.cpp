@@ -52,12 +52,26 @@ namespace libsemigroups {
   }  // namespace
 
   void init_to_froidure_pin(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     // Congruence
     bind_to_froidure_pin<Congruence<std::string>>(m);
@@ -83,6 +97,41 @@ namespace libsemigroups {
     bind_to_froidure_pin<KnuthBendix<std::string, RevRPOTrie>>(m);
     bind_to_froidure_pin<KnuthBendix<word_type, RevRPOSet>>(m);
     bind_to_froidure_pin<KnuthBendix<word_type, RevRPOTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, LenWtLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, LenWtLexTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, LenWtLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, LenWtLexTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, RevLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, RevLenLexTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevLenLexTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, RevLenWtLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, RevLenWtLexTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevLenWtLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevLenWtLexTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, RevWrSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, RevWrTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevWrSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevWrTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, RevWtLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, RevWtLenLexTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevWtLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, RevWtLenLexTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, WrSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, WrTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, WrSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, WrTrie>>(m);
+
+    bind_to_froidure_pin<KnuthBendix<std::string, WtLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<std::string, WtLenLexTrie>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, WtLenLexSet>>(m);
+    bind_to_froidure_pin<KnuthBendix<word_type, WtLenLexTrie>>(m);
 
     // ToddCoxeter
     bind_to_froidure_pin<ToddCoxeter<std::string>>(m);

@@ -190,12 +190,26 @@ namespace libsemigroups {
   }  // namespace
 
   void init_to_present(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     ////////////////////////////////////////////////////////////////////////////
     // to<Presentation>
@@ -239,6 +253,41 @@ namespace libsemigroups {
     bind_kb_to_pres<word_type, RevRPOSet>(m);
     bind_kb_to_pres<word_type, RevRPOTrie>(m);
 
+    bind_kb_to_pres<std::string, LenWtLexSet>(m);
+    bind_kb_to_pres<std::string, LenWtLexTrie>(m);
+    bind_kb_to_pres<word_type, LenWtLexSet>(m);
+    bind_kb_to_pres<word_type, LenWtLexTrie>(m);
+
+    bind_kb_to_pres<std::string, RevLenLexSet>(m);
+    bind_kb_to_pres<std::string, RevLenLexTrie>(m);
+    bind_kb_to_pres<word_type, RevLenLexSet>(m);
+    bind_kb_to_pres<word_type, RevLenLexTrie>(m);
+
+    bind_kb_to_pres<std::string, RevLenWtLexSet>(m);
+    bind_kb_to_pres<std::string, RevLenWtLexTrie>(m);
+    bind_kb_to_pres<word_type, RevLenWtLexSet>(m);
+    bind_kb_to_pres<word_type, RevLenWtLexTrie>(m);
+
+    bind_kb_to_pres<std::string, RevWrSet>(m);
+    bind_kb_to_pres<std::string, RevWrTrie>(m);
+    bind_kb_to_pres<word_type, RevWrSet>(m);
+    bind_kb_to_pres<word_type, RevWrTrie>(m);
+
+    bind_kb_to_pres<std::string, RevWtLenLexSet>(m);
+    bind_kb_to_pres<std::string, RevWtLenLexTrie>(m);
+    bind_kb_to_pres<word_type, RevWtLenLexSet>(m);
+    bind_kb_to_pres<word_type, RevWtLenLexTrie>(m);
+
+    bind_kb_to_pres<std::string, WrSet>(m);
+    bind_kb_to_pres<std::string, WrTrie>(m);
+    bind_kb_to_pres<word_type, WrSet>(m);
+    bind_kb_to_pres<word_type, WrTrie>(m);
+
+    bind_kb_to_pres<std::string, WtLenLexSet>(m);
+    bind_kb_to_pres<std::string, WtLenLexTrie>(m);
+    bind_kb_to_pres<word_type, WtLenLexSet>(m);
+    bind_kb_to_pres<word_type, WtLenLexTrie>(m);
+
     bind_kb_to_pres_with_word<std::string, std::string, RPOSet>(m, "string");
     bind_kb_to_pres_with_word<std::string, std::string, RPOTrie>(m, "string");
     bind_kb_to_pres_with_word<word_type, std::string, RPOSet>(m, "string");
@@ -257,6 +306,91 @@ namespace libsemigroups {
     bind_kb_to_pres_with_word<std::string, word_type, RevRPOTrie>(m, "word");
     bind_kb_to_pres_with_word<word_type, word_type, RevRPOSet>(m, "word");
     bind_kb_to_pres_with_word<word_type, word_type, RevRPOTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, LenWtLexSet>(m,
+                                                                     "string");
+    bind_kb_to_pres_with_word<std::string, std::string, LenWtLexTrie>(m,
+                                                                      "string");
+    bind_kb_to_pres_with_word<word_type, std::string, LenWtLexSet>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, LenWtLexTrie>(m,
+                                                                    "string");
+    bind_kb_to_pres_with_word<std::string, word_type, LenWtLexSet>(m, "word");
+    bind_kb_to_pres_with_word<std::string, word_type, LenWtLexTrie>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, LenWtLexSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, LenWtLexTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, RevLenLexSet>(m,
+                                                                      "string");
+    bind_kb_to_pres_with_word<std::string, std::string, RevLenLexTrie>(
+        m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevLenLexSet>(m,
+                                                                    "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevLenLexTrie>(m,
+                                                                     "string");
+    bind_kb_to_pres_with_word<std::string, word_type, RevLenLexSet>(m, "word");
+    bind_kb_to_pres_with_word<std::string, word_type, RevLenLexTrie>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevLenLexSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevLenLexTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, RevLenWtLexSet>(
+        m, "string");
+    bind_kb_to_pres_with_word<std::string, std::string, RevLenWtLexTrie>(
+        m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevLenWtLexSet>(m,
+                                                                      "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevLenWtLexTrie>(
+        m, "string");
+    bind_kb_to_pres_with_word<std::string, word_type, RevLenWtLexSet>(m,
+                                                                      "word");
+    bind_kb_to_pres_with_word<std::string, word_type, RevLenWtLexTrie>(m,
+                                                                       "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevLenWtLexSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevLenWtLexTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, RevWrSet>(m, "string");
+    bind_kb_to_pres_with_word<std::string, std::string, RevWrTrie>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevWrSet>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevWrTrie>(m, "string");
+    bind_kb_to_pres_with_word<std::string, word_type, RevWrSet>(m, "word");
+    bind_kb_to_pres_with_word<std::string, word_type, RevWrTrie>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevWrSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevWrTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, RevWtLenLexSet>(
+        m, "string");
+    bind_kb_to_pres_with_word<std::string, std::string, RevWtLenLexTrie>(
+        m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevWtLenLexSet>(m,
+                                                                      "string");
+    bind_kb_to_pres_with_word<word_type, std::string, RevWtLenLexTrie>(
+        m, "string");
+    bind_kb_to_pres_with_word<std::string, word_type, RevWtLenLexSet>(m,
+                                                                      "word");
+    bind_kb_to_pres_with_word<std::string, word_type, RevWtLenLexTrie>(m,
+                                                                       "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevWtLenLexSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, RevWtLenLexTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, WrSet>(m, "string");
+    bind_kb_to_pres_with_word<std::string, std::string, WrTrie>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, WrSet>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, WrTrie>(m, "string");
+    bind_kb_to_pres_with_word<std::string, word_type, WrSet>(m, "word");
+    bind_kb_to_pres_with_word<std::string, word_type, WrTrie>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, WrSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, WrTrie>(m, "word");
+
+    bind_kb_to_pres_with_word<std::string, std::string, WtLenLexSet>(m,
+                                                                     "string");
+    bind_kb_to_pres_with_word<std::string, std::string, WtLenLexTrie>(m,
+                                                                      "string");
+    bind_kb_to_pres_with_word<word_type, std::string, WtLenLexSet>(m, "string");
+    bind_kb_to_pres_with_word<word_type, std::string, WtLenLexTrie>(m,
+                                                                    "string");
+    bind_kb_to_pres_with_word<std::string, word_type, WtLenLexSet>(m, "word");
+    bind_kb_to_pres_with_word<std::string, word_type, WtLenLexTrie>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, WtLenLexSet>(m, "word");
+    bind_kb_to_pres_with_word<word_type, word_type, WtLenLexTrie>(m, "word");
 
     // From FroidurePin
     bind_fp_to_pres<std::string>(m, "string");

@@ -14,16 +14,44 @@ from warnings import warn
 from _libsemigroups_pybind11 import (
     KnuthBendixStringLenLexSet as _KnuthBendixStringLenLexSet,
     KnuthBendixStringLenLexTrie as _KnuthBendixStringLenLexTrie,
+    KnuthBendixStringLenWtLexSet as _KnuthBendixStringLenWtLexSet,
+    KnuthBendixStringLenWtLexTrie as _KnuthBendixStringLenWtLexTrie,
+    KnuthBendixStringRevLenLexSet as _KnuthBendixStringRevLenLexSet,
+    KnuthBendixStringRevLenLexTrie as _KnuthBendixStringRevLenLexTrie,
+    KnuthBendixStringRevLenWtLexSet as _KnuthBendixStringRevLenWtLexSet,
+    KnuthBendixStringRevLenWtLexTrie as _KnuthBendixStringRevLenWtLexTrie,
     KnuthBendixStringRevRPOSet as _KnuthBendixStringRevRPOSet,
     KnuthBendixStringRevRPOTrie as _KnuthBendixStringRevRPOTrie,
+    KnuthBendixStringRevWrSet as _KnuthBendixStringRevWrSet,
+    KnuthBendixStringRevWrTrie as _KnuthBendixStringRevWrTrie,
+    KnuthBendixStringRevWtLenLexSet as _KnuthBendixStringRevWtLenLexSet,
+    KnuthBendixStringRevWtLenLexTrie as _KnuthBendixStringRevWtLenLexTrie,
     KnuthBendixStringRPOSet as _KnuthBendixStringRPOSet,
     KnuthBendixStringRPOTrie as _KnuthBendixStringRPOTrie,
+    KnuthBendixStringWrSet as _KnuthBendixStringWrSet,
+    KnuthBendixStringWrTrie as _KnuthBendixStringWrTrie,
+    KnuthBendixStringWtLenLexSet as _KnuthBendixStringWtLenLexSet,
+    KnuthBendixStringWtLenLexTrie as _KnuthBendixStringWtLenLexTrie,
     KnuthBendixWordLenLexSet as _KnuthBendixWordLenLexSet,
     KnuthBendixWordLenLexTrie as _KnuthBendixWordLenLexTrie,
+    KnuthBendixWordLenWtLexSet as _KnuthBendixWordLenWtLexSet,
+    KnuthBendixWordLenWtLexTrie as _KnuthBendixWordLenWtLexTrie,
+    KnuthBendixWordRevLenLexSet as _KnuthBendixWordRevLenLexSet,
+    KnuthBendixWordRevLenLexTrie as _KnuthBendixWordRevLenLexTrie,
+    KnuthBendixWordRevLenWtLexSet as _KnuthBendixWordRevLenWtLexSet,
+    KnuthBendixWordRevLenWtLexTrie as _KnuthBendixWordRevLenWtLexTrie,
     KnuthBendixWordRevRPOSet as _KnuthBendixWordRevRPOSet,
     KnuthBendixWordRevRPOTrie as _KnuthBendixWordRevRPOTrie,
+    KnuthBendixWordRevWrSet as _KnuthBendixWordRevWrSet,
+    KnuthBendixWordRevWrTrie as _KnuthBendixWordRevWrTrie,
+    KnuthBendixWordRevWtLenLexSet as _KnuthBendixWordRevWtLenLexSet,
+    KnuthBendixWordRevWtLenLexTrie as _KnuthBendixWordRevWtLenLexTrie,
     KnuthBendixWordRPOSet as _KnuthBendixWordRPOSet,
     KnuthBendixWordRPOTrie as _KnuthBendixWordRPOTrie,
+    KnuthBendixWordWrSet as _KnuthBendixWordWrSet,
+    KnuthBendixWordWrTrie as _KnuthBendixWordWrTrie,
+    KnuthBendixWordWtLenLexSet as _KnuthBendixWordWtLenLexSet,
+    KnuthBendixWordWtLenLexTrie as _KnuthBendixWordWtLenLexTrie,
     knuth_bendix_by_overlap_length as _knuth_bendix_by_overlap_length,
     knuth_bendix_is_reduced as _knuth_bendix_is_reduced,
     knuth_bendix_non_trivial_classes as _knuth_bendix_non_trivial_classes,
@@ -40,7 +68,20 @@ from .detail.cxx_wrapper import (
     wrap_cxx_free_fn as _wrap_cxx_free_fn,
 )
 from .detail.decorators import copydoc as _copydoc
-from .order import LenLexCmp as _LenLexCmp, RevRPOCmp as _RevRPOCmp, RPOCmp as _RPOCmp, _ClassCmp
+from .order import (
+    LenLexCmp as _LenLexCmp,
+    LenWtLexCmp as _LenWtLexCmp,
+    RevLenLexCmp as _RevLenLexCmp,
+    RevLenWtLexCmp as _RevLenWtLexCmp,
+    RevRPOCmp as _RevRPOCmp,
+    RevWrCmp as _RevWrCmp,
+    RevWtLenLexCmp as _RevWtLenLexCmp,
+    RPOCmp as _RPOCmp,
+    WrCmp as _WrCmp,
+    WtLenLexCmp as _WtLenLexCmp,
+    _ClassCmp,
+    _ConfiguredCmp,
+)
 from .presentation import Presentation as _Presentation
 
 ########################################################################
@@ -68,6 +109,34 @@ class KnuthBendix(_CongruenceCommon):
         (str, "Trie", _RevRPOCmp): _KnuthBendixStringRevRPOTrie,
         (list[int], "Set", _RevRPOCmp): _KnuthBendixWordRevRPOSet,
         (str, "Set", _RevRPOCmp): _KnuthBendixStringRevRPOSet,
+        (list[int], "Trie", _LenWtLexCmp): _KnuthBendixWordLenWtLexTrie,
+        (str, "Trie", _LenWtLexCmp): _KnuthBendixStringLenWtLexTrie,
+        (list[int], "Set", _LenWtLexCmp): _KnuthBendixWordLenWtLexSet,
+        (str, "Set", _LenWtLexCmp): _KnuthBendixStringLenWtLexSet,
+        (list[int], "Trie", _RevLenLexCmp): _KnuthBendixWordRevLenLexTrie,
+        (str, "Trie", _RevLenLexCmp): _KnuthBendixStringRevLenLexTrie,
+        (list[int], "Set", _RevLenLexCmp): _KnuthBendixWordRevLenLexSet,
+        (str, "Set", _RevLenLexCmp): _KnuthBendixStringRevLenLexSet,
+        (list[int], "Trie", _RevLenWtLexCmp): _KnuthBendixWordRevLenWtLexTrie,
+        (str, "Trie", _RevLenWtLexCmp): _KnuthBendixStringRevLenWtLexTrie,
+        (list[int], "Set", _RevLenWtLexCmp): _KnuthBendixWordRevLenWtLexSet,
+        (str, "Set", _RevLenWtLexCmp): _KnuthBendixStringRevLenWtLexSet,
+        (list[int], "Trie", _RevWrCmp): _KnuthBendixWordRevWrTrie,
+        (str, "Trie", _RevWrCmp): _KnuthBendixStringRevWrTrie,
+        (list[int], "Set", _RevWrCmp): _KnuthBendixWordRevWrSet,
+        (str, "Set", _RevWrCmp): _KnuthBendixStringRevWrSet,
+        (list[int], "Trie", _RevWtLenLexCmp): _KnuthBendixWordRevWtLenLexTrie,
+        (str, "Trie", _RevWtLenLexCmp): _KnuthBendixStringRevWtLenLexTrie,
+        (list[int], "Set", _RevWtLenLexCmp): _KnuthBendixWordRevWtLenLexSet,
+        (str, "Set", _RevWtLenLexCmp): _KnuthBendixStringRevWtLenLexSet,
+        (list[int], "Trie", _WrCmp): _KnuthBendixWordWrTrie,
+        (str, "Trie", _WrCmp): _KnuthBendixStringWrTrie,
+        (list[int], "Set", _WrCmp): _KnuthBendixWordWrSet,
+        (str, "Set", _WrCmp): _KnuthBendixStringWrSet,
+        (list[int], "Trie", _WtLenLexCmp): _KnuthBendixWordWtLenLexTrie,
+        (str, "Trie", _WtLenLexCmp): _KnuthBendixStringWtLenLexTrie,
+        (list[int], "Set", _WtLenLexCmp): _KnuthBendixWordWtLenLexSet,
+        (str, "Set", _WtLenLexCmp): _KnuthBendixStringWtLenLexSet,
     }
 
     _cxx_type_to_py_template_params = dict(
@@ -96,14 +165,14 @@ class KnuthBendix(_CongruenceCommon):
                 DeprecationWarning,
                 2,
             )
-            if kwargs["rewriter"] not in ("RewriteFromLeft", "RewriteTrie"):
-                rewriter = kwargs["rewriter"]
+            rewriter = kwargs.pop("rewriter")
+            if rewriter not in ("RewriteFromLeft", "RewriteTrie"):
                 raise TypeError(
                     'expected the keyword argument "rewriter" to be '
                     f'"RewriteFromLeft" or "RewriteTrie", but found "{rewriter}"'
                 )
-            order = _LenLexCmp
-            if kwargs["rewriter"] == "RewriteFromLeft":
+            order = _default_order_parameter
+            if rewriter == "RewriteFromLeft":
                 rewriting_system = "Set"
             else:
                 rewriting_system = "Trie"
@@ -117,26 +186,35 @@ Found {len(args)} positional arguments and keyword arguments
 
         super().__init__(*args, wrong_num_args_msg=msg, **kwargs)
         if _to_cxx(self) is not None:
+            self.options = _to_cxx(self).options
             return
         # args + kwargs are o/w checked by super().__init__ above
-        if len(args) == 2:
-            if not isinstance(args[1], _Presentation):
-                raise TypeError(
-                    f"expected the 2nd argument to be a Presentation, but found {type(args[1])}"
-                )
-            if not isinstance(order, _ClassCmp):
-                raise TypeError(
-                    "expected the 3rd argument to be reduction ordering (LenLexCmp, RPOCmp, ...),"
-                    f" but found {type(order)}"
-                )
-            if order.has_alphabet:
-                raise TypeError(
-                    "the 3rd argument must not have an alphabet defined (to avoid "
-                    "conflicting with the alphabet of the 2nd argument (Presentation))"
-                )
+        if len(args) == 2 and not isinstance(args[1], _Presentation):
+            raise TypeError(
+                f"expected the 2nd argument to be a Presentation, but found {type(args[1])}"
+            )
+        if not isinstance(order, _ClassCmp):
+            raise TypeError(
+                "expected the 3rd argument to be reduction ordering (LenLexCmp, RPOCmp, ...),"
+                f" but found {type(order)}"
+            )
+        if order.has_alphabet:
+            raise TypeError(
+                "the 3rd argument must not have an alphabet defined (to avoid "
+                "conflicting with the alphabet of the 2nd argument (Presentation))"
+            )
 
+        if len(args) == 2:
             self.py_template_params = args[1].py_template_params + (rewriting_system, type(order))
+        elif rewriting_system != "Trie" or order is not _default_order_parameter:
+            self.py_template_params += (rewriting_system, type(order))
+
+        if isinstance(order, (_WrCmp, _RevWrCmp)):
+            args += (order.levels(),)
+        elif isinstance(order, _ConfiguredCmp):
+            args += (order.weights(),)
         self.init_cxx_obj(*args)
+        self.options = _to_cxx(self).options
 
 
 ########################################################################
@@ -158,6 +236,41 @@ _register_cxx_wrapped_type(_KnuthBendixStringRevRPOTrie, KnuthBendix)
 _register_cxx_wrapped_type(_KnuthBendixWordRevRPOTrie, KnuthBendix)
 _register_cxx_wrapped_type(_KnuthBendixStringRevRPOSet, KnuthBendix)
 _register_cxx_wrapped_type(_KnuthBendixWordRevRPOSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringLenWtLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordLenWtLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringLenWtLexSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordLenWtLexSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringRevLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringRevLenLexSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevLenLexSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringRevLenWtLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevLenWtLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringRevLenWtLexSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevLenWtLexSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringRevWrTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevWrTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringRevWrSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevWrSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringRevWtLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevWtLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringRevWtLenLexSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordRevWtLenLexSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringWrTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordWrTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringWrSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordWrSet, KnuthBendix)
+
+_register_cxx_wrapped_type(_KnuthBendixStringWtLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordWtLenLexTrie, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixStringWtLenLexSet, KnuthBendix)
+_register_cxx_wrapped_type(_KnuthBendixWordWtLenLexSet, KnuthBendix)
 
 ########################################################################
 # Helpers

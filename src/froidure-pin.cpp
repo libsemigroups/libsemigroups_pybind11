@@ -1277,12 +1277,26 @@ This function returns the element of *fp* obtained by evaluating *w*.
   }    // namespace
 
   void init_froidure_pin(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     bind_froidure_pin_stateless<Transf<0, uint8_t>>(m, "Transf1");
     bind_froidure_pin_stateless<Transf<0, uint16_t>>(m, "Transf2");
@@ -1342,6 +1356,90 @@ This function returns the element of *fp* obtained by evaluating *w*.
         m, "KBEWordRevRPOSet");
     bind_froidure_pin_stateful<detail::KBE<KnuthBendix<word_type, RevRPOTrie>>>(
         m, "KBEWordRevRPOTrie");
+
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, LenWtLexSet>>>(
+        m, "KBEStringLenWtLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, LenWtLexTrie>>>(
+        m, "KBEStringLenWtLexTrie");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, LenWtLexSet>>>(m,
+                                                          "KBEWordLenWtLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, LenWtLexTrie>>>(
+        m, "KBEWordLenWtLexTrie");
+
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevLenLexSet>>>(
+        m, "KBEStringRevLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevLenLexTrie>>>(
+        m, "KBEStringRevLenLexTrie");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevLenLexSet>>>(
+        m, "KBEWordRevLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevLenLexTrie>>>(
+        m, "KBEWordRevLenLexTrie");
+
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevLenWtLexSet>>>(
+        m, "KBEStringRevLenWtLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevLenWtLexTrie>>>(
+        m, "KBEStringRevLenWtLexTrie");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevLenWtLexSet>>>(
+        m, "KBEWordRevLenWtLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevLenWtLexTrie>>>(
+        m, "KBEWordRevLenWtLexTrie");
+
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<std::string, RevWrSet>>>(
+        m, "KBEStringRevWrSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevWrTrie>>>(m,
+                                                          "KBEStringRevWrTrie");
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<word_type, RevWrSet>>>(
+        m, "KBEWordRevWrSet");
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<word_type, RevWrTrie>>>(
+        m, "KBEWordRevWrTrie");
+
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevWtLenLexSet>>>(
+        m, "KBEStringRevWtLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, RevWtLenLexTrie>>>(
+        m, "KBEStringRevWtLenLexTrie");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevWtLenLexSet>>>(
+        m, "KBEWordRevWtLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, RevWtLenLexTrie>>>(
+        m, "KBEWordRevWtLenLexTrie");
+
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<std::string, WrSet>>>(
+        m, "KBEStringWrSet");
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<std::string, WrTrie>>>(
+        m, "KBEStringWrTrie");
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<word_type, WrSet>>>(
+        m, "KBEWordWrSet");
+    bind_froidure_pin_stateful<detail::KBE<KnuthBendix<word_type, WrTrie>>>(
+        m, "KBEWordWrTrie");
+
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, WtLenLexSet>>>(
+        m, "KBEStringWtLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<std::string, WtLenLexTrie>>>(
+        m, "KBEStringWtLenLexTrie");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, WtLenLexSet>>>(m,
+                                                          "KBEWordWtLenLexSet");
+    bind_froidure_pin_stateful<
+        detail::KBE<KnuthBendix<word_type, WtLenLexTrie>>>(
+        m, "KBEWordWtLenLexTrie");
 
     bind_froidure_pin_stateful<detail::KE<std::string>>(m, "KEString");
     bind_froidure_pin_stateful<detail::KE<detail::MultiView<std::string>>>(
