@@ -77,6 +77,7 @@ namespace libsemigroups {
   void init_to_present(py::module&);
   void init_to_present(py::module&);
   void init_to_todd_coxeter(py::module&);
+  void init_to_word_graph(py::module&);
   void init_todd_coxeter(py::module&);
   void init_transf(py::module&);
   void init_types(py::module&);

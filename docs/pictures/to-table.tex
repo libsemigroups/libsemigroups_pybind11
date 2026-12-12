@@ -9,9 +9,10 @@
 
 \begin{document}
 
-\begin{tabular}{l|c|c|c|c|c|c|c|c|c|c|c}
+\begin{tabular}{l|c|c|c|c|c|c|c|c|c|c|c|c}
   &
   \rotatebox{90}{\texttt{Congruence}}            &
+  \rotatebox{90}{\texttt{Forest}}               &
   \rotatebox{90}{\texttt{FroidurePin}}           &
   \rotatebox{90}{\texttt{InversePresentation}}   &
   \rotatebox{90}{\texttt{Kambites}}              &
@@ -24,36 +25,38 @@
   \rotatebox{90}{\texttt{WordGraph}}
   \\
   \midrule
-  \texttt{to(*args, rtype=Congruence)}          & \xmark & \cmark &
+  \texttt{to(*args, rtype=Congruence)}          & \xmark & \xmark & \cmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark
   & \cmark \\\hline
-  \texttt{to(*args, rtype=FroidurePin)}         & \cmark & \xmark &
+  \texttt{to(*args, rtype=FroidurePin)}         & \cmark & \xmark & \xmark &
   \xmark & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark & \cmark
   & \cmark \\\hline
-  \texttt{to(*args, rtype=InversePresentation)} & \xmark & \xmark &
+  \texttt{to(*args, rtype=InversePresentation)} & \xmark & \xmark & \xmark &
   \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=Kambites)}            & \xmark & \xmark &
+  \texttt{to(*args, rtype=Kambites)}            & \xmark & \xmark & \xmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=KnuthBendix)}         & \xmark & \cmark &
+  \texttt{to(*args, rtype=KnuthBendix)}         & \xmark & \xmark & \cmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=Konieczny)}           & \xmark & \xmark &
+  \texttt{to(*args, rtype=Konieczny)}           & \xmark & \xmark & \xmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=Presentation)}        & \cmark & \cmark &
+  \texttt{to(*args, rtype=Presentation)}        & \cmark & \xmark & \cmark &
   \xmark & \cmark & \cmark & \xmark & \cmark & \xmark & \cmark & \cmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=SchreierSims)}        & \xmark & \xmark &
+  \texttt{to(*args, rtype=SchreierSims)}        & \xmark & \xmark & \xmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=Stephen)}             & \xmark & \xmark &
+  \texttt{to(*args, rtype=Stephen)}             & \xmark & \xmark & \xmark &
   \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark
   & \xmark \\\hline
-  \texttt{to(*args, rtype=ToddCoxeter)}         & \xmark & \cmark &
+  \texttt{to(*args, rtype=ToddCoxeter)}         & \xmark & \xmark & \cmark &
   \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark
-  & \xmark \\
+  & \xmark \\\hline
+  \texttt{to(*args, rtype=WordGraph)}          & \xmark & \cmark &
+  \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
 \end{tabular}
 % \cmark = implemented, \xmark = not yet implemented, -
 % = not applicable
