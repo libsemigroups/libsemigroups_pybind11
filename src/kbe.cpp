@@ -73,12 +73,26 @@ namespace libsemigroups {
   }
 
   void init_kbe(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     // LenLex
     using KBEStringLenLexTrie
@@ -114,5 +128,100 @@ namespace libsemigroups {
     bind_kbe<KBEWordRevRPOTrie>(m, "KBEWordRevRPOTrie");
     bind_kbe<KBEStringRevRPOSet>(m, "KBEStringRevRPOSet");
     bind_kbe<KBEWordRevRPOSet>(m, "KBEWordRevRPOSet");
+
+    // LenWtLex
+    using KBEStringLenWtLexTrie
+        = detail::KBE<KnuthBendix<std::string, LenWtLexTrie>>;
+    using KBEWordLenWtLexTrie
+        = detail::KBE<KnuthBendix<word_type, LenWtLexTrie>>;
+    using KBEStringLenWtLexSet
+        = detail::KBE<KnuthBendix<std::string, LenWtLexSet>>;
+    using KBEWordLenWtLexSet = detail::KBE<KnuthBendix<word_type, LenWtLexSet>>;
+
+    bind_kbe<KBEStringLenWtLexTrie>(m, "KBEStringLenWtLexTrie");
+    bind_kbe<KBEWordLenWtLexTrie>(m, "KBEWordLenWtLexTrie");
+    bind_kbe<KBEStringLenWtLexSet>(m, "KBEStringLenWtLexSet");
+    bind_kbe<KBEWordLenWtLexSet>(m, "KBEWordLenWtLexSet");
+
+    // RevLenLex
+    using KBEStringRevLenLexTrie
+        = detail::KBE<KnuthBendix<std::string, RevLenLexTrie>>;
+    using KBEWordRevLenLexTrie
+        = detail::KBE<KnuthBendix<word_type, RevLenLexTrie>>;
+    using KBEStringRevLenLexSet
+        = detail::KBE<KnuthBendix<std::string, RevLenLexSet>>;
+    using KBEWordRevLenLexSet
+        = detail::KBE<KnuthBendix<word_type, RevLenLexSet>>;
+
+    bind_kbe<KBEStringRevLenLexTrie>(m, "KBEStringRevLenLexTrie");
+    bind_kbe<KBEWordRevLenLexTrie>(m, "KBEWordRevLenLexTrie");
+    bind_kbe<KBEStringRevLenLexSet>(m, "KBEStringRevLenLexSet");
+    bind_kbe<KBEWordRevLenLexSet>(m, "KBEWordRevLenLexSet");
+
+    // RevLenWtLex
+    using KBEStringRevLenWtLexTrie
+        = detail::KBE<KnuthBendix<std::string, RevLenWtLexTrie>>;
+    using KBEWordRevLenWtLexTrie
+        = detail::KBE<KnuthBendix<word_type, RevLenWtLexTrie>>;
+    using KBEStringRevLenWtLexSet
+        = detail::KBE<KnuthBendix<std::string, RevLenWtLexSet>>;
+    using KBEWordRevLenWtLexSet
+        = detail::KBE<KnuthBendix<word_type, RevLenWtLexSet>>;
+
+    bind_kbe<KBEStringRevLenWtLexTrie>(m, "KBEStringRevLenWtLexTrie");
+    bind_kbe<KBEWordRevLenWtLexTrie>(m, "KBEWordRevLenWtLexTrie");
+    bind_kbe<KBEStringRevLenWtLexSet>(m, "KBEStringRevLenWtLexSet");
+    bind_kbe<KBEWordRevLenWtLexSet>(m, "KBEWordRevLenWtLexSet");
+
+    // RevWr
+    using KBEStringRevWrTrie = detail::KBE<KnuthBendix<std::string, RevWrTrie>>;
+    using KBEWordRevWrTrie   = detail::KBE<KnuthBendix<word_type, RevWrTrie>>;
+    using KBEStringRevWrSet  = detail::KBE<KnuthBendix<std::string, RevWrSet>>;
+    using KBEWordRevWrSet    = detail::KBE<KnuthBendix<word_type, RevWrSet>>;
+
+    bind_kbe<KBEStringRevWrTrie>(m, "KBEStringRevWrTrie");
+    bind_kbe<KBEWordRevWrTrie>(m, "KBEWordRevWrTrie");
+    bind_kbe<KBEStringRevWrSet>(m, "KBEStringRevWrSet");
+    bind_kbe<KBEWordRevWrSet>(m, "KBEWordRevWrSet");
+
+    // RevWtLenLex
+    using KBEStringRevWtLenLexTrie
+        = detail::KBE<KnuthBendix<std::string, RevWtLenLexTrie>>;
+    using KBEWordRevWtLenLexTrie
+        = detail::KBE<KnuthBendix<word_type, RevWtLenLexTrie>>;
+    using KBEStringRevWtLenLexSet
+        = detail::KBE<KnuthBendix<std::string, RevWtLenLexSet>>;
+    using KBEWordRevWtLenLexSet
+        = detail::KBE<KnuthBendix<word_type, RevWtLenLexSet>>;
+
+    bind_kbe<KBEStringRevWtLenLexTrie>(m, "KBEStringRevWtLenLexTrie");
+    bind_kbe<KBEWordRevWtLenLexTrie>(m, "KBEWordRevWtLenLexTrie");
+    bind_kbe<KBEStringRevWtLenLexSet>(m, "KBEStringRevWtLenLexSet");
+    bind_kbe<KBEWordRevWtLenLexSet>(m, "KBEWordRevWtLenLexSet");
+
+    // Wr
+    using KBEStringWrTrie = detail::KBE<KnuthBendix<std::string, WrTrie>>;
+    using KBEWordWrTrie   = detail::KBE<KnuthBendix<word_type, WrTrie>>;
+    using KBEStringWrSet  = detail::KBE<KnuthBendix<std::string, WrSet>>;
+    using KBEWordWrSet    = detail::KBE<KnuthBendix<word_type, WrSet>>;
+
+    bind_kbe<KBEStringWrTrie>(m, "KBEStringWrTrie");
+    bind_kbe<KBEWordWrTrie>(m, "KBEWordWrTrie");
+    bind_kbe<KBEStringWrSet>(m, "KBEStringWrSet");
+    bind_kbe<KBEWordWrSet>(m, "KBEWordWrSet");
+
+    // WtLenLex
+    using KBEStringWtLenLexTrie
+        = detail::KBE<KnuthBendix<std::string, WtLenLexTrie>>;
+    using KBEWordWtLenLexTrie
+        = detail::KBE<KnuthBendix<word_type, WtLenLexTrie>>;
+    using KBEStringWtLenLexSet
+        = detail::KBE<KnuthBendix<std::string, WtLenLexSet>>;
+    using KBEWordWtLenLexSet = detail::KBE<KnuthBendix<word_type, WtLenLexSet>>;
+
+    bind_kbe<KBEStringWtLenLexTrie>(m, "KBEStringWtLenLexTrie");
+    bind_kbe<KBEWordWtLenLexTrie>(m, "KBEWordWtLenLexTrie");
+    bind_kbe<KBEStringWtLenLexSet>(m, "KBEStringWtLenLexSet");
+    bind_kbe<KBEWordWtLenLexSet>(m, "KBEWordWtLenLexSet");
   }
 }  // namespace libsemigroups

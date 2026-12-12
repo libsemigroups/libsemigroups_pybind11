@@ -36,11 +36,37 @@ namespace libsemigroups {
   namespace py = pybind11;
   using std::literals::operator""sv;
 
+  // Keep the previous size check for reference until libsemigroups validates
+  // reduction orders.
+  /*
+  template <typename Order>
+  void validate_knuth_bendix_order(congruence_kind knd,
+                                   size_t          alphabet_size,
+                                   size_t          nr_values) {
+    // A one-sided congruence uses an extra letter for generating pairs.
+    size_t const required = alphabet_size + (knd == congruence_kind::onesided);
+    if (nr_values < required) {
+      constexpr bool uses_levels
+          = std::is_same_v<Order, WrCmp<Default, false>>
+            || std::is_same_v<Order, RevWrCmp<Default, false>>;
+      throw py::value_error(fmt::format("expected at least {} {}, found {}",
+                                        required,
+                                        uses_levels ? "levels" : "weights",
+                                        nr_values));
+    }
+  }
+  */
+
   namespace {
     template <typename Word, typename Rewriter>
     void bind_knuth_bendix(py::module& m, std::string const& name) {
       using KnuthBendix_     = KnuthBendix<Word, Rewriter>;
       using KnuthBendixImpl_ = detail::KnuthBendixImpl<Rewriter>;
+      // The next line is a bit convoluted because we only expose the Cmp
+      // functors with check = true in the python bindings but we require the
+      // check = false variants in KnuthBendix_/Impl_
+      using Order =
+          typename Rewriter::template reduction_order_template<Default, true>;
 
       py::class_<KnuthBendix_, KnuthBendixImpl_> thing(m,
                                                        name.c_str(),
@@ -91,14 +117,52 @@ nested class :any:`KnuthBendix.options`.
       def_construct_default(
           thing,
           "KnuthBendix",
-          doc{.extra_kwargs     = ", rewriting_system: str, order: Order",
+          doc{.extra_kwargs     = ", rewriting_system: str = 'Trie'",
               .extra_kwargs_doc = R"pbdoc(
-    * **rewriting_system** (*str*) -- the type of rewriting system to use, must be either ``"Trie"`` or ``"Set"``.
-    * **order** (*Order*) -- the reduction ordering to use, must be either :any:`Order.lenlex`, :any:`Order.rpo` or :any:`Order.rev_rpo`.)pbdoc"sv});
-
+    * **rewriting_system** (*str*) -- use a trie (``"Trie"``, the default) or a set (``"Set"``).)pbdoc"sv});
       def_init_default(thing, "KnuthBendix");
-      def_construct_kind_presentation(thing, "KnuthBendix");
-      def_init_kind_presentation(thing, "KnuthBendix");
+
+      thing.def(
+          py::init<congruence_kind, Presentation<Word> const&, Order const&>(),
+          py::arg("knd"),
+          py::arg("p"),
+          py::arg("order") = LenLexCmp<Default, true>(),
+          R"pbdoc(
+:sig=(self: KnuthBendix, knd: congruence_kind, p: Presentation, *, rewriting_system: str = 'Trie', order = LenLexCmp()) -> None:
+:only-document-once:
+)pbdoc");
+
+      thing.def(
+          "init",
+          [](KnuthBendix_&             self,
+             congruence_kind           knd,
+             Presentation<Word> const& p,
+             Order const&              order) -> KnuthBendix_& {
+            return self.init(knd, p, order);
+          },
+          py::arg("knd"),
+          py::arg("p"),
+          py::arg("order") = LenLexCmp<Default, true>(),
+          py::return_value_policy::reference_internal,
+          R"pbdoc(
+:sig=(self: KnuthBendix, knd: congruence_kind, p: Presentation, order) -> KnuthBendix:
+
+Re-initialise the instance with *knd*, *p* and a reduction order *order*.
+
+:param knd: the kind (`onesided` or `twosided`) of the congruence.
+:type knd: congruence_kind
+:param p: the presentation.
+:type p: Presentation
+:param order: a comparison object of the same type as the current order,
+    without an alphabet.
+
+:returns: *self*.
+:rtype: KnuthBendix
+
+:raises TypeError: if *order* has a different type or an explicit alphabet.
+:raises LibsemigroupsError: if *p* is not valid.
+)pbdoc");
+
       def_copy(thing, "KnuthBendix");
       // number_of_classes is implemented in KnuthBendixImpl_
       def_generating_pairs(thing, "KnuthBendix");
@@ -455,12 +519,26 @@ redundant in this way, then ``None`` is returned.
   }
 
   void init_knuth_bendix(py::module& m) {
-    using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-    using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-    using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-    using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-    using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-    using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+    using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+    using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+    using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+    using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+    using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+    using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+    using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+    using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+    using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+    using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+    using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+    using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+    using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+    using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+    using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+    using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+    using WrSet           = detail::RewritingSystemSet<WrCmp>;
+    using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+    using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+    using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
     bind_knuth_bendix<word_type, LenLexTrie>(m, "KnuthBendixWordLenLexTrie");
     bind_knuth_bendix<word_type, LenLexSet>(m, "KnuthBendixWordLenLexSet");
@@ -478,6 +556,59 @@ redundant in this way, then ``None`` is returned.
     bind_knuth_bendix<std::string, RevRPOTrie>(m,
                                                "KnuthBendixStringRevRPOTrie");
     bind_knuth_bendix<std::string, RevRPOSet>(m, "KnuthBendixStringRevRPOSet");
+
+    bind_knuth_bendix<word_type, LenWtLexTrie>(m,
+                                               "KnuthBendixWordLenWtLexTrie");
+    bind_knuth_bendix<word_type, LenWtLexSet>(m, "KnuthBendixWordLenWtLexSet");
+    bind_knuth_bendix<std::string, LenWtLexTrie>(
+        m, "KnuthBendixStringLenWtLexTrie");
+    bind_knuth_bendix<std::string, LenWtLexSet>(m,
+                                                "KnuthBendixStringLenWtLexSet");
+
+    bind_knuth_bendix<word_type, RevLenLexTrie>(m,
+                                                "KnuthBendixWordRevLenLexTrie");
+    bind_knuth_bendix<word_type, RevLenLexSet>(m,
+                                               "KnuthBendixWordRevLenLexSet");
+    bind_knuth_bendix<std::string, RevLenLexTrie>(
+        m, "KnuthBendixStringRevLenLexTrie");
+    bind_knuth_bendix<std::string, RevLenLexSet>(
+        m, "KnuthBendixStringRevLenLexSet");
+
+    bind_knuth_bendix<word_type, RevLenWtLexTrie>(
+        m, "KnuthBendixWordRevLenWtLexTrie");
+    bind_knuth_bendix<word_type, RevLenWtLexSet>(
+        m, "KnuthBendixWordRevLenWtLexSet");
+    bind_knuth_bendix<std::string, RevLenWtLexTrie>(
+        m, "KnuthBendixStringRevLenWtLexTrie");
+    bind_knuth_bendix<std::string, RevLenWtLexSet>(
+        m, "KnuthBendixStringRevLenWtLexSet");
+
+    bind_knuth_bendix<word_type, RevWrTrie>(m, "KnuthBendixWordRevWrTrie");
+    bind_knuth_bendix<word_type, RevWrSet>(m, "KnuthBendixWordRevWrSet");
+    bind_knuth_bendix<std::string, RevWrTrie>(m, "KnuthBendixStringRevWrTrie");
+    bind_knuth_bendix<std::string, RevWrSet>(m, "KnuthBendixStringRevWrSet");
+
+    bind_knuth_bendix<word_type, RevWtLenLexTrie>(
+        m, "KnuthBendixWordRevWtLenLexTrie");
+    bind_knuth_bendix<word_type, RevWtLenLexSet>(
+        m, "KnuthBendixWordRevWtLenLexSet");
+    bind_knuth_bendix<std::string, RevWtLenLexTrie>(
+        m, "KnuthBendixStringRevWtLenLexTrie");
+    bind_knuth_bendix<std::string, RevWtLenLexSet>(
+        m, "KnuthBendixStringRevWtLenLexSet");
+
+    bind_knuth_bendix<word_type, WrTrie>(m, "KnuthBendixWordWrTrie");
+    bind_knuth_bendix<word_type, WrSet>(m, "KnuthBendixWordWrSet");
+    bind_knuth_bendix<std::string, WrTrie>(m, "KnuthBendixStringWrTrie");
+    bind_knuth_bendix<std::string, WrSet>(m, "KnuthBendixStringWrSet");
+
+    bind_knuth_bendix<word_type, WtLenLexTrie>(m,
+                                               "KnuthBendixWordWtLenLexTrie");
+    bind_knuth_bendix<word_type, WtLenLexSet>(m, "KnuthBendixWordWtLenLexSet");
+    bind_knuth_bendix<std::string, WtLenLexTrie>(
+        m, "KnuthBendixStringWtLenLexTrie");
+    bind_knuth_bendix<std::string, WtLenLexSet>(m,
+                                                "KnuthBendixStringWtLenLexSet");
 
     bind_normal_form_range<word_type, LenLexTrie>(
         m, "KnuthBendixNormalFormRangeWordLenLexTrie");
@@ -505,6 +636,69 @@ redundant in this way, then ``None`` is returned.
         m, "KnuthBendixNormalFormRangeStringRevRPOTrie");
     bind_normal_form_range<std::string, RevRPOSet>(
         m, "KnuthBendixNormalFormRangeStringRevRPOSet");
+
+    bind_normal_form_range<word_type, LenWtLexTrie>(
+        m, "KnuthBendixNormalFormRangeWordLenWtLexTrie");
+    bind_normal_form_range<word_type, LenWtLexSet>(
+        m, "KnuthBendixNormalFormRangeWordLenWtLexSet");
+    bind_normal_form_range<std::string, LenWtLexTrie>(
+        m, "KnuthBendixNormalFormRangeStringLenWtLexTrie");
+    bind_normal_form_range<std::string, LenWtLexSet>(
+        m, "KnuthBendixNormalFormRangeStringLenWtLexSet");
+
+    bind_normal_form_range<word_type, RevLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeWordRevLenLexTrie");
+    bind_normal_form_range<word_type, RevLenLexSet>(
+        m, "KnuthBendixNormalFormRangeWordRevLenLexSet");
+    bind_normal_form_range<std::string, RevLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeStringRevLenLexTrie");
+    bind_normal_form_range<std::string, RevLenLexSet>(
+        m, "KnuthBendixNormalFormRangeStringRevLenLexSet");
+
+    bind_normal_form_range<word_type, RevLenWtLexTrie>(
+        m, "KnuthBendixNormalFormRangeWordRevLenWtLexTrie");
+    bind_normal_form_range<word_type, RevLenWtLexSet>(
+        m, "KnuthBendixNormalFormRangeWordRevLenWtLexSet");
+    bind_normal_form_range<std::string, RevLenWtLexTrie>(
+        m, "KnuthBendixNormalFormRangeStringRevLenWtLexTrie");
+    bind_normal_form_range<std::string, RevLenWtLexSet>(
+        m, "KnuthBendixNormalFormRangeStringRevLenWtLexSet");
+
+    bind_normal_form_range<word_type, RevWrTrie>(
+        m, "KnuthBendixNormalFormRangeWordRevWrTrie");
+    bind_normal_form_range<word_type, RevWrSet>(
+        m, "KnuthBendixNormalFormRangeWordRevWrSet");
+    bind_normal_form_range<std::string, RevWrTrie>(
+        m, "KnuthBendixNormalFormRangeStringRevWrTrie");
+    bind_normal_form_range<std::string, RevWrSet>(
+        m, "KnuthBendixNormalFormRangeStringRevWrSet");
+
+    bind_normal_form_range<word_type, RevWtLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeWordRevWtLenLexTrie");
+    bind_normal_form_range<word_type, RevWtLenLexSet>(
+        m, "KnuthBendixNormalFormRangeWordRevWtLenLexSet");
+    bind_normal_form_range<std::string, RevWtLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeStringRevWtLenLexTrie");
+    bind_normal_form_range<std::string, RevWtLenLexSet>(
+        m, "KnuthBendixNormalFormRangeStringRevWtLenLexSet");
+
+    bind_normal_form_range<word_type, WrTrie>(
+        m, "KnuthBendixNormalFormRangeWordWrTrie");
+    bind_normal_form_range<word_type, WrSet>(
+        m, "KnuthBendixNormalFormRangeWordWrSet");
+    bind_normal_form_range<std::string, WrTrie>(
+        m, "KnuthBendixNormalFormRangeStringWrTrie");
+    bind_normal_form_range<std::string, WrSet>(
+        m, "KnuthBendixNormalFormRangeStringWrSet");
+
+    bind_normal_form_range<word_type, WtLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeWordWtLenLexTrie");
+    bind_normal_form_range<word_type, WtLenLexSet>(
+        m, "KnuthBendixNormalFormRangeWordWtLenLexSet");
+    bind_normal_form_range<std::string, WtLenLexTrie>(
+        m, "KnuthBendixNormalFormRangeStringWtLenLexTrie");
+    bind_normal_form_range<std::string, WtLenLexSet>(
+        m, "KnuthBendixNormalFormRangeStringWtLenLexSet");
 
     bind_redundant_rule<std::string>(m);
     bind_redundant_rule<word_type>(m);

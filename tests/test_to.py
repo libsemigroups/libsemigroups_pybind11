@@ -43,14 +43,21 @@ from libsemigroups_pybind11 import (
     Kambites,
     KnuthBendix,
     LenLexCmp,
+    LenWtLexCmp,
     LibsemigroupsError,
     Presentation,
+    RevLenLexCmp,
+    RevLenWtLexCmp,
     RevRPOCmp,
+    RevWrCmp,
+    RevWtLenLexCmp,
     RPOCmp,
     Stephen,
     ToddCoxeter,
     Transf,
     WordGraph,
+    WrCmp,
+    WtLenLexCmp,
     congruence_kind,
     presentation,
     to,
@@ -936,6 +943,79 @@ def test_to_InversePresentation_048():
 # KnuthBendix
 ###############################################################################
 
+
+@pytest.mark.parametrize("system", ["Set", "Trie"])
+@pytest.mark.parametrize("word", [str, list[int]])
+@pytest.mark.parametrize(
+    "order",
+    [
+        LenLexCmp(),
+        RevLenLexCmp(),
+        RPOCmp(),
+        RevRPOCmp(),
+        LenWtLexCmp([2, 1]),
+        RevLenWtLexCmp([2, 1]),
+        WtLenLexCmp([2, 1]),
+        RevWtLenLexCmp([2, 1]),
+        WrCmp([2, 1]),
+        RevWrCmp([2, 1]),
+    ],
+)
+def test_knuth_bendix_order_conversions(system, word, order):
+    kind = congruence_kind.twosided
+    tc = ToddCoxeter(kind, sample_pres(word))
+    kb = to(kind, tc, rtype=(KnuthBendix, system, order))
+    assert kb.py_template_params == (word, system, type(order))
+    assert kb.number_of_classes() == 3
+    assert to(kb, rtype=(Presentation,)) == to(kb, rtype=(Presentation, word))
+    other = list[int] if word is str else str
+    assert to(kb, rtype=(Presentation, other)).alphabet() == sample_pres(other).alphabet()
+    assert to(kind, kb, rtype=(ToddCoxeter,)).number_of_classes() == 3
+
+    fp = to(kb, rtype=(FroidurePin,))
+    assert fp.size() == 3
+    converted = to(kind, fp, rtype=(KnuthBendix, word, system, order))
+    assert converted.py_template_params == kb.py_template_params
+    assert converted.number_of_classes() == fp.size()
+
+
+@pytest.mark.parametrize(
+    "order_type", [LenWtLexCmp, RevLenWtLexCmp, WtLenLexCmp, RevWtLenLexCmp, WrCmp, RevWrCmp]
+)
+@pytest.mark.parametrize("kind", [congruence_kind.onesided, congruence_kind.twosided])
+def test_to_knuth_bendix_uses_order_values(order_type, kind):
+    p = Presentation("ab")
+    presentation.add_rule(p, "a", "b")
+    tc = ToddCoxeter(kind, p)
+    fp = FroidurePin(Transf([1, 0]), Transf([1, 0]))
+    for values in ([1, 2], [2, 1]):
+        order = order_type(values + [1] if kind == congruence_kind.onesided else values)
+        expected = "a" if order([0], [1]) else "b"
+        for source, rtype in (
+            (tc, (KnuthBendix, "Trie", order)),
+            (fp, (KnuthBendix, str, "Set", order)),
+        ):
+            kb = to(kind, source, rtype=rtype)
+            assert kb.reduce("a") == kb.reduce("b") == expected
+
+
+def test_to_knuth_bendix_order_arguments():
+    tc = ToddCoxeter(congruence_kind.twosided, sample_pres(str))
+    kb = to(congruence_kind.twosided, tc, rtype=(KnuthBendix, "Trie", RevLenLexCmp()))
+    assert kb.reduce("ab") == "ba"
+    for order in (RevLenLexCmp, WrCmp, [1, 2], (1, 2), None):
+        with pytest.raises(TypeError, match="comparison object"):
+            to(congruence_kind.twosided, tc, rtype=(KnuthBendix, "Set", order))
+    with pytest.raises(TypeError, match="alphabet of the presentation"):
+        to(congruence_kind.twosided, tc, rtype=(KnuthBendix, "Set", LenLexCmp(Alphabet("ab"))))
+    # TODO Re-enable when libsemigroups checks the number of levels and weights.
+    # with pytest.raises(ValueError, match="expected at least 3 levels"):
+    #     to(congruence_kind.onesided, tc, rtype=(KnuthBendix, "Set", WrCmp([1, 2])))
+    # fp = FroidurePin(Transf([1, 0]), Transf([0, 1]))
+    # with pytest.raises(ValueError, match="expected at least 2 weights"):
+    #     to(congruence_kind.twosided, fp, rtype=(KnuthBendix, str, "Trie", WtLenLexCmp([1])))
+
+
 # From FroidurePin
 
 
@@ -1104,7 +1184,7 @@ def test_to_Congruence_010():
         (str, "str"),
         (Presentation, "Presentation"),
         ("Set", '"Set"'),
-        (LenLexCmp, "LenLexCmp"),
+        (LenLexCmp, "LenLexCmp(...)"),
         ((Presentation,), "(Presentation,)"),
         ((Presentation, list[int]), "(Presentation, list[int])"),
         (
@@ -1123,7 +1203,7 @@ def test_to_invalid_word_type():
 
     message = str(exc_info.value)
     assert "\n    * (Presentation, list[int])\n" in message
-    assert '\n    * (KnuthBendix, list[int], "Trie", LenLexCmp)\n' in message
+    assert '\n    * (KnuthBendix, list[int], "Trie", LenLexCmp(...))\n' in message
     assert message.endswith("but found: (Presentation, list[str])")
 
 

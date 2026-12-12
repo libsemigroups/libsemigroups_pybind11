@@ -21,6 +21,7 @@
 // C++ stl headers....
 #include <memory>  // for make_unique
 #include <string_view>
+#include <vector>
 
 // libsemigroups headers
 #include <libsemigroups/cong.hpp>
@@ -42,12 +43,26 @@
 namespace libsemigroups {
   namespace py = pybind11;
 
-  using LenLexTrie = detail::RewritingSystemTrie<LenLexCmp>;
-  using LenLexSet  = detail::RewritingSystemSet<LenLexCmp>;
-  using RPOTrie    = detail::RewritingSystemTrie<RPOCmp>;
-  using RPOSet     = detail::RewritingSystemSet<RPOCmp>;
-  using RevRPOTrie = detail::RewritingSystemTrie<RevRPOCmp>;
-  using RevRPOSet  = detail::RewritingSystemSet<RevRPOCmp>;
+  using LenLexSet       = detail::RewritingSystemSet<LenLexCmp>;
+  using LenLexTrie      = detail::RewritingSystemTrie<LenLexCmp>;
+  using LenWtLexSet     = detail::RewritingSystemSet<LenWtLexCmp>;
+  using LenWtLexTrie    = detail::RewritingSystemTrie<LenWtLexCmp>;
+  using RPOSet          = detail::RewritingSystemSet<RPOCmp>;
+  using RPOTrie         = detail::RewritingSystemTrie<RPOCmp>;
+  using RevLenLexSet    = detail::RewritingSystemSet<RevLenLexCmp>;
+  using RevLenLexTrie   = detail::RewritingSystemTrie<RevLenLexCmp>;
+  using RevLenWtLexSet  = detail::RewritingSystemSet<RevLenWtLexCmp>;
+  using RevLenWtLexTrie = detail::RewritingSystemTrie<RevLenWtLexCmp>;
+  using RevRPOSet       = detail::RewritingSystemSet<RevRPOCmp>;
+  using RevRPOTrie      = detail::RewritingSystemTrie<RevRPOCmp>;
+  using RevWrSet        = detail::RewritingSystemSet<RevWrCmp>;
+  using RevWrTrie       = detail::RewritingSystemTrie<RevWrCmp>;
+  using RevWtLenLexSet  = detail::RewritingSystemSet<RevWtLenLexCmp>;
+  using RevWtLenLexTrie = detail::RewritingSystemTrie<RevWtLenLexCmp>;
+  using WrSet           = detail::RewritingSystemSet<WrCmp>;
+  using WrTrie          = detail::RewritingSystemTrie<WrCmp>;
+  using WtLenLexSet     = detail::RewritingSystemSet<WtLenLexCmp>;
+  using WtLenLexTrie    = detail::RewritingSystemTrie<WtLenLexCmp>;
 
   template <typename Thing>
   using MultiView = detail::MultiView<Thing>;
@@ -67,6 +82,48 @@ namespace libsemigroups {
   using KnuthBendixStringRevRPOSet  = KnuthBendix<std::string, RevRPOSet>;
   using KnuthBendixWordRevRPOTrie   = KnuthBendix<word_type, RevRPOTrie>;
   using KnuthBendixWordRevRPOSet    = KnuthBendix<word_type, RevRPOSet>;
+
+  using KnuthBendixStringLenWtLexTrie = KnuthBendix<std::string, LenWtLexTrie>;
+  using KnuthBendixStringLenWtLexSet  = KnuthBendix<std::string, LenWtLexSet>;
+  using KnuthBendixWordLenWtLexTrie   = KnuthBendix<word_type, LenWtLexTrie>;
+  using KnuthBendixWordLenWtLexSet    = KnuthBendix<word_type, LenWtLexSet>;
+
+  using KnuthBendixStringRevLenLexTrie
+      = KnuthBendix<std::string, RevLenLexTrie>;
+  using KnuthBendixStringRevLenLexSet = KnuthBendix<std::string, RevLenLexSet>;
+  using KnuthBendixWordRevLenLexTrie  = KnuthBendix<word_type, RevLenLexTrie>;
+  using KnuthBendixWordRevLenLexSet   = KnuthBendix<word_type, RevLenLexSet>;
+
+  using KnuthBendixStringRevLenWtLexTrie
+      = KnuthBendix<std::string, RevLenWtLexTrie>;
+  using KnuthBendixStringRevLenWtLexSet
+      = KnuthBendix<std::string, RevLenWtLexSet>;
+  using KnuthBendixWordRevLenWtLexTrie
+      = KnuthBendix<word_type, RevLenWtLexTrie>;
+  using KnuthBendixWordRevLenWtLexSet = KnuthBendix<word_type, RevLenWtLexSet>;
+
+  using KnuthBendixStringRevWrTrie = KnuthBendix<std::string, RevWrTrie>;
+  using KnuthBendixStringRevWrSet  = KnuthBendix<std::string, RevWrSet>;
+  using KnuthBendixWordRevWrTrie   = KnuthBendix<word_type, RevWrTrie>;
+  using KnuthBendixWordRevWrSet    = KnuthBendix<word_type, RevWrSet>;
+
+  using KnuthBendixStringRevWtLenLexTrie
+      = KnuthBendix<std::string, RevWtLenLexTrie>;
+  using KnuthBendixStringRevWtLenLexSet
+      = KnuthBendix<std::string, RevWtLenLexSet>;
+  using KnuthBendixWordRevWtLenLexTrie
+      = KnuthBendix<word_type, RevWtLenLexTrie>;
+  using KnuthBendixWordRevWtLenLexSet = KnuthBendix<word_type, RevWtLenLexSet>;
+
+  using KnuthBendixStringWrTrie = KnuthBendix<std::string, WrTrie>;
+  using KnuthBendixStringWrSet  = KnuthBendix<std::string, WrSet>;
+  using KnuthBendixWordWrTrie   = KnuthBendix<word_type, WrTrie>;
+  using KnuthBendixWordWrSet    = KnuthBendix<word_type, WrSet>;
+
+  using KnuthBendixStringWtLenLexTrie = KnuthBendix<std::string, WtLenLexTrie>;
+  using KnuthBendixStringWtLenLexSet  = KnuthBendix<std::string, WtLenLexSet>;
+  using KnuthBendixWordWtLenLexTrie   = KnuthBendix<word_type, WtLenLexTrie>;
+  using KnuthBendixWordWtLenLexSet    = KnuthBendix<word_type, WtLenLexSet>;
 
   ////////////////////////////////////////////////////////////////////////
   // Implementation helpers
@@ -157,6 +214,41 @@ This function default constructs an uninitialised :any:`{name}` instance.
   DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevRPOSet>,
                         detail::CongruenceCommon);
 
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<LenWtLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<LenWtLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevLenLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevLenWtLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevLenWtLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevWrTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevWrSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevWtLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<RevWtLenLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<WrTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<WrSet>,
+                        detail::CongruenceCommon);
+
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<WtLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_CONSTRUCT_DEFAULT(detail::KnuthBendixImpl<WtLenLexSet>,
+                        detail::CongruenceCommon);
+
   DEF_CONSTRUCT_DEFAULT(KnuthBendixStringLenLexTrie,
                         detail::KnuthBendixImpl<LenLexTrie>);
   DEF_CONSTRUCT_DEFAULT(KnuthBendixStringLenLexSet,
@@ -182,6 +274,66 @@ This function default constructs an uninitialised :any:`{name}` instance.
                         detail::KnuthBendixImpl<RevRPOTrie>);
   DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevRPOSet,
                         detail::KnuthBendixImpl<RevRPOSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringLenWtLexTrie,
+                        detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringLenWtLexSet,
+                        detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordLenWtLexTrie,
+                        detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordLenWtLexSet,
+                        detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevLenLexTrie,
+                        detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevLenLexSet,
+                        detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevLenLexTrie,
+                        detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevLenLexSet,
+                        detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevLenWtLexTrie,
+                        detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevLenWtLexSet,
+                        detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevLenWtLexTrie,
+                        detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevLenWtLexSet,
+                        detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevWrTrie,
+                        detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevWrSet,
+                        detail::KnuthBendixImpl<RevWrSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevWrTrie,
+                        detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevWrSet,
+                        detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevWtLenLexTrie,
+                        detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringRevWtLenLexSet,
+                        detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevWtLenLexTrie,
+                        detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordRevWtLenLexSet,
+                        detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringWrTrie,
+                        detail::KnuthBendixImpl<WrTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringWtLenLexTrie,
+                        detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixStringWtLenLexSet,
+                        detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordWtLenLexTrie,
+                        detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CONSTRUCT_DEFAULT(KnuthBendixWordWtLenLexSet,
+                        detail::KnuthBendixImpl<WtLenLexSet>);
 
   DEF_CONSTRUCT_DEFAULT(Congruence<word_type>, detail::CongruenceCommon);
   DEF_CONSTRUCT_DEFAULT(Congruence<std::string>, detail::CongruenceCommon);
@@ -242,6 +394,38 @@ have been in if it had just been newly default constructed.
   DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevRPOSet>,
                    detail::CongruenceCommon);
 
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<LenWtLexTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<LenWtLexSet>,
+                   detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevLenLexTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevLenLexSet>,
+                   detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevLenWtLexTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevLenWtLexSet>,
+                   detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevWrTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevWrSet>, detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevWtLenLexTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<RevWtLenLexSet>,
+                   detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<WrTrie>, detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<WrSet>, detail::CongruenceCommon);
+
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<WtLenLexTrie>,
+                   detail::CongruenceCommon);
+  DEF_INIT_DEFAULT(detail::KnuthBendixImpl<WtLenLexSet>,
+                   detail::CongruenceCommon);
+
   DEF_INIT_DEFAULT(KnuthBendixStringLenLexTrie,
                    detail::KnuthBendixImpl<LenLexTrie>);
   DEF_INIT_DEFAULT(KnuthBendixStringLenLexSet,
@@ -265,6 +449,64 @@ have been in if it had just been newly default constructed.
   DEF_INIT_DEFAULT(KnuthBendixWordRevRPOSet,
                    detail::KnuthBendixImpl<RevRPOSet>);
 
+  DEF_INIT_DEFAULT(KnuthBendixStringLenWtLexTrie,
+                   detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringLenWtLexSet,
+                   detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordLenWtLexTrie,
+                   detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordLenWtLexSet,
+                   detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringRevLenLexTrie,
+                   detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringRevLenLexSet,
+                   detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevLenLexTrie,
+                   detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevLenLexSet,
+                   detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringRevLenWtLexTrie,
+                   detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringRevLenWtLexSet,
+                   detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevLenWtLexTrie,
+                   detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevLenWtLexSet,
+                   detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringRevWrTrie,
+                   detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringRevWrSet,
+                   detail::KnuthBendixImpl<RevWrSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevWrTrie,
+                   detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringRevWtLenLexTrie,
+                   detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringRevWtLenLexSet,
+                   detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevWtLenLexTrie,
+                   detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordRevWtLenLexSet,
+                   detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_INIT_DEFAULT(KnuthBendixStringWtLenLexTrie,
+                   detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixStringWtLenLexSet,
+                   detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_INIT_DEFAULT(KnuthBendixWordWtLenLexTrie,
+                   detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_INIT_DEFAULT(KnuthBendixWordWtLenLexSet,
+                   detail::KnuthBendixImpl<WtLenLexSet>);
+
   DEF_INIT_DEFAULT(Congruence<word_type>, detail::CongruenceCommon);
   DEF_INIT_DEFAULT(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -280,7 +522,7 @@ have been in if it had just been newly default constructed.
               py::arg("knd"),
               py::arg("p"),
               make_doc(R"pbdoc(
-:sig=(self: {name}, knd: congruence_kind, p: Presentation) -> None:
+:sig=(self: {name}, knd: congruence_kind, p: Presentation{extra_kwargs}) -> None:
 {only_document_once}
 
 Construct from :any:`congruence_kind` and :any:`Presentation`.
@@ -324,48 +566,6 @@ of kind *knd* over the semigroup or monoid defined by the presentation *p*.
                                   detail::CongruenceCommon);
   DEF_CONSTRUCT_KIND_PRESENTATION(Kambites<std::string>,
                                   detail::CongruenceCommon);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<LenLexTrie>,
-                                  detail::CongruenceCommon);
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<LenLexSet>,
-                                  detail::CongruenceCommon);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringLenLexTrie,
-                                  detail::KnuthBendixImpl<LenLexTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringLenLexSet,
-                                  detail::KnuthBendixImpl<LenLexSet>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordLenLexTrie,
-                                  detail::KnuthBendixImpl<LenLexTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordLenLexSet,
-                                  detail::KnuthBendixImpl<LenLexSet>);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<RPOTrie>,
-                                  detail::CongruenceCommon);
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<RPOSet>,
-                                  detail::CongruenceCommon);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<RevRPOTrie>,
-                                  detail::CongruenceCommon);
-  DEF_CONSTRUCT_KIND_PRESENTATION(detail::KnuthBendixImpl<RevRPOSet>,
-                                  detail::CongruenceCommon);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringRPOTrie,
-                                  detail::KnuthBendixImpl<RPOTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringRPOSet,
-                                  detail::KnuthBendixImpl<RPOSet>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordRPOTrie,
-                                  detail::KnuthBendixImpl<RPOTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordRPOSet,
-                                  detail::KnuthBendixImpl<RPOSet>);
-
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringRevRPOTrie,
-                                  detail::KnuthBendixImpl<RevRPOTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixStringRevRPOSet,
-                                  detail::KnuthBendixImpl<RevRPOSet>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordRevRPOTrie,
-                                  detail::KnuthBendixImpl<RevRPOTrie>);
-  DEF_CONSTRUCT_KIND_PRESENTATION(KnuthBendixWordRevRPOSet,
-                                  detail::KnuthBendixImpl<RevRPOSet>);
 
   DEF_CONSTRUCT_KIND_PRESENTATION(Congruence<word_type>,
                                   detail::CongruenceCommon);
@@ -430,48 +630,6 @@ had been newly constructed from *knd* and *p*.
                              detail::CongruenceCommon);
   DEF_INIT_KIND_PRESENTATION(Kambites<std::string>, detail::CongruenceCommon);
 
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<LenLexTrie>,
-                             detail::CongruenceCommon);
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<LenLexSet>,
-                             detail::CongruenceCommon);
-
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringLenLexTrie,
-                             detail::KnuthBendixImpl<LenLexTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringLenLexSet,
-                             detail::KnuthBendixImpl<LenLexSet>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordLenLexTrie,
-                             detail::KnuthBendixImpl<LenLexTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordLenLexSet,
-                             detail::KnuthBendixImpl<LenLexSet>);
-
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<RPOTrie>,
-                             detail::CongruenceCommon);
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<RPOSet>,
-                             detail::CongruenceCommon);
-
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<RevRPOTrie>,
-                             detail::CongruenceCommon);
-  DEF_INIT_KIND_PRESENTATION(detail::KnuthBendixImpl<RevRPOSet>,
-                             detail::CongruenceCommon);
-
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringRPOTrie,
-                             detail::KnuthBendixImpl<RPOTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringRPOSet,
-                             detail::KnuthBendixImpl<RPOSet>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordRPOTrie,
-                             detail::KnuthBendixImpl<RPOTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordRPOSet,
-                             detail::KnuthBendixImpl<RPOSet>);
-
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringRevRPOTrie,
-                             detail::KnuthBendixImpl<RevRPOTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixStringRevRPOSet,
-                             detail::KnuthBendixImpl<RevRPOSet>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordRevRPOTrie,
-                             detail::KnuthBendixImpl<RevRPOTrie>);
-  DEF_INIT_KIND_PRESENTATION(KnuthBendixWordRevRPOSet,
-                             detail::KnuthBendixImpl<RevRPOSet>);
-
   DEF_INIT_KIND_PRESENTATION(Congruence<word_type>, detail::CongruenceCommon);
   DEF_INIT_KIND_PRESENTATION(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -530,6 +688,27 @@ Copy a :any:`{name}` object.
   DEF_COPY(detail::KnuthBendixImpl<RevRPOTrie>, detail::CongruenceCommon);
   DEF_COPY(detail::KnuthBendixImpl<RevRPOSet>, detail::CongruenceCommon);
 
+  DEF_COPY(detail::KnuthBendixImpl<LenWtLexTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<LenWtLexSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<RevLenLexTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<RevLenLexSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<RevLenWtLexTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<RevLenWtLexSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<RevWrTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<RevWrSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<RevWtLenLexTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<RevWtLenLexSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<WrTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<WrSet>, detail::CongruenceCommon);
+
+  DEF_COPY(detail::KnuthBendixImpl<WtLenLexTrie>, detail::CongruenceCommon);
+  DEF_COPY(detail::KnuthBendixImpl<WtLenLexSet>, detail::CongruenceCommon);
+
   DEF_COPY(KnuthBendixStringRPOTrie, detail::KnuthBendixImpl<RPOTrie>);
   DEF_COPY(KnuthBendixStringRPOSet, detail::KnuthBendixImpl<RPOSet>);
   DEF_COPY(KnuthBendixWordRPOTrie, detail::KnuthBendixImpl<RPOTrie>);
@@ -539,6 +718,54 @@ Copy a :any:`{name}` object.
   DEF_COPY(KnuthBendixStringRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
   DEF_COPY(KnuthBendixWordRevRPOTrie, detail::KnuthBendixImpl<RevRPOTrie>);
   DEF_COPY(KnuthBendixWordRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
+
+  DEF_COPY(KnuthBendixStringLenWtLexTrie,
+           detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_COPY(KnuthBendixStringLenWtLexSet, detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_COPY(KnuthBendixWordLenWtLexTrie, detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_COPY(KnuthBendixWordLenWtLexSet, detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_COPY(KnuthBendixStringRevLenLexTrie,
+           detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_COPY(KnuthBendixStringRevLenLexSet,
+           detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_COPY(KnuthBendixWordRevLenLexTrie,
+           detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_COPY(KnuthBendixWordRevLenLexSet, detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_COPY(KnuthBendixStringRevLenWtLexTrie,
+           detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_COPY(KnuthBendixStringRevLenWtLexSet,
+           detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_COPY(KnuthBendixWordRevLenWtLexTrie,
+           detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_COPY(KnuthBendixWordRevLenWtLexSet,
+           detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_COPY(KnuthBendixStringRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_COPY(KnuthBendixStringRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+  DEF_COPY(KnuthBendixWordRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_COPY(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_COPY(KnuthBendixStringRevWtLenLexTrie,
+           detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_COPY(KnuthBendixStringRevWtLenLexSet,
+           detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_COPY(KnuthBendixWordRevWtLenLexTrie,
+           detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_COPY(KnuthBendixWordRevWtLenLexSet,
+           detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_COPY(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_COPY(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_COPY(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_COPY(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_COPY(KnuthBendixStringWtLenLexTrie,
+           detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_COPY(KnuthBendixStringWtLenLexSet, detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_COPY(KnuthBendixWordWtLenLexTrie, detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_COPY(KnuthBendixWordWtLenLexSet, detail::KnuthBendixImpl<WtLenLexSet>);
 
   DEF_COPY(Congruence<word_type>, detail::CongruenceCommon);
   DEF_COPY(Congruence<std::string>, detail::CongruenceCommon);
@@ -604,6 +831,41 @@ number of classes in the congruence represented by a :any:`{name}` instance.
   DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevRPOTrie>,
                         detail::CongruenceCommon);
   DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevRPOSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<LenWtLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<LenWtLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevLenLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevLenWtLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevLenWtLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevWrTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevWrSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevWtLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<RevWtLenLexSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<WrTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<WrSet>,
+                        detail::CongruenceCommon);
+
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<WtLenLexTrie>,
+                        detail::CongruenceCommon);
+  DEF_NUMBER_OF_CLASSES(detail::KnuthBendixImpl<WtLenLexSet>,
                         detail::CongruenceCommon);
 
   DEF_NUMBER_OF_CLASSES(Congruence<word_type>, detail::CongruenceCommon);
@@ -700,6 +962,68 @@ This function adds a generating pair to the congruence represented by a
   DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevRPOSet,
                           detail::KnuthBendixImpl<RevRPOSet>);
 
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringLenWtLexTrie,
+                          detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringLenWtLexSet,
+                          detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordLenWtLexTrie,
+                          detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordLenWtLexSet,
+                          detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevLenLexTrie,
+                          detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevLenLexSet,
+                          detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevLenLexTrie,
+                          detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevLenLexSet,
+                          detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevLenWtLexTrie,
+                          detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevLenWtLexSet,
+                          detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevLenWtLexTrie,
+                          detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevLenWtLexSet,
+                          detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevWrTrie,
+                          detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevWrSet,
+                          detail::KnuthBendixImpl<RevWrSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevWrTrie,
+                          detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevWrSet,
+                          detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevWtLenLexTrie,
+                          detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringRevWtLenLexSet,
+                          detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevWtLenLexTrie,
+                          detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordRevWtLenLexSet,
+                          detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringWrTrie,
+                          detail::KnuthBendixImpl<WrTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringWrSet,
+                          detail::KnuthBendixImpl<WrSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordWrTrie,
+                          detail::KnuthBendixImpl<WrTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringWtLenLexTrie,
+                          detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixStringWtLenLexSet,
+                          detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordWtLenLexTrie,
+                          detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_ADD_GENERATING_PAIR(KnuthBendixWordWtLenLexSet,
+                          detail::KnuthBendixImpl<WtLenLexSet>);
+
   DEF_ADD_GENERATING_PAIR(Congruence<word_type>, detail::CongruenceCommon);
   DEF_ADD_GENERATING_PAIR(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -794,6 +1118,68 @@ contained in the congruence, but that this is not currently known.
   DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevRPOSet,
                          detail::KnuthBendixImpl<RevRPOSet>);
 
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringLenWtLexTrie,
+                         detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringLenWtLexSet,
+                         detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordLenWtLexTrie,
+                         detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordLenWtLexSet,
+                         detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevLenLexTrie,
+                         detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevLenLexSet,
+                         detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevLenLexTrie,
+                         detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevLenLexSet,
+                         detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevLenWtLexTrie,
+                         detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevLenWtLexSet,
+                         detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevLenWtLexTrie,
+                         detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevLenWtLexSet,
+                         detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevWrTrie,
+                         detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevWrSet,
+                         detail::KnuthBendixImpl<RevWrSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevWrTrie,
+                         detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevWrSet,
+                         detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevWtLenLexTrie,
+                         detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringRevWtLenLexSet,
+                         detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevWtLenLexTrie,
+                         detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordRevWtLenLexSet,
+                         detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringWrTrie,
+                         detail::KnuthBendixImpl<WrTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringWrSet,
+                         detail::KnuthBendixImpl<WrSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordWrTrie,
+                         detail::KnuthBendixImpl<WrTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringWtLenLexTrie,
+                         detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixStringWtLenLexSet,
+                         detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordWtLenLexTrie,
+                         detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CURRENTLY_CONTAINS(KnuthBendixWordWtLenLexSet,
+                         detail::KnuthBendixImpl<WtLenLexSet>);
+
   DEF_CURRENTLY_CONTAINS(Congruence<word_type>, detail::CongruenceCommon);
   DEF_CURRENTLY_CONTAINS(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -870,6 +1256,61 @@ congruence represented by a :py:class:`{name}` instance.
   DEF_CONTAINS(KnuthBendixStringRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
   DEF_CONTAINS(KnuthBendixWordRevRPOTrie, detail::KnuthBendixImpl<RevRPOTrie>);
   DEF_CONTAINS(KnuthBendixWordRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
+
+  DEF_CONTAINS(KnuthBendixStringLenWtLexTrie,
+               detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CONTAINS(KnuthBendixStringLenWtLexSet,
+               detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_CONTAINS(KnuthBendixWordLenWtLexTrie,
+               detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_CONTAINS(KnuthBendixWordLenWtLexSet,
+               detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_CONTAINS(KnuthBendixStringRevLenLexTrie,
+               detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixStringRevLenLexSet,
+               detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_CONTAINS(KnuthBendixWordRevLenLexTrie,
+               detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixWordRevLenLexSet,
+               detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_CONTAINS(KnuthBendixStringRevLenWtLexTrie,
+               detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CONTAINS(KnuthBendixStringRevLenWtLexSet,
+               detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_CONTAINS(KnuthBendixWordRevLenWtLexTrie,
+               detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_CONTAINS(KnuthBendixWordRevLenWtLexSet,
+               detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_CONTAINS(KnuthBendixStringRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CONTAINS(KnuthBendixStringRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+  DEF_CONTAINS(KnuthBendixWordRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_CONTAINS(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_CONTAINS(KnuthBendixStringRevWtLenLexTrie,
+               detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixStringRevWtLenLexSet,
+               detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_CONTAINS(KnuthBendixWordRevWtLenLexTrie,
+               detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixWordRevWtLenLexSet,
+               detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_CONTAINS(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_CONTAINS(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_CONTAINS(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_CONTAINS(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_CONTAINS(KnuthBendixStringWtLenLexTrie,
+               detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixStringWtLenLexSet,
+               detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_CONTAINS(KnuthBendixWordWtLenLexTrie,
+               detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_CONTAINS(KnuthBendixWordWtLenLexSet,
+               detail::KnuthBendixImpl<WtLenLexSet>);
 
   DEF_CONTAINS(Congruence<word_type>, detail::CongruenceCommon);
   DEF_CONTAINS(Congruence<std::string>, detail::CongruenceCommon);
@@ -951,6 +1392,64 @@ normal form for the input word *w*.
   DEF_REDUCE_NO_RUN(KnuthBendixWordRevRPOSet,
                     detail::KnuthBendixImpl<RevRPOSet>);
 
+  DEF_REDUCE_NO_RUN(KnuthBendixStringLenWtLexTrie,
+                    detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringLenWtLexSet,
+                    detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordLenWtLexTrie,
+                    detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordLenWtLexSet,
+                    detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevLenLexTrie,
+                    detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevLenLexSet,
+                    detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevLenLexTrie,
+                    detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevLenLexSet,
+                    detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevLenWtLexTrie,
+                    detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevLenWtLexSet,
+                    detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevLenWtLexTrie,
+                    detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevLenWtLexSet,
+                    detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevWrTrie,
+                    detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevWrSet,
+                    detail::KnuthBendixImpl<RevWrSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevWrTrie,
+                    detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevWtLenLexTrie,
+                    detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringRevWtLenLexSet,
+                    detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevWtLenLexTrie,
+                    detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordRevWtLenLexSet,
+                    detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_REDUCE_NO_RUN(KnuthBendixStringWtLenLexTrie,
+                    detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixStringWtLenLexSet,
+                    detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordWtLenLexTrie,
+                    detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_REDUCE_NO_RUN(KnuthBendixWordWtLenLexSet,
+                    detail::KnuthBendixImpl<WtLenLexSet>);
+
   DEF_REDUCE_NO_RUN(Congruence<word_type>, detail::CongruenceCommon);
   DEF_REDUCE_NO_RUN(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -1023,6 +1522,59 @@ input word.
   DEF_REDUCE(KnuthBendixStringRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
   DEF_REDUCE(KnuthBendixWordRevRPOTrie, detail::KnuthBendixImpl<RevRPOTrie>);
   DEF_REDUCE(KnuthBendixWordRevRPOSet, detail::KnuthBendixImpl<RevRPOSet>);
+
+  DEF_REDUCE(KnuthBendixStringLenWtLexTrie,
+             detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_REDUCE(KnuthBendixStringLenWtLexSet,
+             detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_REDUCE(KnuthBendixWordLenWtLexTrie,
+             detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_REDUCE(KnuthBendixWordLenWtLexSet, detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_REDUCE(KnuthBendixStringRevLenLexTrie,
+             detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_REDUCE(KnuthBendixStringRevLenLexSet,
+             detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_REDUCE(KnuthBendixWordRevLenLexTrie,
+             detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_REDUCE(KnuthBendixWordRevLenLexSet,
+             detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_REDUCE(KnuthBendixStringRevLenWtLexTrie,
+             detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_REDUCE(KnuthBendixStringRevLenWtLexSet,
+             detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_REDUCE(KnuthBendixWordRevLenWtLexTrie,
+             detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_REDUCE(KnuthBendixWordRevLenWtLexSet,
+             detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_REDUCE(KnuthBendixStringRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_REDUCE(KnuthBendixStringRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+  DEF_REDUCE(KnuthBendixWordRevWrTrie, detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_REDUCE(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_REDUCE(KnuthBendixStringRevWtLenLexTrie,
+             detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_REDUCE(KnuthBendixStringRevWtLenLexSet,
+             detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_REDUCE(KnuthBendixWordRevWtLenLexTrie,
+             detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_REDUCE(KnuthBendixWordRevWtLenLexSet,
+             detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_REDUCE(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_REDUCE(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_REDUCE(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_REDUCE(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_REDUCE(KnuthBendixStringWtLenLexTrie,
+             detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_REDUCE(KnuthBendixStringWtLenLexSet,
+             detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_REDUCE(KnuthBendixWordWtLenLexTrie,
+             detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_REDUCE(KnuthBendixWordWtLenLexSet, detail::KnuthBendixImpl<WtLenLexSet>);
 
   DEF_REDUCE(Congruence<word_type>, detail::CongruenceCommon);
   DEF_REDUCE(Congruence<std::string>, detail::CongruenceCommon);
@@ -1099,6 +1651,66 @@ This function returns the generating pairs of the congruence as added via
   DEF_GENERATING_PAIRS(KnuthBendixWordRevRPOSet,
                        detail::KnuthBendixImpl<RevRPOSet>);
 
+  DEF_GENERATING_PAIRS(KnuthBendixStringLenWtLexTrie,
+                       detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringLenWtLexSet,
+                       detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordLenWtLexTrie,
+                       detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordLenWtLexSet,
+                       detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevLenLexTrie,
+                       detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevLenLexSet,
+                       detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevLenLexTrie,
+                       detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevLenLexSet,
+                       detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevLenWtLexTrie,
+                       detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevLenWtLexSet,
+                       detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevLenWtLexTrie,
+                       detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevLenWtLexSet,
+                       detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevWrTrie,
+                       detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevWrSet,
+                       detail::KnuthBendixImpl<RevWrSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevWrTrie,
+                       detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevWrSet,
+                       detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevWtLenLexTrie,
+                       detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringRevWtLenLexSet,
+                       detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevWtLenLexTrie,
+                       detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordRevWtLenLexSet,
+                       detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringWrTrie,
+                       detail::KnuthBendixImpl<WrTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_GENERATING_PAIRS(KnuthBendixStringWtLenLexTrie,
+                       detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixStringWtLenLexSet,
+                       detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordWtLenLexTrie,
+                       detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_GENERATING_PAIRS(KnuthBendixWordWtLenLexSet,
+                       detail::KnuthBendixImpl<WtLenLexSet>);
+
   DEF_GENERATING_PAIRS(Congruence<word_type>, detail::CongruenceCommon);
   DEF_GENERATING_PAIRS(Congruence<std::string>, detail::CongruenceCommon);
 
@@ -1171,6 +1783,64 @@ presentation, then this presentation is returned by this function.
                    detail::KnuthBendixImpl<RevRPOTrie>);
   DEF_PRESENTATION(KnuthBendixWordRevRPOSet,
                    detail::KnuthBendixImpl<RevRPOSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringLenWtLexTrie,
+                   detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_PRESENTATION(KnuthBendixStringLenWtLexSet,
+                   detail::KnuthBendixImpl<LenWtLexSet>);
+  DEF_PRESENTATION(KnuthBendixWordLenWtLexTrie,
+                   detail::KnuthBendixImpl<LenWtLexTrie>);
+  DEF_PRESENTATION(KnuthBendixWordLenWtLexSet,
+                   detail::KnuthBendixImpl<LenWtLexSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringRevLenLexTrie,
+                   detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixStringRevLenLexSet,
+                   detail::KnuthBendixImpl<RevLenLexSet>);
+  DEF_PRESENTATION(KnuthBendixWordRevLenLexTrie,
+                   detail::KnuthBendixImpl<RevLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixWordRevLenLexSet,
+                   detail::KnuthBendixImpl<RevLenLexSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringRevLenWtLexTrie,
+                   detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_PRESENTATION(KnuthBendixStringRevLenWtLexSet,
+                   detail::KnuthBendixImpl<RevLenWtLexSet>);
+  DEF_PRESENTATION(KnuthBendixWordRevLenWtLexTrie,
+                   detail::KnuthBendixImpl<RevLenWtLexTrie>);
+  DEF_PRESENTATION(KnuthBendixWordRevLenWtLexSet,
+                   detail::KnuthBendixImpl<RevLenWtLexSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringRevWrTrie,
+                   detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_PRESENTATION(KnuthBendixStringRevWrSet,
+                   detail::KnuthBendixImpl<RevWrSet>);
+  DEF_PRESENTATION(KnuthBendixWordRevWrTrie,
+                   detail::KnuthBendixImpl<RevWrTrie>);
+  DEF_PRESENTATION(KnuthBendixWordRevWrSet, detail::KnuthBendixImpl<RevWrSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringRevWtLenLexTrie,
+                   detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixStringRevWtLenLexSet,
+                   detail::KnuthBendixImpl<RevWtLenLexSet>);
+  DEF_PRESENTATION(KnuthBendixWordRevWtLenLexTrie,
+                   detail::KnuthBendixImpl<RevWtLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixWordRevWtLenLexSet,
+                   detail::KnuthBendixImpl<RevWtLenLexSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_PRESENTATION(KnuthBendixStringWrSet, detail::KnuthBendixImpl<WrSet>);
+  DEF_PRESENTATION(KnuthBendixWordWrTrie, detail::KnuthBendixImpl<WrTrie>);
+  DEF_PRESENTATION(KnuthBendixWordWrSet, detail::KnuthBendixImpl<WrSet>);
+
+  DEF_PRESENTATION(KnuthBendixStringWtLenLexTrie,
+                   detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixStringWtLenLexSet,
+                   detail::KnuthBendixImpl<WtLenLexSet>);
+  DEF_PRESENTATION(KnuthBendixWordWtLenLexTrie,
+                   detail::KnuthBendixImpl<WtLenLexTrie>);
+  DEF_PRESENTATION(KnuthBendixWordWtLenLexSet,
+                   detail::KnuthBendixImpl<WtLenLexSet>);
 
   DEF_PRESENTATION(Congruence<word_type>, detail::CongruenceCommon);
   DEF_PRESENTATION(Congruence<std::string>, detail::CongruenceCommon);
@@ -1250,6 +1920,41 @@ triggers a full enumeration of *{var}*.
   DEF_PARTITION(KnuthBendixWordRevRPOTrie);
   DEF_PARTITION(KnuthBendixWordRevRPOSet);
 
+  DEF_PARTITION(KnuthBendixStringLenWtLexTrie);
+  DEF_PARTITION(KnuthBendixStringLenWtLexSet);
+  DEF_PARTITION(KnuthBendixWordLenWtLexTrie);
+  DEF_PARTITION(KnuthBendixWordLenWtLexSet);
+
+  DEF_PARTITION(KnuthBendixStringRevLenLexTrie);
+  DEF_PARTITION(KnuthBendixStringRevLenLexSet);
+  DEF_PARTITION(KnuthBendixWordRevLenLexTrie);
+  DEF_PARTITION(KnuthBendixWordRevLenLexSet);
+
+  DEF_PARTITION(KnuthBendixStringRevLenWtLexTrie);
+  DEF_PARTITION(KnuthBendixStringRevLenWtLexSet);
+  DEF_PARTITION(KnuthBendixWordRevLenWtLexTrie);
+  DEF_PARTITION(KnuthBendixWordRevLenWtLexSet);
+
+  DEF_PARTITION(KnuthBendixStringRevWrTrie);
+  DEF_PARTITION(KnuthBendixStringRevWrSet);
+  DEF_PARTITION(KnuthBendixWordRevWrTrie);
+  DEF_PARTITION(KnuthBendixWordRevWrSet);
+
+  DEF_PARTITION(KnuthBendixStringRevWtLenLexTrie);
+  DEF_PARTITION(KnuthBendixStringRevWtLenLexSet);
+  DEF_PARTITION(KnuthBendixWordRevWtLenLexTrie);
+  DEF_PARTITION(KnuthBendixWordRevWtLenLexSet);
+
+  DEF_PARTITION(KnuthBendixStringWrTrie);
+  DEF_PARTITION(KnuthBendixStringWrSet);
+  DEF_PARTITION(KnuthBendixWordWrTrie);
+  DEF_PARTITION(KnuthBendixWordWrSet);
+
+  DEF_PARTITION(KnuthBendixStringWtLenLexTrie);
+  DEF_PARTITION(KnuthBendixStringWtLenLexSet);
+  DEF_PARTITION(KnuthBendixWordWtLenLexTrie);
+  DEF_PARTITION(KnuthBendixWordWtLenLexSet);
+
   DEF_PARTITION(Congruence<word_type>);
   DEF_PARTITION(Congruence<std::string>);
 
@@ -1327,6 +2032,41 @@ instance *{var}*.
   DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevRPOTrie);
   DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevRPOSet);
 
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringLenWtLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringLenWtLexSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordLenWtLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordLenWtLexSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevLenLexSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevLenLexSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevLenWtLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevLenWtLexSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevLenWtLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevLenWtLexSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevWrTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevWrSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevWrTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevWrSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevWtLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringRevWtLenLexSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevWtLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordRevWtLenLexSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringWrTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringWrSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordWrTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordWrSet);
+
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringWtLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixStringWtLenLexSet);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordWtLenLexTrie);
+  DEF_NON_TRIVIAL_CLASSES(KnuthBendixWordWtLenLexSet);
+
   DEF_NON_TRIVIAL_CLASSES(Congruence<word_type>);
   DEF_NON_TRIVIAL_CLASSES(Congruence<std::string>);
 
@@ -1399,6 +2139,41 @@ the congruence represented by an instance of :any:`{name}`.
   DEF_NORMAL_FORMS(KnuthBendixStringRevRPOSet);
   DEF_NORMAL_FORMS(KnuthBendixWordRevRPOTrie);
   DEF_NORMAL_FORMS(KnuthBendixWordRevRPOSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringLenWtLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringLenWtLexSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordLenWtLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordLenWtLexSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringRevLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringRevLenLexSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevLenLexSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringRevLenWtLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringRevLenWtLexSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevLenWtLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevLenWtLexSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringRevWrTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringRevWrSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevWrTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevWrSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringRevWtLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringRevWtLenLexSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevWtLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordRevWtLenLexSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringWrTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringWrSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordWrTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordWrSet);
+
+  DEF_NORMAL_FORMS(KnuthBendixStringWtLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixStringWtLenLexSet);
+  DEF_NORMAL_FORMS(KnuthBendixWordWtLenLexTrie);
+  DEF_NORMAL_FORMS(KnuthBendixWordWtLenLexSet);
 
   // TODO(1) uncomment when implemented in libsemigroups
   // DEF_NORMAL_FORMS(Congruence<word_type>);

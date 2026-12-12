@@ -24,22 +24,64 @@ from _libsemigroups_pybind11 import (
     to_knuth_bendix as _to_knuth_bendix,
     to_knuth_bendix_LenLexSet as _to_knuth_bendix_LenLexSet,
     to_knuth_bendix_LenLexTrie as _to_knuth_bendix_LenLexTrie,
+    to_knuth_bendix_LenWtLexSet as _to_knuth_bendix_LenWtLexSet,
+    to_knuth_bendix_LenWtLexTrie as _to_knuth_bendix_LenWtLexTrie,
+    to_knuth_bendix_RevLenLexSet as _to_knuth_bendix_RevLenLexSet,
+    to_knuth_bendix_RevLenLexTrie as _to_knuth_bendix_RevLenLexTrie,
+    to_knuth_bendix_RevLenWtLexSet as _to_knuth_bendix_RevLenWtLexSet,
+    to_knuth_bendix_RevLenWtLexTrie as _to_knuth_bendix_RevLenWtLexTrie,
     to_knuth_bendix_RevRPOSet as _to_knuth_bendix_RevRPOSet,
     to_knuth_bendix_RevRPOTrie as _to_knuth_bendix_RevRPOTrie,
+    to_knuth_bendix_RevWrSet as _to_knuth_bendix_RevWrSet,
+    to_knuth_bendix_RevWrTrie as _to_knuth_bendix_RevWrTrie,
+    to_knuth_bendix_RevWtLenLexSet as _to_knuth_bendix_RevWtLenLexSet,
+    to_knuth_bendix_RevWtLenLexTrie as _to_knuth_bendix_RevWtLenLexTrie,
     to_knuth_bendix_RPOSet as _to_knuth_bendix_RPOSet,
     to_knuth_bendix_RPOTrie as _to_knuth_bendix_RPOTrie,
     to_knuth_bendix_string_LenLexSet as _to_knuth_bendix_string_LenLexSet,
     to_knuth_bendix_string_LenLexTrie as _to_knuth_bendix_string_LenLexTrie,
+    to_knuth_bendix_string_LenWtLexSet as _to_knuth_bendix_string_LenWtLexSet,
+    to_knuth_bendix_string_LenWtLexTrie as _to_knuth_bendix_string_LenWtLexTrie,
+    to_knuth_bendix_string_RevLenLexSet as _to_knuth_bendix_string_RevLenLexSet,
+    to_knuth_bendix_string_RevLenLexTrie as _to_knuth_bendix_string_RevLenLexTrie,
+    to_knuth_bendix_string_RevLenWtLexSet as _to_knuth_bendix_string_RevLenWtLexSet,
+    to_knuth_bendix_string_RevLenWtLexTrie as _to_knuth_bendix_string_RevLenWtLexTrie,
     to_knuth_bendix_string_RevRPOSet as _to_knuth_bendix_string_RevRPOSet,
     to_knuth_bendix_string_RevRPOTrie as _to_knuth_bendix_string_RevRPOTrie,
+    to_knuth_bendix_string_RevWrSet as _to_knuth_bendix_string_RevWrSet,
+    to_knuth_bendix_string_RevWrTrie as _to_knuth_bendix_string_RevWrTrie,
+    to_knuth_bendix_string_RevWtLenLexSet as _to_knuth_bendix_string_RevWtLenLexSet,
+    to_knuth_bendix_string_RevWtLenLexTrie as _to_knuth_bendix_string_RevWtLenLexTrie,
     to_knuth_bendix_string_RPOSet as _to_knuth_bendix_string_RPOSet,
     to_knuth_bendix_string_RPOTrie as _to_knuth_bendix_string_RPOTrie,
+    to_knuth_bendix_string_WrSet as _to_knuth_bendix_string_WrSet,
+    to_knuth_bendix_string_WrTrie as _to_knuth_bendix_string_WrTrie,
+    to_knuth_bendix_string_WtLenLexSet as _to_knuth_bendix_string_WtLenLexSet,
+    to_knuth_bendix_string_WtLenLexTrie as _to_knuth_bendix_string_WtLenLexTrie,
     to_knuth_bendix_word_LenLexSet as _to_knuth_bendix_word_LenLexSet,
     to_knuth_bendix_word_LenLexTrie as _to_knuth_bendix_word_LenLexTrie,
+    to_knuth_bendix_word_LenWtLexSet as _to_knuth_bendix_word_LenWtLexSet,
+    to_knuth_bendix_word_LenWtLexTrie as _to_knuth_bendix_word_LenWtLexTrie,
+    to_knuth_bendix_word_RevLenLexSet as _to_knuth_bendix_word_RevLenLexSet,
+    to_knuth_bendix_word_RevLenLexTrie as _to_knuth_bendix_word_RevLenLexTrie,
+    to_knuth_bendix_word_RevLenWtLexSet as _to_knuth_bendix_word_RevLenWtLexSet,
+    to_knuth_bendix_word_RevLenWtLexTrie as _to_knuth_bendix_word_RevLenWtLexTrie,
     to_knuth_bendix_word_RevRPOSet as _to_knuth_bendix_word_RevRPOSet,
     to_knuth_bendix_word_RevRPOTrie as _to_knuth_bendix_word_RevRPOTrie,
+    to_knuth_bendix_word_RevWrSet as _to_knuth_bendix_word_RevWrSet,
+    to_knuth_bendix_word_RevWrTrie as _to_knuth_bendix_word_RevWrTrie,
+    to_knuth_bendix_word_RevWtLenLexSet as _to_knuth_bendix_word_RevWtLenLexSet,
+    to_knuth_bendix_word_RevWtLenLexTrie as _to_knuth_bendix_word_RevWtLenLexTrie,
     to_knuth_bendix_word_RPOSet as _to_knuth_bendix_word_RPOSet,
     to_knuth_bendix_word_RPOTrie as _to_knuth_bendix_word_RPOTrie,
+    to_knuth_bendix_word_WrSet as _to_knuth_bendix_word_WrSet,
+    to_knuth_bendix_word_WrTrie as _to_knuth_bendix_word_WrTrie,
+    to_knuth_bendix_word_WtLenLexSet as _to_knuth_bendix_word_WtLenLexSet,
+    to_knuth_bendix_word_WtLenLexTrie as _to_knuth_bendix_word_WtLenLexTrie,
+    to_knuth_bendix_WrSet as _to_knuth_bendix_WrSet,
+    to_knuth_bendix_WrTrie as _to_knuth_bendix_WrTrie,
+    to_knuth_bendix_WtLenLexSet as _to_knuth_bendix_WtLenLexSet,
+    to_knuth_bendix_WtLenLexTrie as _to_knuth_bendix_WtLenLexTrie,
     to_presentation as _to_presentation,
     to_presentation_string as _to_presentation_string,
     to_presentation_word as _to_presentation_word,
@@ -56,14 +98,18 @@ from .froidure_pin import FroidurePin as _FroidurePin
 from .knuth_bendix import KnuthBendix as _KnuthBendix
 from .order import (
     LenLexCmp as _LenLexCmp,
+    LenWtLexCmp as _LenWtLexCmp,
+    RevLenLexCmp as _RevLenLexCmp,
+    RevLenWtLexCmp as _RevLenWtLexCmp,
     RevRPOCmp as _RevRPOCmp,
+    RevWrCmp as _RevWrCmp,
+    RevWtLenLexCmp as _RevWtLenLexCmp,
     RPOCmp as _RPOCmp,
+    WrCmp as _WrCmp,
+    WtLenLexCmp as _WtLenLexCmp,
     _ClassCmp,
 )
-from .presentation import (
-    InversePresentation as _InversePresentation,
-    Presentation as _Presentation,
-)
+from .presentation import InversePresentation as _InversePresentation, Presentation as _Presentation
 from .todd_coxeter import ToddCoxeter as _ToddCoxeter
 
 
@@ -79,6 +125,8 @@ def _nice_name(types: _Iterator[_Any]) -> str:
             out.append(f'"{t}"')
         elif _get_origin(t) is not None:
             out.append(str(t))
+        elif isinstance(t, type) and issubclass(t, _ClassCmp):
+            out.append(f"{t.__name__}(...)")
         elif hasattr(t, "__name__"):
             out.append(t.__name__)
         else:
@@ -118,6 +166,48 @@ _RETURN_TYPE_TO_CONVERTER_FUNCTION = {
     (_KnuthBendix, list[int], "Trie", _RevRPOCmp): _to_knuth_bendix_word_RevRPOTrie,
     (_KnuthBendix, str, "Set", _RevRPOCmp): _to_knuth_bendix_string_RevRPOSet,
     (_KnuthBendix, str, "Trie", _RevRPOCmp): _to_knuth_bendix_string_RevRPOTrie,
+    (_KnuthBendix, "Set", _LenWtLexCmp): _to_knuth_bendix_LenWtLexSet,
+    (_KnuthBendix, "Trie", _LenWtLexCmp): _to_knuth_bendix_LenWtLexTrie,
+    (_KnuthBendix, list[int], "Set", _LenWtLexCmp): _to_knuth_bendix_word_LenWtLexSet,
+    (_KnuthBendix, list[int], "Trie", _LenWtLexCmp): _to_knuth_bendix_word_LenWtLexTrie,
+    (_KnuthBendix, str, "Set", _LenWtLexCmp): _to_knuth_bendix_string_LenWtLexSet,
+    (_KnuthBendix, str, "Trie", _LenWtLexCmp): _to_knuth_bendix_string_LenWtLexTrie,
+    (_KnuthBendix, "Set", _RevLenLexCmp): _to_knuth_bendix_RevLenLexSet,
+    (_KnuthBendix, "Trie", _RevLenLexCmp): _to_knuth_bendix_RevLenLexTrie,
+    (_KnuthBendix, list[int], "Set", _RevLenLexCmp): _to_knuth_bendix_word_RevLenLexSet,
+    (_KnuthBendix, list[int], "Trie", _RevLenLexCmp): _to_knuth_bendix_word_RevLenLexTrie,
+    (_KnuthBendix, str, "Set", _RevLenLexCmp): _to_knuth_bendix_string_RevLenLexSet,
+    (_KnuthBendix, str, "Trie", _RevLenLexCmp): _to_knuth_bendix_string_RevLenLexTrie,
+    (_KnuthBendix, "Set", _RevLenWtLexCmp): _to_knuth_bendix_RevLenWtLexSet,
+    (_KnuthBendix, "Trie", _RevLenWtLexCmp): _to_knuth_bendix_RevLenWtLexTrie,
+    (_KnuthBendix, list[int], "Set", _RevLenWtLexCmp): _to_knuth_bendix_word_RevLenWtLexSet,
+    (_KnuthBendix, list[int], "Trie", _RevLenWtLexCmp): _to_knuth_bendix_word_RevLenWtLexTrie,
+    (_KnuthBendix, str, "Set", _RevLenWtLexCmp): _to_knuth_bendix_string_RevLenWtLexSet,
+    (_KnuthBendix, str, "Trie", _RevLenWtLexCmp): _to_knuth_bendix_string_RevLenWtLexTrie,
+    (_KnuthBendix, "Set", _RevWrCmp): _to_knuth_bendix_RevWrSet,
+    (_KnuthBendix, "Trie", _RevWrCmp): _to_knuth_bendix_RevWrTrie,
+    (_KnuthBendix, list[int], "Set", _RevWrCmp): _to_knuth_bendix_word_RevWrSet,
+    (_KnuthBendix, list[int], "Trie", _RevWrCmp): _to_knuth_bendix_word_RevWrTrie,
+    (_KnuthBendix, str, "Set", _RevWrCmp): _to_knuth_bendix_string_RevWrSet,
+    (_KnuthBendix, str, "Trie", _RevWrCmp): _to_knuth_bendix_string_RevWrTrie,
+    (_KnuthBendix, "Set", _RevWtLenLexCmp): _to_knuth_bendix_RevWtLenLexSet,
+    (_KnuthBendix, "Trie", _RevWtLenLexCmp): _to_knuth_bendix_RevWtLenLexTrie,
+    (_KnuthBendix, list[int], "Set", _RevWtLenLexCmp): _to_knuth_bendix_word_RevWtLenLexSet,
+    (_KnuthBendix, list[int], "Trie", _RevWtLenLexCmp): _to_knuth_bendix_word_RevWtLenLexTrie,
+    (_KnuthBendix, str, "Set", _RevWtLenLexCmp): _to_knuth_bendix_string_RevWtLenLexSet,
+    (_KnuthBendix, str, "Trie", _RevWtLenLexCmp): _to_knuth_bendix_string_RevWtLenLexTrie,
+    (_KnuthBendix, "Set", _WrCmp): _to_knuth_bendix_WrSet,
+    (_KnuthBendix, "Trie", _WrCmp): _to_knuth_bendix_WrTrie,
+    (_KnuthBendix, list[int], "Set", _WrCmp): _to_knuth_bendix_word_WrSet,
+    (_KnuthBendix, list[int], "Trie", _WrCmp): _to_knuth_bendix_word_WrTrie,
+    (_KnuthBendix, str, "Set", _WrCmp): _to_knuth_bendix_string_WrSet,
+    (_KnuthBendix, str, "Trie", _WrCmp): _to_knuth_bendix_string_WrTrie,
+    (_KnuthBendix, "Set", _WtLenLexCmp): _to_knuth_bendix_WtLenLexSet,
+    (_KnuthBendix, "Trie", _WtLenLexCmp): _to_knuth_bendix_WtLenLexTrie,
+    (_KnuthBendix, list[int], "Set", _WtLenLexCmp): _to_knuth_bendix_word_WtLenLexSet,
+    (_KnuthBendix, list[int], "Trie", _WtLenLexCmp): _to_knuth_bendix_word_WtLenLexTrie,
+    (_KnuthBendix, str, "Set", _WtLenLexCmp): _to_knuth_bendix_string_WtLenLexSet,
+    (_KnuthBendix, str, "Trie", _WtLenLexCmp): _to_knuth_bendix_string_WtLenLexTrie,
     (_Presentation,): _to_presentation,
     (_Presentation, str): _to_presentation_string,
     (_Presentation, list[int]): _to_presentation_word,
@@ -134,18 +224,27 @@ _VALID_TYPES_STRING = "\n    * " + "\n    * ".join(_VALID_TYPES) + "\n"
 def to(*args, rtype: tuple):
     """Convert from one type of |libsemigroups_pybind11| object to another.
 
-    This function converts the arguments specified in *args* to an object of
-    type *rtype*.
+    The first entry of *rtype* is the target class. Subsequent entries select
+    options such as the word type.
+
+    To choose a :ref:`reduction order <knuth-bendix-reduction-orders>` for
+    :any:`KnuthBendix`, use ``(KnuthBendix, system, order)`` with a
+    :any:`ToddCoxeter` or ``(KnuthBendix, word, system, order)`` with a
+    :any:`FroidurePin`. Pass a comparison object such as ``WtLenLexCmp([2, 1])``
+    so that the conversion uses its weights or levels to orient the rules.
 
     If a converter raises :any:`TypeError`, the error message lists the possible
     values of *rtype* for the requested output class. Which values can be used
     depends on *args*. The original exception is retained as the cause.
 
     :param args: the objects to convert.
-    :param rtype: the type of object to convert to.
+    :param rtype: the target class and any options for the conversion.
     :type rtype: tuple
 
-    :returns: an object of type *rtype*.
+    :returns: an instance of the first entry of *rtype*.
+
+    :raises TypeError: if *rtype* or *args* do not match a supported conversion,
+        or if a reduction order has an explicit alphabet.
 
     .. seealso::
 
@@ -169,6 +268,7 @@ def to(*args, rtype: tuple):
         ...     FroidurePin,
         ...     KnuthBendix,
         ...     Presentation,
+        ...     WtLenLexCmp,
         ...     presentation,
         ...     to,
         ... )
@@ -187,9 +287,23 @@ def to(*args, rtype: tuple):
         >>> fp
         <fully enumerated FroidurePin with 2 generators, 3 elements, Cayley graph ⌀ 2, & 3 rules>
 
+        >>> weighted = to(
+        ...     congruence_kind.twosided, fp, rtype=(KnuthBendix, str, "Trie", WtLenLexCmp([2, 1]))
+        ... )
+        >>> weighted.number_of_classes()
+        3
+
     """
     cxx_args = [_to_cxx(arg) for arg in args]
-    rtype = tuple(x if not isinstance(x, _ClassCmp) else type(x) for x in rtype)
+    rtype = tuple(rtype)
+    if len(rtype) > 1 and rtype[0] is _KnuthBendix:
+        order = rtype[-1]
+        if not isinstance(order, _ClassCmp):
+            raise TypeError("expected a comparison object such as LenLexCmp()")
+        if order.has_alphabet:
+            raise TypeError("the reduction ordering must use the alphabet of the presentation")
+        cxx_args.append(_to_cxx(order))
+        rtype = (*rtype[:-1], type(order))
 
     if rtype not in _RETURN_TYPE_TO_CONVERTER_FUNCTION:
         raise TypeError(
