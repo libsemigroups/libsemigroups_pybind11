@@ -13,6 +13,20 @@ Presentations for standard examples
 This page contains the documentation for various examples of presentations for
 finitely presented semigroups and monoids.
 
+For example, the default presentation of the double Catalan monoid of degree
+four is the one given by Mazorchuk and Steinberg. We can use it to compute
+the size of the monoid.
+
+.. doctest::
+
+    >>> from libsemigroups_pybind11 import ToddCoxeter, congruence_kind
+    >>> from libsemigroups_pybind11.presentation import examples
+    >>> p = examples.double_catalan_monoid(4)
+    >>> p == examples.double_catalan_monoid_MS12(4)
+    True
+    >>> ToddCoxeter(congruence_kind.twosided, p).number_of_classes()
+    23
+
 .. _default-presentations:
 
 Default presentations
@@ -33,15 +47,19 @@ semigroup or monoid they define.
     catalan_monoid
     chinese_monoid
     cyclic_inverse_monoid
+    double_catalan_monoid
     dual_symmetric_inverse_monoid
     fibonacci_semigroup
+    full_domain_partition_monoid
     full_transformation_monoid
+    grammic_monoid
     hypo_plactic_monoid
     monogenic_semigroup
     motzkin_monoid
     not_renner_type_B_monoid
     not_renner_type_D_monoid
     not_symmetric_group
+    okada_monoid
     order_preserving_cyclic_inverse_monoid
     order_preserving_monoid
     orientation_preserving_monoid
@@ -54,6 +72,7 @@ semigroup or monoid they define.
     rectangular_band
     renner_type_B_monoid
     renner_type_D_monoid
+    shifted_plactic_monoid
     sigma_plactic_monoid
     singular_brauer_monoid
     special_linear_group_2
@@ -80,21 +99,27 @@ documented in the :ref:`default-presentations` section.
 
     abacus_jones_monoid_AJP25
     alternating_group_Moo97
+    braid_group_Art25
     brauer_monoid_KM07
+    catalan_monoid_Sol96
     chinese_monoid_CEKNH01
     cyclic_inverse_monoid_Fer22_a
     cyclic_inverse_monoid_Fer22_b
+    double_catalan_monoid_MS12
     dual_symmetric_inverse_monoid_EEF07
     fibonacci_semigroup_CRRT94
+    full_domain_partition_monoid_CEF26
     full_transformation_monoid_Aiz58
     full_transformation_monoid_II74
     full_transformation_monoid_MW24_a
     full_transformation_monoid_MW24_b
+    grammic_monoid_LXZ26
     hypo_plactic_monoid_Nov00
     motzkin_monoid_PHL13
     not_renner_type_B_monoid_Gay18
     not_renner_type_D_monoid_God09
     not_symmetric_group_GKKL08
+    okada_monoid_HS26
     order_preserving_cyclic_inverse_monoid_Fer22
     order_preserving_monoid_AR00
     orientation_preserving_monoid_AR00
@@ -109,6 +134,7 @@ documented in the :ref:`default-presentations` section.
     rectangular_band_ACOR00
     renner_type_B_monoid_Gay18
     renner_type_D_monoid_Gay18
+    shifted_plactic_monoid_Ser09
     sigma_plactic_monoid_AHMNT24
     singular_brauer_monoid_MM07
     special_linear_group_2_CR80
