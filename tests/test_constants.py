@@ -5,7 +5,11 @@
 # The full license is in the file LICENSE, distributed with this software.
 
 # pylint: disable=comparison-with-itself, unnecessary-negation, misplaced-comparison-constant
-"""This module contains some tests for matrices."""
+"""Tests for the constants and their comparisons."""
+
+import operator
+
+import pytest
 
 from libsemigroups_pybind11 import LIMIT_MAX, NEGATIVE_INFINITY, POSITIVE_INFINITY, UNDEFINED
 
@@ -137,3 +141,53 @@ def test_LIMIT_MAX():  # pylint: disable=invalid-name
 
     d = {LIMIT_MAX: 0}
     assert LIMIT_MAX in d
+
+
+@pytest.mark.parametrize("value", [UNDEFINED, LIMIT_MAX, NEGATIVE_INFINITY, POSITIVE_INFINITY])
+def test_non_strict_self_comparisons(value):
+    """Every constant is both at most and at least itself."""
+    assert value <= value
+    assert value >= value
+
+
+def test_infinity_comparisons():
+    """Compare the two infinities in both directions."""
+    assert NEGATIVE_INFINITY <= POSITIVE_INFINITY
+    assert POSITIVE_INFINITY >= NEGATIVE_INFINITY
+    assert not POSITIVE_INFINITY <= NEGATIVE_INFINITY
+    assert not NEGATIVE_INFINITY >= POSITIVE_INFINITY
+
+
+@pytest.mark.parametrize("n", [-(2**63), -1, 0, 1, 2**63, 2**64 - 1])
+def test_non_strict_integer_comparisons(n):
+    """Exercise both direct and reflected integer comparisons."""
+    assert NEGATIVE_INFINITY <= n
+    assert n >= NEGATIVE_INFINITY
+    assert not NEGATIVE_INFINITY >= n
+    assert not n <= NEGATIVE_INFINITY
+    for upper in (POSITIVE_INFINITY, LIMIT_MAX):
+        assert n <= upper
+        assert upper >= n
+        assert not n >= upper
+        assert not upper <= n
+
+
+@pytest.mark.parametrize("compare", [operator.le, operator.ge])
+@pytest.mark.parametrize(
+    ("left", "right"),
+    [
+        (UNDEFINED, 0),
+        (UNDEFINED, NEGATIVE_INFINITY),
+        (UNDEFINED, POSITIVE_INFINITY),
+        (UNDEFINED, LIMIT_MAX),
+        (LIMIT_MAX, NEGATIVE_INFINITY),
+        (LIMIT_MAX, POSITIVE_INFINITY),
+        (POSITIVE_INFINITY, 1.5),
+    ],
+)
+def test_unsupported_comparisons(compare, left, right):
+    """Unsupported pairs raise TypeError in both directions."""
+    with pytest.raises(TypeError):
+        compare(left, right)
+    with pytest.raises(TypeError):
+        compare(right, left)

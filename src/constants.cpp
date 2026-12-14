@@ -42,7 +42,8 @@ such in type annotations in |libsemigroups_pybind11|.
         .def("__repr__",
              [](Undefined const& val) -> std::string { return "UNDEFINED"; })
         .def(py::self < Undefined())
-        // TODO doesn't yet exist .def(py::self <= Undefined())
+        .def(py::self <= py::self)
+        .def(py::self >= py::self)
         .def(
             "__eq__",
             [](Undefined const& lhop, Undefined const& rhop) -> bool {
@@ -71,14 +72,18 @@ such in type annotations in |libsemigroups_pybind11|.
              [](PositiveInfinity const& val) -> std::string {
                return u8"+\u221E";
              })
-        .def(pybind11::self < PositiveInfinity())
-        // .def(pybind11::self <= PositiveInfinity())
-        .def(pybind11::self < NegativeInfinity())
-        // .def(pybind11::self <= NegativeInfinity()) TODO not implemented
-        .def(pybind11::self < int())
-        // .def(pybind11::self <= int()) TODO not implemented
-        .def(int() < pybind11::self)
-        // .def(int() <= pybind11::self) TODO not implemented
+        .def(py::self < PositiveInfinity())
+        .def(py::self < NegativeInfinity())
+        .def(py::self < int())
+        .def(int() < py::self)
+        .def(py::self <= py::self)
+        .def(py::self >= py::self)
+        .def(py::self <= NegativeInfinity())
+        .def(py::self >= NegativeInfinity())
+        .def(py::self <= int64_t())
+        .def(py::self >= int64_t())
+        .def(py::self <= uint64_t())
+        .def(py::self >= uint64_t())
         .def(
             "__eq__",
             [](PositiveInfinity const& lhop,
@@ -111,10 +116,18 @@ such in type annotations in |libsemigroups_pybind11|.
              [](NegativeInfinity const& val) -> std::string {
                return u8"-\u221E";
              })
-        .def(pybind11::self < PositiveInfinity())
-        .def(pybind11::self < NegativeInfinity())
-        .def(pybind11::self < int())
-        .def(int() < pybind11::self)
+        .def(py::self < PositiveInfinity())
+        .def(py::self < NegativeInfinity())
+        .def(py::self < int())
+        .def(int() < py::self)
+        .def(py::self <= py::self)
+        .def(py::self >= py::self)
+        .def(py::self <= PositiveInfinity())
+        .def(py::self >= PositiveInfinity())
+        .def(py::self <= int64_t())
+        .def(py::self >= int64_t())
+        .def(py::self <= uint64_t())
+        .def(py::self >= uint64_t())
         .def(
             "__eq__",
             [](NegativeInfinity const& lhop,
@@ -140,7 +153,13 @@ such in type annotations in |libsemigroups_pybind11|.
 )pbdoc")
         .def("__repr__",
              [](LimitMax const& val) -> std::string { return "LIMIT_MAX"; })
-        .def(pybind11::self < LimitMax())
+        .def(py::self < LimitMax())
+        .def(py::self <= py::self)
+        .def(py::self >= py::self)
+        .def(py::self <= int64_t())
+        .def(py::self >= int64_t())
+        .def(py::self <= uint64_t())
+        .def(py::self >= uint64_t())
         .def("__hash__", [](LimitMax const& op) -> int {
           return std::hash<uint64_t>{}(static_cast<uint64_t>(op));
         });
