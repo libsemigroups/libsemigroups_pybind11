@@ -31,33 +31,51 @@ Constant values
     This value represents the maximum value that certain function parameters
     can have. This value has type :any:`LimitMax`.
 
-    :any:`LIMIT_MAX` is comparable via ``==``, ``!=``, ``<``, ``>``
-    with any integral value, and is comparable to any other constant via ``==``
-    and ``!=``, but not by ``<`` and ``>``.
+    For the comparisons ``<=`` and ``>=``, :any:`LIMIT_MAX` is an upper bound
+    for integers. It can be compared to other constants only for equality
+    and inequality.
 
 .. py:data:: NEGATIVE_INFINITY
    :value: -∞
 
     This value represents :math:`-\infty` and has type :any:`NegativeInfinity`.
 
-    :any:`NEGATIVE_INFINITY` is comparable via ``==``, ``!=``, ``<``, ``>``
-    with any integer and with :any:`POSITIVE_INFINITY`, and is comparable to
-    any other constant via ``==`` and ``!=``.
+    :any:`NEGATIVE_INFINITY` compares below integers and :any:`POSITIVE_INFINITY`
+    using ``<``, ``<=``, ``>`` and ``>=``.
 
 .. py:data:: POSITIVE_INFINITY
    :value: +∞
 
     This value represents :math:`+\infty` and has type :any:`PositiveInfinity`.
 
-    :any:`POSITIVE_INFINITY` is comparable via ``==``, ``!=``, ``<``, ``>``
-    with any integral and with :any:`NEGATIVE_INFINITY`, and is comparable to
-    any other constant via ``==`` and ``!=``, but not by ``<`` and ``>``.
+    :any:`POSITIVE_INFINITY` compares above integers and :any:`NEGATIVE_INFINITY`
+    using ``<``, ``<=``, ``>`` and ``>=``.
 
 .. py:data:: UNDEFINED
 
-    This value is used to indicate that a value is undefined and is of type
-    :any:`Undefined`. 
+    This value indicates that a value is undefined and has type :any:`Undefined`.
+    Ordering comparisons with :any:`UNDEFINED` are only supported with itself.
 
-    This value is comparable with other constants via ``==`` and ``!=``, and to
-    itself by ``<`` and ``>`` but is not comparable to any other types using
-    ``<`` or ``>``.
+Comparisons
+-----------
+
+All four constants support ``==`` and ``!=``. Each constant is both ``<=`` and
+``>=`` itself. The non-strict comparisons accept integers in the range
+:math:`-2^{63}` to :math:`2^{64}-1` wherever integer comparisons are supported.
+Unsupported ordering comparisons raise :any:`TypeError`.
+
+.. doctest::
+
+    >>> from libsemigroups_pybind11 import (
+    ...     LIMIT_MAX, NEGATIVE_INFINITY, POSITIVE_INFINITY, UNDEFINED
+    ... )
+    >>> NEGATIVE_INFINITY <= 0 <= POSITIVE_INFINITY
+    True
+    >>> LIMIT_MAX >= 42
+    True
+    >>> UNDEFINED <= UNDEFINED
+    True
+    >>> UNDEFINED >= 0
+    Traceback (most recent call last):
+    ...
+    TypeError: ...
