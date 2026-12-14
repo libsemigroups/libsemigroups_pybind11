@@ -15,6 +15,7 @@ import os
 import pytest
 
 from libsemigroups_pybind11 import (
+    Dot,
     LibsemigroupsError,
     Matrix,
     MatrixKind,
@@ -71,6 +72,26 @@ def check_right_generating_pairs(s, wg):
 def check_meets_and_joins(_):
     # TODO(1): Implement correct function once issue in libsemigroups is resolved.
     assert True
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize(("sims_type", "count"), [(Sims1, 8), (Sims2, 5)])
+def test_sims_dot_poset(sims_type, count):
+    p = Presentation([0, 1])
+    presentation.add_rule(p, [0, 1], [1])
+    s = sims_type(p)
+
+    d = sims.dot_poset(sims=s, n=2)
+    assert isinstance(d, Dot)
+    assert d.kind() == Dot.Kind.digraph
+    assert len(d.subgraphs()) == count
+    # Each congruence of index two is covered by the universal congruence.
+    assert len(d.edges()) == count - 1
+
+    with pytest.raises(LibsemigroupsError):
+        sims.dot_poset(s, 0)
+    with pytest.raises(LibsemigroupsError):
+        sims.dot_poset(sims_type(word=list[int]), 2)
 
 
 @pytest.mark.quick

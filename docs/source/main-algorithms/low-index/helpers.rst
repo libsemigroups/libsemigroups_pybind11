@@ -23,6 +23,7 @@ Contents
 .. autosummary::
     :signatures: short
 
+    dot_poset
     is_maximal_right_congruence
     is_right_congruence
     is_right_congruence_of_dual
