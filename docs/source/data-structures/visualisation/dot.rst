@@ -37,6 +37,7 @@ Contents
     Dot.rm_node
     Dot.subgraphs
     Dot.to_string
+    Dot.view
 
 Full API
 --------
