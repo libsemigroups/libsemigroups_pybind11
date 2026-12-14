@@ -20,7 +20,7 @@ from libsemigroups_pybind11 import (
     ToddCoxeter,
     congruence_kind,
 )
-from libsemigroups_pybind11.presentation import examples
+from libsemigroups_pybind11.presentation import contains_rule, examples
 
 
 def check_symmetric_group(min_n, max_n, symmetric_group_implementation):
@@ -167,6 +167,72 @@ def test_catalan_monoid():
 
     tc = ToddCoxeter(congruence_kind.twosided, p)
     assert tc.number_of_classes() == comb(2 * n, n) // (n + 1)
+
+
+def test_catalan_monoid_degree_two():
+    p = examples.catalan_monoid(2)
+    assert p == examples.catalan_monoid_Sol96(2)
+    assert p.alphabet() == [0]
+    assert p.rules == [[0, 0], [0]]
+    assert p.contains_empty_word()
+
+
+@pytest.mark.parametrize(
+    ("default", "specific", "min_n"),
+    [
+        (examples.braid_group, examples.braid_group_Art25, 3),
+        (examples.catalan_monoid, examples.catalan_monoid_Sol96, 1),
+        (examples.double_catalan_monoid, examples.double_catalan_monoid_MS12, 1),
+        (examples.full_domain_partition_monoid, examples.full_domain_partition_monoid_CEF26, 4),
+        (examples.grammic_monoid, examples.grammic_monoid_LXZ26, 1),
+        (examples.okada_monoid, examples.okada_monoid_HS26, 1),
+        (examples.shifted_plactic_monoid, examples.shifted_plactic_monoid_Ser09, 1),
+    ],
+)
+def test_default_and_specific_presentations(default, specific, min_n):
+    for make in (default, specific):
+        with pytest.raises(LibsemigroupsError):
+            make(min_n - 1)
+        p = make(n=min_n)
+        assert isinstance(p, Presentation)
+        assert p.contains_empty_word()
+        p.throw_if_bad_alphabet_or_rules()
+    assert default(4) == specific(4)
+
+
+@pytest.mark.parametrize(("n", "size"), [(1, 1), (2, 2), (3, 6), (4, 23), (5, 103)])
+def test_double_catalan_monoid(n, size):
+    p = examples.double_catalan_monoid(n)
+    assert p.alphabet() == list(range(n - 1))
+    assert ToddCoxeter(congruence_kind.twosided, p).number_of_classes() == size
+
+
+def test_full_domain_partition_monoid():
+    p = examples.full_domain_partition_monoid(4)
+    assert len(p.alphabet()) == 5
+    assert len(p.rules) == 2 * 22
+    assert ToddCoxeter(congruence_kind.twosided, p).number_of_classes() == 855
+
+
+def test_grammic_monoid():
+    assert examples.grammic_monoid(2) == examples.plactic_monoid(2)
+    p = examples.grammic_monoid(3)
+    assert contains_rule(p, [2, 1, 0, 1], [1, 0, 2, 1])
+    assert len(p.rules) == len(examples.plactic_monoid(3).rules) + 2
+
+
+def test_okada_monoid():
+    p = examples.okada_monoid(4)
+    assert contains_rule(p, [1, 0, 1], [1])
+    assert not contains_rule(p, [0, 1, 0], [0])
+    assert ToddCoxeter(congruence_kind.twosided, p).number_of_classes() == factorial(4)
+
+
+def test_shifted_plactic_monoid():
+    p = examples.shifted_plactic_monoid(2)
+    assert p.alphabet() == [0, 1]
+    assert len(p.rules) == 2 * 4
+    assert contains_rule(p, [0, 0, 1, 0], [0, 1, 0, 0])
 
 
 def test_partial_transformation_monoid_Shu60():

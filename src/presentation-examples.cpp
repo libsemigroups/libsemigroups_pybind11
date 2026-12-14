@@ -32,6 +32,152 @@ namespace libsemigroups {
 
   void init_presentation_examples(py::module& m) {
     namespace examples = presentation::examples;
+
+    m.def("presentation_examples_braid_group_Art25",
+          &examples::braid_group_Art25,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the braid group.
+
+This is Artin's presentation of the braid group on *n* strands, as in
+Section 3, Theorem 1 of :cite:`Artin1925aa`. The alphabet contains the
+:math:`n - 1` standard generators followed by their inverses.
+
+:param n: the number of strands.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 3``.
+)pbdoc");
+
+    // Until the n - 3 loop bound in catalan_monoid_Sol96 is fixed upstream,
+    // use the identical one-generator presentation for degree two.
+    auto catalan = [](auto make) {
+      return [make](size_t n) {
+        return n == 2 ? examples::double_catalan_monoid_MS12(2) : make(n);
+      };
+    };
+    m.def("presentation_examples_catalan_monoid_Sol96",
+          catalan(&examples::catalan_monoid_Sol96),
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the Catalan monoid.
+
+This presentation uses the standard generators :math:`e_1, \ldots, e_{n-1}`
+and the defining relations of :cite:`Solomon1996aa`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_double_catalan_monoid_MS12",
+          &examples::double_catalan_monoid_MS12,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the double Catalan monoid.
+
+This is the presentation in Theorem 14 of :cite:`Mazorchuk2012aa`.
+It has :math:`n - 1` generators and, for :math:`n \geq 4`,
+:math:`3n - 6 + (n - 2)(n - 3)/2` relations.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_full_domain_partition_monoid_CEF26",
+          &examples::full_domain_partition_monoid_CEF26,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the full domain partition monoid.
+
+This is the presentation of the full domain partition monoid of degree *n*
+on :math:`n + 1` generators given in :cite:`Carroll2025aa`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 4``.
+)pbdoc");
+
+    m.def("presentation_examples_grammic_monoid_LXZ26",
+          &examples::grammic_monoid_LXZ26,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the grammic monoid.
+
+The presentation in Theorem 3.17 of :cite:`Luo2026aa` adds the relations
+:math:`dbac = badc` for :math:`0 \leq a < b \leq c < d < n` to the Knuth
+relations of :any:`plactic_monoid_Knu70`.
+
+:param n: the number of generators.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_okada_monoid_HS26",
+          &examples::okada_monoid_HS26,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the Okada monoid.
+
+This is the presentation in Definition 3.2 of :cite:`Hivert2026aa`.
+The :math:`n - 1` generators are idempotent. Generators whose indices
+differ by at least two commute, and adjacent generators satisfy
+:math:`e_{i+1} e_i e_{i+1} = e_{i+1}`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_shifted_plactic_monoid_Ser09",
+          &examples::shifted_plactic_monoid_Ser09,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the shifted plactic monoid.
+
+This presentation uses the shifted Knuth relations in Theorem 1.4 of
+:cite:`Serrano2009aa`.
+
+:param n: the number of generators.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
     m.def("presentation_examples_stellar_monoid_GH19",
           &examples::stellar_monoid_GH19,
           py::arg("l"),
@@ -931,6 +1077,97 @@ When ``q == 1``, this corresponds to Section 3.3 of :cite:`Godelle2009aa`.
 
 :raises LibsemigroupsError:  if ``q`` is neither ``0`` nor ``1``.
 )pbdoc");
+
+    m.def("presentation_examples_double_catalan_monoid",
+          &examples::double_catalan_monoid,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the double Catalan monoid.
+
+Return the presentation given by :any:`double_catalan_monoid_MS12`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_full_domain_partition_monoid",
+          &examples::full_domain_partition_monoid,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the full domain partition monoid.
+
+Return the presentation given by :any:`full_domain_partition_monoid_CEF26`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 4``.
+)pbdoc");
+
+    m.def("presentation_examples_grammic_monoid",
+          &examples::grammic_monoid,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the grammic monoid.
+
+Return the presentation given by :any:`grammic_monoid_LXZ26`.
+
+:param n: the number of generators.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_okada_monoid",
+          &examples::okada_monoid,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the Okada monoid.
+
+Return the presentation given by :any:`okada_monoid_HS26`.
+
+:param n: the degree.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
+    m.def("presentation_examples_shifted_plactic_monoid",
+          &examples::shifted_plactic_monoid,
+          py::arg("n"),
+          R"pbdoc(
+:sig=(n: int) -> Presentation:
+A presentation for the shifted plactic monoid.
+
+Return the presentation given by :any:`shifted_plactic_monoid_Ser09`.
+
+:param n: the number of generators.
+:type n: int
+
+:returns: The specified presentation.
+:rtype: Presentation
+
+:raises LibsemigroupsError: if ``n < 1``.
+)pbdoc");
+
     m.def("presentation_examples_stellar_monoid",
           &examples::stellar_monoid,
           py::arg("l"),
@@ -1891,15 +2128,14 @@ defines a monoid of size :math:`C_n d^n` where :math:`C_n` is the
 )pbdoc");
 
     m.def("presentation_examples_catalan_monoid",
-          &examples::catalan_monoid,
+          catalan(&examples::catalan_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
 A presentation for the Catalan monoid.
 
-This function returns a monoid presentation defining the Catalan monoid of
-degree *n*, using the standard generators :math:`e_1, \ldots, e_{n - 1}` and
-their standard defining relations.
+Return the presentation given by :any:`catalan_monoid_Sol96` using the
+standard generators :math:`e_1, \ldots, e_{n - 1}`.
 
 :param n: the degree.
 :type n: int
@@ -1941,17 +2177,17 @@ defines a monoid of size :math:`C_n d^n` where :math:`C_n` is the
 )pbdoc");
 
     m.def("presentation_examples_braid_group",
-          &presentation::examples::braid_group,
+          &examples::braid_group,
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
 
 A presentation for the braid group.
 
-This function returns a monoid presentation defining the braid group with
-:math:`n - 1` generators, as described in Equation (2) of :cite:`Birman2005aa`.
+This function returns the presentation of the braid group on *n* strands
+given by :any:`braid_group_Art25`. See also :cite:`Birman2005aa`.
 
-:param n: the degree, or equivalently the number of generators plus 1.
+:param n: the number of strands.
 :type n: int
 
 :returns: The specified presentation.
