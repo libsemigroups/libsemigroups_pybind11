@@ -16,6 +16,7 @@ from _libsemigroups_pybind11 import (
     Sims2 as _Sims2,
     SimsRefinerFaithful as _SimsRefinerFaithful,
     SimsRefinerIdeals as _SimsRefinerIdeals,
+    sims_dot_poset as _dot_poset,
     sims_is_maximal_right_congruence as _is_maximal_right_congruence,
     sims_is_right_congruence as _is_right_congruence,
     sims_is_right_congruence_of_dual as _is_right_congruence_of_dual,
@@ -286,6 +287,7 @@ _register_cxx_wrapped_type(_SimsRefinerFaithful, SimsRefinerFaithful)
 # Helper functions
 ########################################################################
 
+dot_poset = _wrap_cxx_free_fn(_dot_poset)
 is_maximal_right_congruence = _wrap_cxx_free_fn(_is_maximal_right_congruence)
 is_right_congruence = _wrap_cxx_free_fn(_is_right_congruence)
 is_right_congruence_of_dual = _wrap_cxx_free_fn(_is_right_congruence_of_dual)
@@ -301,6 +303,7 @@ __all__ = [
     "Sims2",
     "SimsRefinerFaithful",
     "SimsRefinerIdeals",
+    "dot_poset",
     "is_maximal_right_congruence",
     "is_right_congruence_of_dual",
     "is_right_congruence",

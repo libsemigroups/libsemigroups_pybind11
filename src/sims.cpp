@@ -912,6 +912,64 @@ semigroup corresponding to the :any:`WordGraph` returned by the function
             .c_str());
   }
 
+  // NOTE: this doesn't do the same thing as the function of the same name in
+  // libsemigroups, which takes a pair of iterators and produces Dot from that.
+  // That is somewhat more flexible than what we are doing here, but this is
+  // good enough for now.
+  template <typename Sims>
+  void bind_sims_dot_poset(py::module& m) {
+    m.def(
+        "sims_dot_poset",
+        [](Sims const& s, size_t n) {
+          return sims::dot_poset(s.cbegin(n), s.cend(n));
+        },
+        py::arg("sims"),
+        py::arg("n"),
+        R"pbdoc(
+:sig=(sims: Sims1 | Sims2, n: int) -> Dot:
+:only-document-once:
+
+Construct a diagram of the inclusion poset of congruences with at most *n*
+classes.
+
+Each subgraph shows the word graph of one congruence returned by
+:any:`Sims1.iterator` or :any:`Sims2.iterator`. The edges between subgraphs
+are the cover relations computed by :py:func:`poset`.
+
+:param sims: a :any:`Sims1` or :any:`Sims2` object.
+:type sims: Sims1 | Sims2
+
+:param n: the maximum number of congruence classes.
+:type n: int
+
+:returns: A directed graph of the congruence poset.
+:rtype: Dot
+
+:raises LibsemigroupsError: if *n* is zero or *sims* has no presentation.
+
+The free semigroup on one generator has three right congruences of index at
+most two.
+
+.. doctest::
+
+    >>> from libsemigroups_pybind11 import Presentation, Sims1, sims
+    >>> d = sims.dot_poset(Sims1(Presentation([0])), 2)
+    >>> len(d.subgraphs()), len(d.edges())
+    (3, 2)
+
+Call ``d.view()`` to display the diagram.
+
+.. figure:: ../../../pictures/sims-dot-poset.svg
+    :alt: Two word graphs, one with a two-cycle and one ending in a loop,
+          both point to the word graph of the universal congruence.
+    :align: center
+    :width: 640px
+
+    The black arrows point from the two congruences of index two to the
+    universal congruence.
+)pbdoc");
+  }
+
   void init_sims(py::module& m) {
     ////////////////////////////////////////////////////////////////////////////
     // SimsStats
@@ -1898,6 +1956,9 @@ computing the two-sided congruence lattice of the semigroup or monoid.
 :returns: A boolean matrix defining the congruence poset.
 :rtype: Matrix
 )pbdoc");
+
+    bind_sims_dot_poset<Sims1>(m);
+    bind_sims_dot_poset<Sims2>(m);
   }  // init_sims
 
 }  // namespace libsemigroups
