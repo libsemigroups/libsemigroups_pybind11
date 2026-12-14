@@ -34,14 +34,18 @@ created by that tool (via a `Co-authored-by:` line).
   Before pushing, check the remote's push URL with
   `git remote get-url --push <remote>` and name the fork remote explicitly in
   the push command. Do not assume that `origin` points to a personal fork.
-- Work on a separate branch. Before starting changes, inspect the working tree,
-  fetch upstream changes from `github.com/libsemigroups/libsemigroups_pybind11`,
-  and create a new branch incorporating the current upstream `main`. Preserve
-  existing user changes; do not reset or discard them to update the checkout.
-- Create feature branches with `git switch --no-track -c <branch> origin/main`
-  (or the equivalent for the upstream remote). Do not configure them to track
-  upstream `main`; set an upstream only when publishing the feature branch,
-  and use the corresponding branch on the personal fork.
+- Before starting changes, inspect the working tree and fetch upstream changes
+  from `github.com/libsemigroups/libsemigroups_pybind11`. Preserve existing
+  user changes. Do not reset or discard them to update the checkout.
+- Work on a feature branch. Keep the current feature branch by default.
+  Before creating or switching branches, ask the user and wait for explicit
+  confirmation. An explicit request to create or check out a branch counts
+  as confirmation for that action.
+- Once confirmed, create new feature branches from the current upstream `main`
+  with `git switch --no-track -c <branch> origin/main` (or the equivalent for
+  the upstream remote). Do not configure them to track upstream `main`.
+  Set an upstream only when publishing the feature branch, using the
+  corresponding branch on the personal fork.
 - Do not make assumptions about how `libsemigroups` source code functions
   without reviewing the relevant `libsemigroups` source code. Inspect the
   declarations and implementations for the version being bound before making
