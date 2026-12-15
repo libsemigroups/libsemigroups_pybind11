@@ -51,11 +51,23 @@ namespace libsemigroups {
         py::arg("max_queue_size"),
         R"pbdoc(
 :sig=(p: Presentation, max_depth: int, max_queue_size: int) -> collections.abc.Iterator[Presentation]:
-Return an iterator over confluent rewriting systems of a presentation.
+Returns an iterator over locally confluent rewriting systems of a presentation.
 
-The backtracking Knuth-Bendix algorithm searches a copy of *p*. Each result
-refers to the same presentation, which is updated when the iterator advances.
-Use :any:`Presentation.copy` to retain an independent result.
+This function returns an iterator over locally confluent rewriting systems of the
+presentation *p*, as found by a backtracking version of the Knuth-Bendix
+algorithm. The process of finding these presentations is bounded by the
+number of rewriting steps permitted per word, and the maximum number of
+rules that are stored. The aim of this process is to find a locally confluent
+rewriting system defining a semigroup or monoid isomorphic to the input
+presentation *p*. Note that termination of any such rewriting system is not
+considered by this function; and, in particular, the rules in the system are
+oriented arbitrarily so that it is locally confluent.
+
+For each iterator, there is a single :any:`Presentation` object that stores a
+resultant locally confluent rewriting system, and advancing the iterator overwrites
+the contents of this :any:`Presentation`. Therefore, to retain a
+presentation that is not altered by advancing the iterator, use
+:any:`Presentation.copy`.
 
 :param p: the input presentation, with string words.
 :type p: Presentation
@@ -65,13 +77,12 @@ Use :any:`Presentation.copy` to retain an independent result.
    presentation, including the input rules and pending critical pairs.
 :type max_queue_size: int
 
-:returns: An iterator over the confluent rewriting systems found by the search.
+:returns: An iterator over the locally confluent rewriting systems found by the search.
 :rtype: collections.abc.Iterator[Presentation]
 
 :raises LibsemigroupsError: if the alphabet or rules of *p* are invalid, or if
    *max_queue_size* is less than the number of input rules.
-:raises TypeError: if *p* does not use string words, or if either bound is not
-   a non-negative integer representable by the underlying C++ size type.
+:raises TypeError: if *p* does not use strings.
 
 .. doctest::
 
