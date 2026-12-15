@@ -20,18 +20,19 @@
 #include <cstddef>  // for size_t
 
 // C++ stl headers....
-#include <algorithm>  // for clamp, count, find, remove_if, reverse
-#include <limits>     // for numeric_limits
-#include <memory>     // for make_unique
-#include <stdexcept>  // for invalid_argument
-#include <string>     // for string, basic_string, oper...
-#include <utility>    // for move
-#include <vector>     // for vector
+#include <algorithm>   // for clamp, count, find, remove_if, reverse
+#include <functional>  // for function
+#include <limits>      // for numeric_limits
+#include <memory>      // for make_unique
+#include <stdexcept>   // for invalid_argument
+#include <string>      // for string, basic_string, oper...
+#include <utility>     // for move
+#include <vector>      // for vector
 
 // libsemigroups....
 #include <libsemigroups/constants.hpp>     // for operator==, UNDEFINED
 #include <libsemigroups/exception.hpp>     // for LibsemigroupsException
-#include <libsemigroups/order.hpp>         // for lenlex_cmp
+#include <libsemigroups/order.hpp>         // for LexCmp, LenLexCmp, etc.
 #include <libsemigroups/presentation.hpp>  // for Presentation
 #include <libsemigroups/ranges.hpp>        // for is_sorted
 #include <libsemigroups/types.hpp>         // for word_type
@@ -406,6 +407,34 @@ namespace libsemigroups {
             rules = result.template cast<Vector>();
             return self;
           });
+    }
+
+    template <typename Word, typename Cmp>
+    void bind_libsemigroups_rule_comparisons(py::module& m) {
+      m.def("presentation_are_rules_sorted",
+            &presentation::are_rules_sorted<Word, Cmp>,
+            py::arg("p"),
+            py::arg("cmp"));
+      m.def("presentation_sort_each_rule",
+            &presentation::sort_each_rule<Word, Cmp>,
+            py::arg("p"),
+            py::arg("cmp"));
+      m.def("presentation_sort_rules",
+            &presentation::sort_rules<Word, Cmp>,
+            py::arg("p"),
+            py::arg("cmp"));
+    }
+
+    // Python comparators take two words, whereas the whole-rule helpers
+    // pass two iterator ranges over the concatenated sides of each rule.
+    template <typename Word>
+    using WordCmp = std::function<bool(Word const&, Word const&)>;
+
+    template <typename Word>
+    auto rule_cmp(WordCmp<Word> const& cmp) {
+      return [&cmp](auto f1, auto l1, auto f2, auto l2) {
+        return cmp(Word(f1, l1), Word(f2, l2));
+      };
     }
 
     template <typename Word>
@@ -1396,7 +1425,7 @@ Check if the rules :math:`u_1 = v_1, \ldots, u_n = v_n` satisfy
 :returns: Whether the rules are sorted.
 :rtype: bool
 
-:raises LibsemigroupsError:  if ``p.rules.size()`` is odd.
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd.
 
 .. seealso::
       * :any:`sort_rules`.
@@ -1972,8 +2001,6 @@ is defined to be the sum of the lengths of its left-hand and right-hand sides.
 
 :raises LibsemigroupsError:  if the length of ``p.rules`` is odd.
 )pbdoc");
-      // TODO add functionality for different comparison functions when they've
-      // been bound
       m.def(
           "presentation_sort_each_rule",
           [](Presentation_& p) { return presentation::sort_each_rule(p); },
@@ -1992,40 +2019,9 @@ the right-hand side, and return :any:`True` if any of the rules are changed.
 :returns: Whether any of the rules were changed.
 :rtype: bool
 
-:raises LibsemigroupsError:  if ``p.rules.size()`` is odd.
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd.
 
 :complexity: Linear in the number of rules.)pbdoc");
-      m.def(
-          "presentation_sort_each_rule",
-          [](Presentation<Word>&                            p,
-             std::function<bool(Word const&, Word const&)>& cmp) {
-            return presentation::sort_each_rule(p, cmp);
-          },
-          py::arg("p"),
-          py::arg("cmp"),
-          R"pbdoc(
-:sig=(p: Presentation, cmp: collections.abc.Callable[[Word, Word], bool]) -> bool:
-:only-document-once:
-Sort the left-hand and right-hand side of each rule relative to cmp.
-
-Sort each rule :math:`u = v` so that the left-hand side is greater than the
-right-hand side with respect to ``cmp``, and return :any:`True` if any of the
-rules are changed.
-
-
-:param p: the presentation whose rules should be sorted.
-:type p: Presentation
-
-:param cmp: the comparison function.
-:type cmp: collections.abc.Callable[[:ref:`Word<pseudo_word_type_helper>`, :ref:`Word<pseudo_word_type_helper>`], bool]
-
-:returns: Whether any of the rules were changed.
-:rtype: bool
-
-:raises LibsemigroupsError:  if ``p.rules.size()`` is odd.
-
-:complexity: Linear in the number of rules.
-)pbdoc");
       m.def(
           "presentation_sort_rules",
           [](Presentation_& p) { presentation::sort_rules(p); },
@@ -2041,7 +2037,7 @@ Sort the rules :math:`u_1 = v_1, \ldots, u_n = v_n` so that :math:`u_1v_1 <
 :param p: the presentation to sort.
 :type p: Presentation
 
-:raises LibsemigroupsError:  if ``p.rules.size()`` is odd.)pbdoc");
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd.)pbdoc");
       m.def("presentation_strongly_compress",
             &presentation::strongly_compress<Word>,
             py::arg("p"),
@@ -2449,6 +2445,145 @@ raised.
   if :any:`throw_if_bad_alphabet_or_rules` raises an exception.
 :raises LibsemigroupsError:
   if conflicting inverses for any letter are detected.)pbdoc");
+
+      bind_libsemigroups_rule_comparisons<Word, LexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, LexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, LenLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, LenLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLenLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLenLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RPOCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RPOCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevRPOCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevRPOCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WrCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WrCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWrCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWrCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WtLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WtLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWtLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWtLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WtLenLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, WtLenLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWtLenLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevWtLenLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, LenWtLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, LenWtLexCmp<Word>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLenWtLexCmp<>>(m);
+      bind_libsemigroups_rule_comparisons<Word, RevLenWtLexCmp<Word>>(m);
+
+      // Register the callable overloads last since the bound comparators
+      // also implement __call__.
+      m.def(
+          "presentation_are_rules_sorted",
+          [](Presentation_ const& p, WordCmp<Word> const& cmp) {
+            return presentation::are_rules_sorted(p, rule_cmp(cmp));
+          },
+          py::arg("p"),
+          py::arg("cmp").none(false),
+          R"pbdoc(
+:sig=(p: Presentation, cmp: collections.abc.Callable[[Word, Word], bool]) -> bool:
+:only-document-once:
+Check whether the rules are sorted according to *cmp*.
+
+For each rule :math:`u = v`, the word compared by *cmp* is the
+concatenation :math:`uv`. The order of the two sides is significant.
+
+:param p: the presentation to check.
+:type p: Presentation
+
+:param cmp: a comparison object such as :any:`LexCmp`, or a Python callable
+            returning ``True`` if its first word precedes its second.
+:type cmp: collections.abc.Callable[[:ref:`Word<pseudo_word_type_helper>`, :ref:`Word<pseudo_word_type_helper>`], bool]
+
+:returns: Whether the rules are sorted.
+:rtype: bool
+
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd or *cmp* rejects a letter.
+
+.. seealso:: :any:`sort_rules`.
+)pbdoc");
+      m.def("presentation_sort_each_rule",
+            &presentation::sort_each_rule<Word, WordCmp<Word>>,
+            py::arg("p"),
+            py::arg("cmp").none(false),
+            R"pbdoc(
+:sig=(p: Presentation, cmp: collections.abc.Callable[[Word, Word], bool]) -> bool:
+:only-document-once:
+Order the two sides of each rule according to *cmp*.
+
+Swap the sides of each rule :math:`u = v` for which ``cmp(u, v)`` is
+``True``. The order of the rules is unchanged.
+
+:param p: the presentation whose rules should be sorted.
+:type p: Presentation
+
+:param cmp: a comparison object such as :any:`LexCmp`, or a Python callable
+            returning ``True`` if its first word precedes its second.
+:type cmp: collections.abc.Callable[[:ref:`Word<pseudo_word_type_helper>`, :ref:`Word<pseudo_word_type_helper>`], bool]
+
+:returns: Whether any of the rules were changed.
+:rtype: bool
+
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd or *cmp* rejects a letter.
+
+:complexity: Linear in the number of rules.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import LexCmp, Presentation, presentation
+   >>> p = Presentation("ab")
+   >>> p.rules = ["aa", "b", "a", "bb"]
+   >>> presentation.sort_each_rule(p, LexCmp())
+   True
+   >>> p.rules
+   ['b', 'aa', 'bb', 'a']
+)pbdoc");
+      m.def(
+          "presentation_sort_rules",
+          [](Presentation_& p, WordCmp<Word> const& cmp) {
+            presentation::sort_rules(p, rule_cmp(cmp));
+          },
+          py::arg("p"),
+          py::arg("cmp").none(false),
+          R"pbdoc(
+:sig=(p: Presentation, cmp: collections.abc.Callable[[Word, Word], bool]) -> None:
+:only-document-once:
+Sort the rules in place according to *cmp*.
+
+For each rule :math:`u = v`, *cmp* compares the concatenation :math:`uv`
+with the corresponding words of other rules. The two sides of each rule
+stay in their original order.
+
+:param p: the presentation to sort.
+:type p: Presentation
+
+:param cmp: a comparison object such as :any:`LexCmp`, or a Python callable
+            returning ``True`` if its first word precedes its second.
+:type cmp: collections.abc.Callable[[:ref:`Word<pseudo_word_type_helper>`, :ref:`Word<pseudo_word_type_helper>`], bool]
+
+:raises LibsemigroupsError: if ``len(p.rules)`` is odd or *cmp* rejects a letter.
+
+.. seealso:: :any:`are_rules_sorted` and :any:`sort_each_rule`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import LexCmp, Presentation, presentation
+   >>> p = Presentation("ab")
+   >>> p.rules = ["b", "a", "aa", "b"]
+   >>> presentation.are_rules_sorted(p)
+   True
+   >>> presentation.are_rules_sorted(p, LexCmp())
+   False
+   >>> presentation.sort_rules(p, cmp=LexCmp())
+   >>> p.rules
+   ['aa', 'b', 'b', 'a']
+   >>> presentation.are_rules_sorted(p, LexCmp())
+   True
+)pbdoc");
     }  // bind_present
 
     template <typename Word>
