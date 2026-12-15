@@ -10,17 +10,21 @@
 # pylint: disable=comparison-with-callable, too-many-lines
 
 import copy
+from itertools import pairwise
 
 import pytest
 
 from libsemigroups_pybind11 import (
     UNDEFINED,
+    Alphabet,
     InversePresentation,
     LibsemigroupsError,
     Presentation,
+    order,
     presentation,
     words,
 )
+from libsemigroups_pybind11.detail.cxx_wrapper import to_cxx
 from libsemigroups_pybind11.presentation import examples
 
 ###############################################################################
@@ -1123,6 +1127,105 @@ def test_helpers_sort_each_rule_018():
 def test_helpers_sort_rules_019():
     check_sort_rules(to_word)
     check_sort_rules(to_string)
+
+
+@pytest.mark.parametrize("letters", ["\x00\x01\x02", [0, 1, 2]])
+@pytest.mark.parametrize(
+    "Cmp, args",
+    [
+        (order.LexCmp, ()),
+        (order.RevLexCmp, ()),
+        (order.LenLexCmp, ()),
+        (order.RevLenLexCmp, ()),
+        (order.RPOCmp, ()),
+        (order.RevRPOCmp, ()),
+        (order.WrCmp, ([1, 0, 1],)),
+        (order.RevWrCmp, ([1, 0, 1],)),
+        (order.WtLexCmp, ([2, 3, 1],)),
+        (order.RevWtLexCmp, ([2, 3, 1],)),
+        (order.WtLenLexCmp, ([2, 3, 1],)),
+        (order.RevWtLenLexCmp, ([2, 3, 1],)),
+        (order.LenWtLexCmp, ([2, 3, 1],)),
+        (order.RevLenWtLexCmp, ([2, 3, 1],)),
+    ],
+)
+def test_sort_rules_with_comparator(letters, Cmp, args):
+    # Use letter values 0, 1, 2 so the same weights and levels work for
+    # strings and integer lists even without an explicit alphabet.
+    a, b, c = letters[:1], letters[1:2], letters[2:]
+    empty = letters[:0]
+    rules = [(b, c + b), (a, c), (c, a), (a, b), (c + c, a), (b, empty), (empty, c), (b, a)]
+    for cmp in (Cmp(*args), Cmp(Alphabet(c + a + b), *args)):
+        p = Presentation(letters)
+        p.contains_empty_word(True)
+        p.rules = [w for rule in rules for w in rule]
+        assert not presentation.are_rules_sorted(p, cmp)
+        assert presentation.sort_rules(p, cmp=cmp) is None
+        assert presentation.are_rules_sorted(p, cmp=cmp)
+        pairs = list(zip(p.rules[::2], p.rules[1::2], strict=True))
+        assert sorted(pairs) == sorted(rules)
+        joined = [lhs + rhs for lhs, rhs in pairs]
+        assert all(cmp(x, y) for x, y in pairwise(joined))
+
+        assert presentation.sort_each_rule(p, cmp=cmp)
+        expected = [(y, x) if cmp(x, y) else (x, y) for x, y in pairs]
+        assert list(zip(p.rules[::2], p.rules[1::2], strict=True)) == expected
+        assert not presentation.sort_each_rule(p, cmp)
+
+
+@pytest.mark.parametrize("cmp", [order.LexCmp(), order.LexCmp(Alphabet("ab"))])
+def test_sort_rules_uses_native_overloads(monkeypatch, cmp):
+    def unexpected_call(*_args):
+        pytest.fail("a native comparator went through the Python callable overload")
+
+    monkeypatch.setattr(type(to_cxx(cmp)), "__call__", unexpected_call)
+    p = Presentation("ab")
+    p.rules = ["b", "a", "aa", "b"]
+    presentation.sort_rules(p, cmp=cmp)
+    assert presentation.are_rules_sorted(p, cmp)
+    assert presentation.sort_each_rule(p, cmp=cmp)
+    assert p.rules == ["b", "aa", "b", "a"]
+
+
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+@pytest.mark.parametrize("W", [to_string, to_word])
+def test_sort_rules_with_python_callable(presentation_type, W):
+    def cmp(x, y):
+        return x < y
+
+    p = presentation_type(W([0, 1]))
+    a, b = W([0]), W([1])
+    p.rules = [a, b, a + a, a]
+    assert presentation.are_rules_sorted(p)
+    assert not presentation.are_rules_sorted(p, cmp)
+    presentation.sort_rules(p, cmp)
+    assert p.rules == [a + a, a, a, b]
+    assert presentation.are_rules_sorted(p, cmp)
+    assert presentation.sort_each_rule(p, cmp)
+    assert p.rules == [a + a, a, b, a]
+
+
+@pytest.mark.parametrize(
+    "helper", [presentation.sort_rules, presentation.are_rules_sorted, presentation.sort_each_rule]
+)
+def test_sort_rules_comparator_errors(helper):
+    def fail(_x, _y):
+        raise ValueError("comparator failed")
+
+    p = Presentation([0, 1, 2])
+    p.rules = [[0], [2], [0], [1]]
+    with pytest.raises(ValueError, match="comparator failed"):
+        helper(p, fail)
+    with pytest.raises(LibsemigroupsError):
+        helper(p, order.WtLexCmp([1, 2]))
+    with pytest.raises(TypeError):
+        helper(p, 123)
+    with pytest.raises(TypeError):
+        helper(p, None)
+    assert p.rules == [[0], [2], [0], [1]]
+    p.rules.pop()
+    with pytest.raises(LibsemigroupsError):
+        helper(p, order.LexCmp())
 
 
 def test_helpers_longest_subword_reducing_length_020():

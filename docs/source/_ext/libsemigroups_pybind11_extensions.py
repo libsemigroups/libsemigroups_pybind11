@@ -201,6 +201,12 @@ def change_sig(
 def make_only_doc(lines):
     """Extract the unique docstrings from a sequence of overloaded functions."""
 
+    # Skip undocumented pybind11 overloads before grouping by :sig=. Their
+    # signature is followed by a blank line and the next overload of the
+    # same function, with no intervening docstring.
+    undocumented = re.compile(r"^\d+\. (\w+)\(.*\n\n(?=\d+\. \1\()", re.MULTILINE)
+    lines[:] = undocumented.sub("", "\n".join(lines)).split("\n")
+
     # To keep track of unique strings
     sigs = set()
 
