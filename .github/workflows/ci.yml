@@ -13,8 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       branch: ${{ steps.minimum-version.outputs.branch }}
+      platforms: ${{ steps.ordinary-pr.outputs.platforms || '["ubuntu-latest", "macOS-latest"]' }}
     steps:
       - uses: actions/checkout@v6
+      - id: ordinary-pr
+        name: Select platforms for ordinary PRs
+        if: >-
+          github.event_name == 'pull_request' &&
+          !startsWith(github.head_ref, 'rc-v') &&
+          !startsWith(github.base_ref, 'rc-v')
+        run: |
+          platforms='["ubuntu-latest"]'
+          # Uncomment to restore macOS pip, config, docs, and lint jobs on ordinary PRs.
+          # platforms='["ubuntu-latest", "macOS-latest"]'
+          echo "platforms=$platforms" >> "$GITHUB_OUTPUT"
       - id: minimum-version
         name: Extracting minimum version . . .
         run: |
@@ -43,26 +55,24 @@ jobs:
     name: Run tests (pip)
     uses: ./.github/workflows/pip.yml
     needs: libsemigroups-branch
-    with:
+    with: &ci-inputs
       libsemigroups-branch: ${{ needs.libsemigroups-branch.outputs.branch }}
+      platforms: ${{ needs.libsemigroups-branch.outputs.platforms }}
 
   config-options:
     name: Config options
     uses: ./.github/workflows/config-options.yml
     needs: libsemigroups-branch
-    with:
-      libsemigroups-branch: ${{ needs.libsemigroups-branch.outputs.branch }}
+    with: *ci-inputs
 
   doc:
     name: Check documentation builds
     uses: ./.github/workflows/doc.yml
     needs: libsemigroups-branch
-    with:
-      libsemigroups-branch: ${{ needs.libsemigroups-branch.outputs.branch }}
+    with: *ci-inputs
 
   lint:
     name: Lint
     uses: ./.github/workflows/lint.yml
     needs: libsemigroups-branch
-    with:
-      libsemigroups-branch: ${{ needs.libsemigroups-branch.outputs.branch }}
+    with: *ci-inputs
