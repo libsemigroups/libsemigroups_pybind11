@@ -190,9 +190,10 @@ if it had been newly default constructed.
 .. seealso::  :any:`Reporter()`
 )pbdoc",
         py::return_value_policy::reference_internal);
-    thing.def("report",
-              py::overload_cast<>(&Reporter::report, py::const_),
-              R"pbdoc(
+    thing.def(
+        "report",
+        [](Reporter const& self) { return self.report(); },
+        R"pbdoc(
 Check if it is time to report.
 
 This function can be used to check if enough time has passed that we should
