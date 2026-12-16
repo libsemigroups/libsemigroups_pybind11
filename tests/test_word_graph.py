@@ -17,6 +17,7 @@ import pytest
 from _libsemigroups_pybind11 import LIBSEMIGROUPS_EIGEN_ENABLED
 from libsemigroups_pybind11 import (
     UNDEFINED,
+    Alphabet,
     Forest,
     Joiner,
     LibsemigroupsError,
@@ -25,8 +26,10 @@ from libsemigroups_pybind11 import (
     Meeter,
     Order,
     WordGraph,
+    order,
     word_graph,
 )
+from libsemigroups_pybind11.detail.cxx_wrapper import to_cxx
 
 if LIBSEMIGROUPS_EIGEN_ENABLED:
     import numpy as np
@@ -108,6 +111,16 @@ def test_adjacency_matrix(word_graphs):
             MatrixKind.Integer,
             [[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1], [1, 0, 0, 0, 0]],
         )
+
+
+def test_ancestors_of(word_graphs):
+    _, wg = word_graphs
+    assert word_graph.ancestors_of(wg, 2) == {0, 1, 2, 3, 4}
+    wg.remove_target(4, 0)
+    assert word_graph.ancestors_of(wg, target=2) == {0, 1, 2}
+    assert word_graph.ancestors_of(wg, 0) == {0}
+    with pytest.raises(LibsemigroupsError):
+        word_graph.ancestors_of(wg, wg.number_of_nodes())
 
 
 def test_equal_to(word_graphs):
@@ -267,6 +280,117 @@ def test_standardize(word_graphs):
     changed, f = word_graph.standardize(wg1, Order.lex)
     assert not changed
     assert f == word_graph.spanning_tree(wg1, 0)
+
+
+def test_standardize_weighted():
+    wg = WordGraph(4, [[1, 2], [3]])
+    original = wg.copy()
+    cmp = order.WtLenLexCmp([0, 1])
+    assert word_graph.is_standardized(wg)
+    assert not word_graph.is_standardized(wg, cmp=cmp)
+    assert wg == original
+
+    # The path [0, 0] precedes [1] by weight, but follows it by length.
+    changed, tree = word_graph.standardize(wg, cmp)
+    assert changed
+    assert wg == WordGraph(4, [[1, 3], [2]])
+    assert tree == Forest([UNDEFINED, 0, 1, 0], [UNDEFINED, 0, 0, 1])
+    assert word_graph.is_standardized(wg, cmp)
+    assert not word_graph.is_standardized(wg, val=Order.lenlex)
+
+    f = Forest()
+    assert not word_graph.standardize(wg, f, cmp=cmp)
+    assert f == tree
+    assert word_graph.standardize(wg, f, val=Order.lenlex)
+    assert wg == original
+    assert word_graph.standardize(wg) == (False, f)
+
+
+@pytest.mark.parametrize(
+    "cmp_type, args",
+    [
+        (order.LexCmp, ()),
+        (order.RevLexCmp, ()),
+        (order.LenLexCmp, ()),
+        (order.RevLenLexCmp, ()),
+        (order.RPOCmp, ()),
+        (order.RevRPOCmp, ()),
+        (order.WrCmp, ([1, 0, 1],)),
+        (order.RevWrCmp, ([1, 0, 1],)),
+        (order.WtLexCmp, ([2, 3, 1],)),
+        (order.RevWtLexCmp, ([2, 3, 1],)),
+        (order.WtLenLexCmp, ([2, 3, 1],)),
+        (order.RevWtLenLexCmp, ([2, 3, 1],)),
+        (order.LenWtLexCmp, ([2, 3, 1],)),
+        (order.RevLenWtLexCmp, ([2, 3, 1],)),
+    ],
+)
+def test_standardize_comparators(cmp_type, args):
+    for cmp in (cmp_type(*args), cmp_type(Alphabet([2, 0, 1]), *args)):
+        wg = WordGraph(4, [[3, 1, 2]])
+        before = word_graph.is_standardized(wg, cmp)
+        changed, tree = word_graph.standardize(wg, cmp=cmp)
+        assert changed is not before
+        assert word_graph.is_standardized(wg, cmp)
+        assert cmp([tree.label(1)], [tree.label(2)])
+        assert cmp([tree.label(2)], [tree.label(3)])
+        for node in range(1, 4):
+            assert wg.target(0, tree.label(node)) == node
+
+
+@pytest.mark.parametrize("cmp", [order.WtLenLexCmp([2, 1]), order.LexCmp(Alphabet([1, 0]))])
+def test_standardize_uses_native_overloads(monkeypatch, cmp):
+    def unexpected_call(*_args):
+        pytest.fail("a native comparator went through the Python callable overload")
+
+    monkeypatch.setattr(type(to_cxx(cmp)), "__call__", unexpected_call)
+    wg = WordGraph(3, [[1, 2]])
+    assert not word_graph.is_standardized(wg, cmp=cmp)
+    changed, tree = word_graph.standardize(wg, cmp)
+    assert changed
+    assert list(wg.targets(0)) == [2, 1]
+    assert word_graph.is_standardized(wg, cmp)
+    f = Forest()
+    assert not word_graph.standardize(wg, f, cmp=cmp)
+    assert f == tree
+
+
+def test_standardize_callable():
+    def cmp(x, y):
+        return x > y
+
+    wg = WordGraph(3, [[1, 2]])
+    assert not word_graph.is_standardized(wg, cmp)
+    f = Forest()
+    assert word_graph.standardize(wg, f, cmp)
+    assert f == Forest([UNDEFINED, 0, 0], [UNDEFINED, 1, 0])
+    assert word_graph.is_standardized(wg, cmp)
+    assert word_graph.standardize(wg, cmp) == (False, f)
+
+
+@pytest.mark.parametrize("cmp", [Order.lex, order.LexCmp()])
+@pytest.mark.parametrize("nodes, tree_size", [(0, 0), (3, 1)])
+def test_standardize_no_labels(cmp, nodes, tree_size):
+    wg = WordGraph(nodes)
+    assert word_graph.is_standardized(wg, cmp)
+    assert word_graph.standardize(wg, cmp) == (False, Forest(tree_size))
+
+
+@pytest.mark.parametrize("helper", [word_graph.standardize, word_graph.is_standardized])
+def test_standardize_errors(helper):
+    def fail(_x, _y):
+        raise ValueError("comparison failed")
+
+    wg = WordGraph(3, [[1, 2]])
+    with pytest.raises(LibsemigroupsError):
+        helper(wg, order.WtLenLexCmp([1]))
+    with pytest.raises(ValueError, match="comparison failed"):
+        helper(wg, fail)
+    with pytest.raises(TypeError):
+        helper(wg, None)
+    with pytest.raises(TypeError):
+        helper(wg, 42)
+    assert wg == WordGraph(3, [[1, 2]])
 
 
 def test_topological_sort(word_graphs):
