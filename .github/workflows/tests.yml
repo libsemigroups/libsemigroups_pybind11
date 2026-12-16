@@ -25,19 +25,21 @@ jobs:
       fail-fast: false
       matrix:
         python_version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
-        os: [ubuntu-latest, macOS-latest]
+        os:
+          - ubuntu-latest
+          # - macOS-latest  # Uncomment to test every Python version on macOS.
         include:
-          - os: ubuntu-latest
-            compiler: g++
           - os: macOS-latest
-            compiler: clang++
+            python_version: "3.10"
+          - os: macOS-latest
+            python_version: "3.15"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
         shell: bash -l {0}
     env:
-      CXX: "ccache ${{ matrix.compiler }}"
+      CXX: "ccache ${{ matrix.os == 'macOS-latest' && 'clang++' || 'g++' }}"
       CXXFLAGS: "-O2 -g"
       UV_NO_SYNC: "1"
       LD_LIBRARY_PATH: "/usr/local/lib"

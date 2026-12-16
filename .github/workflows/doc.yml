@@ -4,6 +4,10 @@ on:
   # libsemigroups to build against.
   workflow_call:
     inputs:
+      platforms:
+        description: "Operating systems for the full matrix, as a JSON array"
+        type: string
+        default: '["ubuntu-latest", "macOS-latest"]'
       libsemigroups-branch:
         description: "The branch (or tag) of libsemigroups to build against"
         required: false
@@ -23,18 +27,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            compiler: g++
-          - os: macOS-latest
-            compiler: clang++
+        os: ${{ fromJSON(inputs.platforms) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
         shell: bash -l {0}
     env:
-      CXX: "ccache ${{ matrix.compiler }}"
+      CXX: "ccache ${{ matrix.os == 'macOS-latest' && 'clang++' || 'g++' }}"
       CXXFLAGS: "-O2 -g"
       UV_NO_SYNC: "1"
       LD_LIBRARY_PATH: "/usr/local/lib"
