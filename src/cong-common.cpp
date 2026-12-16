@@ -2125,56 +2125,6 @@ the congruence represented by an instance of :any:`{name}`.
   DEF_NORMAL_FORMS(Kambites<MultiView<std::string>>);
   DEF_NORMAL_FORMS(Kambites<std::string>);
 
-  DEF_NORMAL_FORMS(KnuthBendixStringLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringLenLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordLenLexSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRPOTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRPOSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRPOTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRPOSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRevRPOTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRevRPOSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevRPOTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevRPOSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringLenWtLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringLenWtLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordLenWtLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordLenWtLexSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRevLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRevLenLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevLenLexSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRevLenWtLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRevLenWtLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevLenWtLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevLenWtLexSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRevWrTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRevWrSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevWrTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevWrSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringRevWtLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringRevWtLenLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevWtLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordRevWtLenLexSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringWrTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringWrSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordWrTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordWrSet);
-
-  DEF_NORMAL_FORMS(KnuthBendixStringWtLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixStringWtLenLexSet);
-  DEF_NORMAL_FORMS(KnuthBendixWordWtLenLexTrie);
-  DEF_NORMAL_FORMS(KnuthBendixWordWtLenLexSet);
-
   // TODO(1) uncomment when implemented in libsemigroups
   // DEF_NORMAL_FORMS(Congruence<word_type>);
   // DEF_NORMAL_FORMS(Congruence<std::string>);
