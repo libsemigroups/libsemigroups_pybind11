@@ -127,7 +127,9 @@ the image of the point ``i`` under the {0} is ``imgs[i]``.
           },
           py::is_operator());
 
-      thing.def("__hash__", &PTransfSubclass::hash_value, py::is_operator());
+      thing.def("__hash__",
+                py::overload_cast<>(&PTransfSubclass::hash_value, py::const_),
+                py::is_operator());
 
       thing.def("__iter__", [](PTransfSubclass const& self) {
         return py::make_iterator(self.begin(), self.end());
@@ -229,7 +231,7 @@ Increases the degree of *self* in-place, leaving existing values unaltered.
               .c_str());
 
       thing.def_static("one",
-                       &PTransfSubclass::one,
+                       py::overload_cast<size_t>(&PTransfSubclass::one),
                        py::arg("N"),
                        fmt::format(R"pbdoc(
 :sig=(N: int) -> {1}:
@@ -272,7 +274,7 @@ Replaces the contents of *self* by the product of *x* and *y*.
               .c_str());
 
       thing.def("rank",
-                &PTransfSubclass::rank,
+                py::overload_cast<>(&PTransfSubclass::rank, py::const_),
                 fmt::format(R"pbdoc(
 :sig=(self: {0}) -> int:
 
@@ -315,7 +317,7 @@ Swap with another {0} of the same type.
       ////////////////////////////////////////////////////////////////////////
 
       m.def("transf_one",
-            &one<PTransfSubclass>,
+            py::overload_cast<PTransfSubclass const&>(&one<PTransfSubclass>),
             R"pbdoc(
 :sig=(f: Transf | PPerm | Perm) -> Transf | PPerm | Perm:
 :only-document-once:
@@ -623,7 +625,7 @@ f`` and ``gfg = g``.
 )pbdoc");
 
       m.def("transf_right_one",
-            &right_one<N, Scalar>,
+            py::overload_cast<PPerm_ const&>(&right_one<N, Scalar>),
             py::arg("f"),
             R"pbdoc(
 :sig=(f: PPerm) -> PPerm:
@@ -645,7 +647,7 @@ to that of *f* that fixes every value in the image of *f*, and is
 )pbdoc");
 
       m.def("transf_left_one",
-            &left_one<N, Scalar>,
+            py::overload_cast<PPerm_ const&>(&left_one<N, Scalar>),
             py::arg("f"),
             R"pbdoc(
 :sig=(f: PPerm) -> PPerm:

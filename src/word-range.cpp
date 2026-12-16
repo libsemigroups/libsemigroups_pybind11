@@ -131,7 +131,7 @@ For converting from ``list[int]`` to :any:`str`.
 This allows the pipe operator ``|`` to be used with a :any:`ToString` object to
 convert the output of a :any:`WordRange` object to strings.
 )pbdoc");
-    thing1.def("__len__", &WordRange::count);
+    thing1.def("__len__", py::overload_cast<>(&WordRange::count, py::const_));
     thing1.def(
         "__iter__",
         [](WordRange const& w) {
@@ -154,7 +154,7 @@ Constructs an empty range with:
 )pbdoc");
 
     thing1.def("at_end",
-               &WordRange::at_end,
+               py::overload_cast<>(&WordRange::at_end, py::const_),
                R"pbdoc(
 Check if the range object is exhausted.
 
@@ -164,7 +164,7 @@ Returns ``True`` if a :any:`WordRange` object is exhausted, and ``False`` if not
 :rtype: bool
 )pbdoc");
     thing1.def("count",
-               &WordRange::count,
+               py::overload_cast<>(&WordRange::count, py::const_),
                R"pbdoc(
 The actual size of the range.
 
@@ -218,7 +218,7 @@ then the object will be empty.
     :any:`WordRange.min`
 )pbdoc");
     thing1.def("get",
-               &WordRange::get,
+               py::overload_cast<>(&WordRange::get, py::const_),
                R"pbdoc(
 Get the current value.
 
@@ -312,7 +312,7 @@ Sets the first word in a :any:`WordRange` object to be ``pow(0_w, val)``
 :rtype: WordRange
 )pbdoc");
     thing1.def("next",
-               &WordRange::next,
+               py::overload_cast<>(&WordRange::next),
                R"pbdoc(
 Advance to the next value.
 
@@ -382,7 +382,7 @@ Sets the order of the words in a :any:`WordRange` object to *val*.
 :raises LibsemigroupsError: if *val* is not :any:`Order.lenlex` or :any:`Order.lex`.
 )pbdoc");
     thing1.def("size_hint",
-               &WordRange::size_hint,
+               py::overload_cast<>(&WordRange::size_hint, py::const_),
                R"pbdoc(
 The possible size of the range.
 
@@ -427,7 +427,7 @@ This setting is only used if :any:`WordRange.order()` is :any:`Order.lex`.
 :rtype: WordRange
 )pbdoc");
     thing1.def("valid",
-               &WordRange::valid,
+               py::overload_cast<>(&WordRange::valid, py::const_),
                R"pbdoc(
 Returns whether or not the settings have been changed since the last time either next or get has been called.
 
@@ -546,7 +546,7 @@ This allows the pipe operator ``|`` to be used with a :any:`ToWord` object to
 convert the output of a :any:`StringRange` object to ``list[int]``.
 
 )pbdoc");
-    thing2.def("__len__", &StringRange::count);
+    thing2.def("__len__", py::overload_cast<>(&StringRange::count, py::const_));
     thing2.def(
         "__iter__",
         [](StringRange const& s) {
@@ -597,7 +597,7 @@ Sets the alphabet in a :any:`StringRange` object.
 :raises LibsemigroupsError: if *x* contains repeated letters.
 )pbdoc");
     thing2.def("at_end",
-               &StringRange::at_end,
+               py::overload_cast<>(&StringRange::at_end, py::const_),
                R"pbdoc(
 Check if the range object is exhausted.
 
@@ -625,7 +625,7 @@ object.
 
 )pbdoc");
     thing2.def("count",
-               &StringRange::count,
+               py::overload_cast<>(&StringRange::count, py::const_),
                R"pbdoc(
 The actual size of the range.
 
@@ -673,7 +673,7 @@ Sets the first string in a :any:`StringRange` object to be *frst*.
     :any:`StringRange.min`
 )pbdoc");
     thing2.def("get",
-               &StringRange::get,
+               py::overload_cast<>(&StringRange::get, py::const_),
                R"pbdoc(
 Get the current value.
 
@@ -775,7 +775,7 @@ corresponds to *val*.
 :rtype: StringRange
 )pbdoc");
     thing2.def("next",
-               &StringRange::next,
+               py::overload_cast<>(&StringRange::next),
                R"pbdoc(
 Advance to the next value.
 
@@ -815,7 +815,7 @@ Sets the order of the strings in a :any:`StringRange` object to *val*.
 :raises LibsemigroupsError: if *val* is not :any:`Order.lenlex` or :any:`Order.lex`.
 )pbdoc");
     thing2.def("size_hint",
-               &StringRange::size_hint,
+               py::overload_cast<>(&StringRange::size_hint, py::const_),
                R"pbdoc(
 The possible size of the range.
 
@@ -921,7 +921,7 @@ Copy a :any:`ToWord` object.
       return std::make_unique<ToWord>(self);
     });
     thing3.def("empty",
-               &ToWord::empty,
+               py::overload_cast<>(&ToWord::empty, py::const_),
                R"pbdoc(
 Check if the alphabet is defined.
 
@@ -931,7 +931,7 @@ This function returns ``True`` if no alphabet has been defined, and ``False`` ot
 :rtype: bool
 )pbdoc");
     thing3.def("alphabet",
-               &ToWord::alphabet,
+               py::overload_cast<>(&ToWord::alphabet, py::const_),
                R"pbdoc(
 Return the alphabet used for conversion.
 
@@ -947,10 +947,11 @@ performed using :any:`words.human_readable_index`.
 :returns: The alphabet.
 :rtype: str
 )pbdoc");
-    thing3.def("can_convert_letter",
-               &ToWord::can_convert_letter,
-               py::arg("c"),
-               R"pbdoc(
+    thing3.def(
+        "can_convert_letter",
+        py::overload_cast<char const&>(&ToWord::can_convert_letter, py::const_),
+        py::arg("c"),
+        R"pbdoc(
 Check if the current :any:`ToWord` instance can convert a specified letter.
 
 This function returns ``True`` if *c* can be converted to an :any:`int` using
@@ -1092,7 +1093,7 @@ Copy a :any:`ToString` object.
       return std::make_unique<ToString>(self);
     });
     thing4.def("alphabet",
-               &ToString::alphabet,
+               py::overload_cast<>(&ToString::alphabet, py::const_),
                R"pbdoc(
 Return the alphabet used for conversion.
 
@@ -1109,7 +1110,8 @@ performed using :any:`words.human_readable_letter`.
 :rtype: str
 )pbdoc");
     thing4.def("can_convert_letter",
-               &ToString::can_convert_letter,
+               py::overload_cast<letter_type const&>(
+                   &ToString::can_convert_letter, py::const_),
                py::arg("l"),
                R"pbdoc(
 :sig=(self: ToString, l: int) -> bool:
@@ -1126,7 +1128,7 @@ ToString instance, and ``False`` otherwise.
 :rtype: bool
 )pbdoc");
     thing4.def("empty",
-               &ToString::empty,
+               py::overload_cast<>(&ToString::empty, py::const_),
                R"pbdoc(
 Check if the alphabet is defined.
 
@@ -1208,7 +1210,7 @@ This function converts its argument *input* into a :any:`str`. The entries of
     ////////////////////////////////////////////////////////////////////////////
 
     m.def("number_of_words",
-          &number_of_words,
+          py::overload_cast<size_t, size_t, size_t>(&number_of_words),
           py::arg("n"),
           py::arg("min"),
           py::arg("max"),
@@ -1235,7 +1237,7 @@ Returns the number of words over a given alphabet in some range.
 )pbdoc");
 
     m.def("random_word",
-          &random_word,
+          py::overload_cast<size_t, size_t>(&random_word),
           py::arg("length"),
           py::arg("nr_letters"),
           R"pbdoc(
@@ -1447,7 +1449,7 @@ expression, and has the following behaviour:
 )pbdoc");
 
     m.def("words_human_readable_index",
-          &words::human_readable_index,
+          py::overload_cast<char>(&words::human_readable_index),
           py::arg("c"),
           R"pbdoc(
 :sig=(c: str) -> int:
@@ -1469,7 +1471,7 @@ documentation of that function for more details.
 )pbdoc");
 
     m.def("words_human_readable_letter",
-          &words::human_readable_letter<std::string>,
+          py::overload_cast<size_t>(&words::human_readable_letter<std::string>),
           py::arg("i"),
           R"pbdoc(
 :sig=(i: int) -> str:

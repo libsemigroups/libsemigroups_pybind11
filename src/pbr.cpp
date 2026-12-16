@@ -170,7 +170,9 @@ Returns a newly constructed PBR equal to the product of *self* and
     thing.def("__ne__", [](PBR const& a, PBR const& b) { return a != b; });
     thing.def("__copy__",
               [](PBR const& self) { return std::make_unique<PBR>(self); });
-    thing.def("__hash__", &PBR::hash_value, py::is_operator());
+    thing.def("__hash__",
+              py::overload_cast<>(&PBR::hash_value, py::const_),
+              py::is_operator());
     thing.def(
         "__getitem__",
         [](const PBR& a, size_t b) { return a.at(b); },
@@ -189,7 +191,7 @@ Returns the nodes adjacent to the given node.
 
 )pbdoc");
     thing.def("degree",
-              &PBR::degree,
+              py::overload_cast<>(&PBR::degree, py::const_),
               R"pbdoc(
 Returns the degree of a :any:`PBR`.
 
@@ -202,7 +204,7 @@ the number of points in the :any:`PBR`.
 :complexity: Constant.
 )pbdoc");
     thing.def("number_of_points",
-              &PBR::number_of_points,
+              py::overload_cast<>(&PBR::number_of_points, py::const_),
               R"pbdoc(
 Returns the number of points of a :any:`PBR`.
 
@@ -212,7 +214,8 @@ Returns the number of points of a :any:`PBR`.
 :complexity: Constant.
 )pbdoc");
     thing.def("product_inplace",
-              &PBR::product_inplace,
+              py::overload_cast<PBR const&, PBR const&, size_t>(
+                  &PBR::product_inplace),
               py::arg("x"),
               py::arg("y"),
               py::arg("thread_id") = 0,

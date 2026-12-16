@@ -1588,7 +1588,7 @@ objects accept words of the same type as their alphabet.
                       non_alphabet_string_doctest)
               .c_str());
       thing.def("alphabet",
-                &Cmp::alphabet,
+                py::overload_cast<>(&Cmp::alphabet, py::const_),
                 fmt::format(R"pbdoc(
 :sig=(self: {0}) -> Alphabet:
 Return the stored alphabet.
@@ -1808,7 +1808,7 @@ their positions in the alphabet.
 )pbdoc");
 
       thing.def("alphabet",
-                &LexCmp_::alphabet,
+                py::overload_cast<>(&LexCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: LexCmp) -> Alphabet:
 Return the alphabet used to compare letters.
@@ -2010,7 +2010,7 @@ positions in the alphabet.
 )pbdoc");
 
       thing.def("alphabet",
-                &LenLexCmp_::alphabet,
+                py::overload_cast<>(&LenLexCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: LenLexCmp) -> Alphabet:
 Return the alphabet used to compare letters.
@@ -2207,7 +2207,7 @@ their positions in the alphabet.
 )pbdoc");
 
       thing.def("alphabet",
-                &RPOCmp_::alphabet,
+                py::overload_cast<>(&RPOCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: RPOCmp) -> Alphabet:
 Return the alphabet used to compare letters.
@@ -2409,7 +2409,7 @@ compared by their positions in the alphabet.
 )pbdoc");
 
       thing.def("alphabet",
-                &RevRPOCmp_::alphabet,
+                py::overload_cast<>(&RevRPOCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: RevRPOCmp) -> Alphabet:
 Return the alphabet used to compare letters.
@@ -2613,7 +2613,7 @@ their positions in the alphabet.
 )pbdoc");
 
       thing.def("alphabet",
-                &RevLexCmp_::alphabet,
+                py::overload_cast<>(&RevLexCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: RevLexCmp) -> Alphabet:
 Return the alphabet used to compare letters.
@@ -2815,7 +2815,7 @@ are compared using their natural order. If *self* was constructed using an
 )pbdoc");
 
       thing.def("alphabet",
-                &RevLenLexCmp_::alphabet,
+                py::overload_cast<>(&RevLenLexCmp_::alphabet, py::const_),
                 R"pbdoc(
 :sig=(self: RevLenLexCmp) -> Alphabet:
 Return the alphabet used to compare letters.

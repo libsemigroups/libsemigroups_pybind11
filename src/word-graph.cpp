@@ -124,7 +124,8 @@ the *out-degree* of the word graph, or any of its nodes.)pbdoc");
     thing.def(py::self > py::self);
     thing.def(py::self >= py::self);
 
-    thing.def("__hash__", &WordGraph_::hash_value);
+    thing.def("__hash__",
+              py::overload_cast<>(&WordGraph_::hash_value, py::const_));
     thing.def("__copy__", [](WordGraph_ const& wg) {
       return std::make_unique<WordGraph_>(wg);
     });
@@ -195,7 +196,7 @@ out-degree is specified by the length of the first item in *targets*.
 )pbdoc");
 
     thing.def("add_nodes",
-              &WordGraph_::add_nodes,
+              py::overload_cast<WordGraph_::size_type>(&WordGraph_::add_nodes),
               py::arg("nr"),
               R"pbdoc(
 :sig=(self: WordGraph, nr: int) -> WordGraph:
@@ -214,7 +215,8 @@ added.
 :complexity: Linear in ``(number_of_nodes() + nr) * out_degree()``.)pbdoc");
 
     thing.def("add_to_out_degree",
-              &WordGraph_::add_to_out_degree,
+              py::overload_cast<WordGraph_::size_type>(
+                  &WordGraph_::add_to_out_degree),
               py::arg("nr"),
               R"pbdoc(
 :sig=(self: WordGraph, nr: int) -> WordGraph:
@@ -288,7 +290,8 @@ to the source node *source*. This target might equal :any:`UNDEFINED`.
 )pbdoc");
 
     thing.def("disjoint_union_inplace",
-              &WordGraph_::disjoint_union_inplace,
+              py::overload_cast<WordGraph_ const&>(
+                  &WordGraph_::disjoint_union_inplace),
               py::arg("that"),
               R"pbdoc(
 Unites a word graph in-place.
@@ -470,7 +473,7 @@ This function returns the number of edges incident to the given source node
 
 :complexity: :math:`O(n)` where ``n`` is :any:`WordGraph.out_degree`.)pbdoc");
     thing.def("number_of_nodes",
-              &WordGraph_::number_of_nodes,
+              py::overload_cast<>(&WordGraph_::number_of_nodes, py::const_),
               R"pbdoc(
 Returns the number of nodes. This function returns the number of nodes
 in the word graph.
@@ -484,7 +487,7 @@ in the word graph.
 :complexity:
    Constant.)pbdoc");
     thing.def("out_degree",
-              &WordGraph_::out_degree,
+              py::overload_cast<>(&WordGraph_::out_degree, py::const_),
               R"pbdoc(
 Returns the out-degree. This function returns the number of edge labels
 in the word graph.
@@ -497,7 +500,7 @@ in the word graph.
 :complexity:
    Constant.)pbdoc");
     thing.def("remove_all_targets",
-              &WordGraph_::remove_all_targets,
+              py::overload_cast<>(&WordGraph_::remove_all_targets),
               R"pbdoc(
 Remove all of the edges in the word graph. Set every target of every
 source with every possible label to :any:`UNDEFINED`.
@@ -510,7 +513,7 @@ source with every possible label to :any:`UNDEFINED`.
    out-degree.
 )pbdoc");
     thing.def("remove_label",
-              &WordGraph_::remove_label,
+              py::overload_cast<label_type>(&WordGraph_::remove_label),
               py::arg("a"),
               R"pbdoc(
 :sig=(self: WordGraph, a: int) -> WordGraph:
@@ -528,11 +531,12 @@ This reduces the out-degree by ``1``.
 
 :raises LibsemigroupsError: if *a* is out of range.
 )pbdoc");
-    thing.def("remove_target",
-              &WordGraph_::remove_target,
-              py::arg("s"),
-              py::arg("a"),
-              R"pbdoc(
+    thing.def(
+        "remove_target",
+        py::overload_cast<node_type, label_type>(&WordGraph_::remove_target),
+        py::arg("s"),
+        py::arg("a"),
+        R"pbdoc(
 :sig=(self: WordGraph, s: int, a: int) -> WordGraph:
 
 Remove an edge from a node with a given label.
@@ -553,7 +557,8 @@ This function removes the edge with source node *s* labelled by *a*.
 :complexity: Constant.
 )pbdoc");
     thing.def("reserve",
-              &WordGraph_::reserve,
+              py::overload_cast<WordGraph_::size_type, WordGraph_::size_type>(
+                  &WordGraph_::reserve),
               py::arg("m"),
               py::arg("n"),
               R"pbdoc(
@@ -578,7 +583,8 @@ This function ensures that the word graph has capacity for *m* nodes and
   :math:`O(mn)` where *m* is the number of nodes and *n* is the
   out-degree.)pbdoc");
     thing.def("swap_targets",
-              &WordGraph_::swap_targets,
+              py::overload_cast<node_type, node_type, label_type>(
+                  &WordGraph_::swap_targets),
               py::arg("m"),
               py::arg("n"),
               py::arg("a"),

@@ -122,7 +122,7 @@ This function returns the index of the child of the node with index
 )pbdoc");
 
     thing.def("height",
-              &AhoCorasick::height,
+              py::overload_cast<index_type>(&AhoCorasick::height, py::const_),
               py::arg("i"),
               R"pbdoc(
 :sig=(self: AhoCorasick, i: int) -> int:
@@ -145,7 +145,7 @@ Calculate the height of a node.
 )pbdoc");
 
     thing.def("init",
-              &AhoCorasick::init,
+              py::overload_cast<>(&AhoCorasick::init),
               R"pbdoc(
 Reinitialise an existing :any:`AhoCorasick` object.
 
@@ -159,7 +159,7 @@ if it had been newly default constructed.
 )pbdoc");
 
     thing.def("number_of_nodes",
-              &AhoCorasick::number_of_nodes,
+              py::overload_cast<>(&AhoCorasick::number_of_nodes, py::const_),
               R"pbdoc(
 Returns the number of nodes in the trie.
 
@@ -193,10 +193,11 @@ the unique path from the root to :math:`n`.
 :complexity: Linear in the height of the node.
 )pbdoc");
 
-    thing.def("suffix_link",
-              &AhoCorasick::suffix_link,
-              py::arg("current"),
-              R"pbdoc(
+    thing.def(
+        "suffix_link",
+        py::overload_cast<index_type>(&AhoCorasick::suffix_link, py::const_),
+        py::arg("current"),
+        R"pbdoc(
 :sig=(self: AhoCorasick, current: int) -> int:
 
 Calculate the index of the suffix link of a node.
@@ -221,7 +222,8 @@ the longest proper suffix of :math:`W` contained in the trie.
 )pbdoc");
 
     thing.def("traverse",
-              &AhoCorasick::traverse,
+              py::overload_cast<index_type, letter_type>(&AhoCorasick::traverse,
+                                                         py::const_),
               py::arg("current"),
               py::arg("a"),
               R"pbdoc(
@@ -253,7 +255,8 @@ trie.
 )pbdoc");
 
     thing.def("throw_if_node_index_not_active",
-              &AhoCorasick::throw_if_node_index_not_active,
+              py::overload_cast<index_type>(
+                  &AhoCorasick::throw_if_node_index_not_active, py::const_),
               py::arg("i"),
               R"pbdoc(
 :sig=(self: AhoCorasick, i: int) -> None:
@@ -274,7 +277,8 @@ Check if an index corresponds to a node currently in the trie.
 )pbdoc");
 
     thing.def("throw_if_node_index_out_of_range",
-              &AhoCorasick::throw_if_node_index_out_of_range,
+              py::overload_cast<index_type>(
+                  &AhoCorasick::throw_if_node_index_out_of_range, py::const_),
               py::arg("i"),
               R"pbdoc(
 :sig=(self: AhoCorasick, i: int) -> None:
@@ -346,7 +350,8 @@ This function returns an iterator yielding the indices of the active nodes of th
     ////////////////////////////////////////////////////////////////////////
 
     m.def("aho_corasick_add_word",
-          &aho_corasick::add_word<word_type>,
+          py::overload_cast<AhoCorasick&, word_type const&>(
+              &aho_corasick::add_word<word_type>),
           py::arg("ac"),
           py::arg("w"),
           R"pbdoc(
@@ -381,14 +386,16 @@ invalid.
 
     // Documented above, signature required so that only-document-once applies.
     m.def("aho_corasick_add_word",
-          &aho_corasick::add_word<std::string>,
+          py::overload_cast<AhoCorasick&, std::string const&>(
+              &aho_corasick::add_word<std::string>),
           R"pbdoc(
 :sig=(ac: AhoCorasick, w: list[int] | str) -> int:
 :only-document-once:
           )pbdoc");
 
     m.def("aho_corasick_rm_word",
-          &aho_corasick::rm_word<word_type>,
+          py::overload_cast<AhoCorasick&, word_type const&>(
+              &aho_corasick::rm_word<word_type>),
           py::arg("ac"),
           py::arg("w"),
           R"pbdoc(
@@ -429,7 +436,8 @@ If *w* does not correspond to a terminal node, then this function raises an exce
 
     // Documented above, signature required so that only-document-once applies.
     m.def("aho_corasick_rm_word",
-          &aho_corasick::rm_word<std::string>,
+          py::overload_cast<AhoCorasick&, std::string const&>(
+              &aho_corasick::rm_word<std::string>),
           R"pbdoc(
 :sig=(ac: AhoCorasick, w: list[int] | str) -> int:
 :only-document-once:)pbdoc");

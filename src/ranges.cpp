@@ -38,13 +38,13 @@ namespace libsemigroups {
   void bind_converter(py::module& m, std::string const& name) {
     py::class_<T> thing(m, name.c_str());
     thing.def(py::init<decltype(T::_input) const&, Converter const&>());
-    thing.def("get", &T::get);
+    thing.def("get", py::overload_cast<>(&T::get, py::const_));
     thing.def("__iter__", [](T const& x) {
       return py::make_iterator(rx::begin(x), rx::end(x));
     });
-    thing.def("next", &T::next);
-    thing.def("at_end", &T::at_end);
-    thing.def("__len__", &T::size_hint);
+    thing.def("next", py::overload_cast<>(&T::next));
+    thing.def("at_end", py::overload_cast<>(&T::at_end, py::const_));
+    thing.def("__len__", py::overload_cast<>(&T::size_hint, py::const_));
   }
 
   void init_ranges(py::module& m) {

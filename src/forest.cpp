@@ -105,7 +105,7 @@ Construct a :any:`Forest` from lists of *parents* and *labels*.
 )pbdoc");
 
       thing.def("add_nodes",
-                &Forest::add_nodes,
+                py::overload_cast<size_t>(&Forest::add_nodes),
                 py::arg("n"),
                 R"pbdoc(
 :sig=(self: Forest, n: int) -> None:
@@ -121,7 +121,7 @@ This function adds *n* nodes to the forest, but no edges.
 )pbdoc");
 
       thing.def("empty",
-                &Forest::empty,
+                py::overload_cast<>(&Forest::empty, py::const_),
                 R"pbdoc(
 Check if there are any nodes in the forest. This function returns
 ``True`` if there are ``0`` nodes in the forest, and ``False`` otherwise.
@@ -136,7 +136,7 @@ Check if there are any nodes in the forest. This function returns
 )pbdoc");
 
       thing.def("init",
-                &Forest::init,
+                py::overload_cast<size_t>(&Forest::init),
                 py::arg("n") = 0,
                 R"pbdoc(
 :sig=(self: Forest, n: int) -> Forest:
@@ -214,7 +214,7 @@ then node *i* is a root node.
 )pbdoc");
 
       thing.def("number_of_nodes",
-                &Forest::number_of_nodes,
+                py::overload_cast<>(&Forest::number_of_nodes, py::const_),
                 R"pbdoc(
 Returns the number of nodes in the forest.
 
@@ -312,7 +312,8 @@ Returns a list containing the labels of the edges on the path from the node *i* 
 )pbdoc");
 
       thing.def("set_parent_and_label",
-                &Forest::set_parent_and_label,
+                py::overload_cast<node_type, node_type, Forest::label_type>(
+                    &Forest::set_parent_and_label),
                 py::arg("node"),
                 py::arg("parent"),
                 py::arg("gen"),
@@ -446,7 +447,7 @@ the nodes are not labelled by their paths.
 )pbdoc");
 
     m.def("forest_is_root",
-          &forest::is_root,
+          py::overload_cast<Forest const&, Forest::node_type>(&forest::is_root),
           py::arg("f"),
           py::arg("n"),
           R"pbdoc(
@@ -528,9 +529,11 @@ from a root node to the node *n*.
       py::class_<forest::detail::PathsFromToRootsCommon> thing(
           m, "forest_PathsFromToRootsCommon");
 
-      thing.def("at_end",
-                &forest::detail::PathsFromToRootsCommon::at_end,
-                R"pbdoc(
+      thing.def(
+          "at_end",
+          py::overload_cast<>(&forest::detail::PathsFromToRootsCommon::at_end,
+                              py::const_),
+          R"pbdoc(
 Check if the range is exhausted.
 
 This function returns ``True`` if there are no more paths in the range, and
@@ -541,7 +544,8 @@ This function returns ``True`` if there are no more paths in the range, and
 )pbdoc");
 
       thing.def("count",
-                &forest::detail::PathsFromToRootsCommon::count,
+                py::overload_cast<>(
+                    &forest::detail::PathsFromToRootsCommon::count, py::const_),
                 R"pbdoc(
 Get the size of the range.
 
@@ -551,9 +555,11 @@ This function returns the number of paths in the range.
 :rtype: int
 )pbdoc");
 
-      thing.def("forest",
-                &forest::detail::PathsFromToRootsCommon::forest,
-                R"pbdoc(
+      thing.def(
+          "forest",
+          py::overload_cast<>(&forest::detail::PathsFromToRootsCommon::forest,
+                              py::const_),
+          R"pbdoc(
 Returns the underlying :any:`Forest` object.
 
 This function returns the :any:`Forest` object used to construct or
@@ -564,7 +570,8 @@ initialise *self*.
 )pbdoc");
 
       thing.def("get",
-                &forest::detail::PathsFromToRootsCommon::get,
+                py::overload_cast<>(
+                    &forest::detail::PathsFromToRootsCommon::get, py::const_),
                 R"pbdoc(
 Returns a reference to the current path.
 
@@ -575,9 +582,11 @@ the tree containing :any:`target` to :any:`target`.
 :rtype: list[int]
 )pbdoc");
 
-      thing.def("target",
-                &forest::detail::PathsFromToRootsCommon::target,
-                R"pbdoc(
+      thing.def(
+          "target",
+          py::overload_cast<>(&forest::detail::PathsFromToRootsCommon::target,
+                              py::const_),
+          R"pbdoc(
 Get the current target of the path.
 
 This function returns the current target of the path returned by :any:`get`.
@@ -696,7 +705,7 @@ This function returns an input iterator pointing to the first word in a
 )pbdoc");
 
       thing.def("next",
-                &forest::PathsToRoots::next,
+                py::overload_cast<>(&forest::PathsToRoots::next),
                 R"pbdoc(
 :sig=(self: PathsToRoots) -> None:
 
@@ -710,7 +719,7 @@ If :any:`at_end` returns ``True``, then this function does nothing.
 )pbdoc");
 
       thing.def("skip_n",
-                &forest::PathsToRoots::skip_n,
+                py::overload_cast<size_t>(&forest::PathsToRoots::skip_n),
                 py::arg("n"),
                 R"pbdoc(
 :sig=(self: PathsToRoots, n: int) -> PathsToRoots:
@@ -838,7 +847,7 @@ This function returns an input iterator pointing to the first word in a
 )pbdoc");
 
       thing.def("next",
-                &forest::PathsFromRoots::next,
+                py::overload_cast<>(&forest::PathsFromRoots::next),
                 R"pbdoc(
 :sig=(self: PathsFromRoots) -> None:
 
@@ -852,7 +861,7 @@ If :any:`at_end` returns ``True``, then this function does nothing.
 )pbdoc");
 
       thing.def("skip_n",
-                &forest::PathsFromRoots::skip_n,
+                py::overload_cast<size_t>(&forest::PathsFromRoots::skip_n),
                 py::arg("n"),
                 R"pbdoc(
 :sig=(self: PathsFromRoots, n: int) -> PathsFromRoots:

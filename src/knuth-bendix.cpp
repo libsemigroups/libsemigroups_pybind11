@@ -202,7 +202,7 @@ entry.
 )pbdoc");
 
       thing.def("gilman_graph_node_labels",
-                &KnuthBendix_::gilman_graph_node_labels,
+                py::overload_cast<>(&KnuthBendix_::gilman_graph_node_labels),
                 R"pbdoc(
 :sig=(self: KnuthBendix) -> list[str]:
 

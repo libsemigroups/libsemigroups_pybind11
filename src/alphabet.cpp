@@ -74,7 +74,7 @@ letters is significant: it is the order used by :any:`letter` and
         return to_input_string(self, "[]");
       });
 
-      thing.def("__len__", &Alphabet_::size);
+      thing.def("__len__", py::overload_cast<>(&Alphabet_::size, py::const_));
 
       thing.def("__copy__", [](Alphabet_ const& self) {
         return std::make_unique<Alphabet_>(self);
@@ -281,7 +281,7 @@ Copy a :any:`Alphabet` object.
       ////////////////////////////////////////////////////////////////////////
 
       thing.def("add_letter",
-                &Alphabet_::add_letter,
+                py::overload_cast<native_letter_type>(&Alphabet_::add_letter),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: Alphabet, x: str | int) -> Alphabet:
@@ -309,7 +309,8 @@ This function adds the letter *x* to the alphabet.
 )pbdoc");
 
       thing.def("contains",
-                &Alphabet_::contains,
+                py::overload_cast<native_letter_type>(&Alphabet_::contains,
+                                                      py::const_),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: Alphabet, x: str | int) -> bool:
@@ -337,7 +338,7 @@ This function checks whether *x* belongs to the alphabet.
 )pbdoc");
 
       thing.def("empty",
-                &Alphabet_::empty,
+                py::overload_cast<>(&Alphabet_::empty, py::const_),
                 R"pbdoc(
 :sig=(self: Alphabet) -> bool:
 
@@ -360,10 +361,11 @@ This function returns ``True`` if the alphabet contains no letters, and
   False
 )pbdoc");
 
-      thing.def("index",
-                &Alphabet_::index,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "index",
+          py::overload_cast<native_letter_type>(&Alphabet_::index, py::const_),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: Alphabet, x: str | int) -> int:
 
 Return the index of a letter in the alphabet.
@@ -389,7 +391,7 @@ of *x* in the alphabet.
 )pbdoc");
 
       thing.def("letter",
-                &Alphabet_::letter,
+                py::overload_cast<size_type>(&Alphabet_::letter, py::const_),
                 py::arg("i"),
                 R"pbdoc(
 :sig=(self: Alphabet, i: int) -> str | int:
@@ -417,7 +419,7 @@ the length of the alphabet, this function returns the letter with index *i*.
 )pbdoc");
 
       thing.def("letters",
-                &Alphabet_::letters,
+                py::overload_cast<>(&Alphabet_::letters, py::const_),
                 R"pbdoc(
 :sig=(self: Alphabet) -> str | list[int]:
 Return the letters of the alphabet.
@@ -438,10 +440,11 @@ This function returns the letters of the alphabet.
   [0, 2]
 )pbdoc");
 
-      thing.def("remove_letter",
-                &Alphabet_::remove_letter,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "remove_letter",
+          py::overload_cast<native_letter_type>(&Alphabet_::remove_letter),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: Alphabet, x: str | int) -> Alphabet:
 
 Remove a letter.

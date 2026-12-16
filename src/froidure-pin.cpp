@@ -118,7 +118,9 @@ return *i*, examples of when this will not be the case are:
 )pbdoc");
 
       thing.def("fast_product",
-                &FroidurePin_::fast_product,
+                py::overload_cast<typename FroidurePin_::element_index_type,
+                                  typename FroidurePin_::element_index_type>(
+                    &FroidurePin_::fast_product, py::const_),
                 py::arg("i"),
                 py::arg("j"),
                 R"pbdoc(
@@ -158,7 +160,7 @@ better to just multiply the transformations together.
 )pbdoc");
 
       thing.def("is_finite",
-                &FroidurePin_::is_finite,
+                py::overload_cast<>(&FroidurePin_::is_finite, py::const_),
                 R"pbdoc(
 :sig=(self: FroidurePin) -> tril:
 
@@ -179,7 +181,8 @@ transformation, the semigroup is always finite.
 )pbdoc");
 
       thing.def("is_idempotent",
-                &FroidurePin_::is_idempotent,
+                py::overload_cast<typename FroidurePin_::element_index_type>(
+                    &FroidurePin_::is_idempotent),
                 py::arg("i"),
                 R"pbdoc(
 :sig=(self: FroidurePin, i: int) -> bool:
@@ -200,9 +203,10 @@ idempotent and ``False`` if it is not.
   instance.
 )pbdoc");
 
-      thing.def("number_of_generators",
-                &FroidurePin_::number_of_generators,
-                R"pbdoc(
+      thing.def(
+          "number_of_generators",
+          py::overload_cast<>(&FroidurePin_::number_of_generators, py::const_),
+          R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
 Returns the number of generators.
@@ -216,7 +220,7 @@ This function returns the number of generators of a :any:`FroidurePin` instance.
 )pbdoc");
 
       thing.def("number_of_idempotents",
-                &FroidurePin_::number_of_idempotents,
+                py::overload_cast<>(&FroidurePin_::number_of_idempotents),
                 R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -232,7 +236,7 @@ a :any:`FroidurePin` instance. Calling this function triggers a full enumeration
 )pbdoc");
 
       thing.def("reserve",
-                &FroidurePin_::reserve,
+                py::overload_cast<size_t>(&FroidurePin_::reserve),
                 py::arg("val"),
                 R"pbdoc(
 :sig=(self: FroidurePin, val: int) -> FroidurePin:
@@ -253,7 +257,8 @@ the :any:`Runner.run` function, and consequently every other function too.
 )pbdoc");
 
       thing.def("to_sorted_position",
-                &FroidurePin_::to_sorted_position,
+                py::overload_cast<typename FroidurePin_::element_index_type>(
+                    &FroidurePin_::to_sorted_position),
                 py::arg("i"),
                 R"pbdoc(
 :sig=(self: FroidurePin, i: int) -> int | Undefined:
@@ -492,7 +497,10 @@ terminating presentation :any:`froidure_pin.rules` for the semigroup is known.
       bind_froidure_pin_core(m, thing);
 
       // thing.attr("Element") = py::class_<Element>(m);
-      thing.def("__getitem__", &FroidurePin_::at, py::is_operator());
+      thing.def("__getitem__",
+                py::overload_cast<typename FroidurePin_::element_index_type>(
+                    &FroidurePin_::at),
+                py::is_operator());
       thing.def("__iter__", [](FroidurePin_& self) {
         self.run();
         return py::make_iterator(self.begin(), self.end());
@@ -543,7 +551,8 @@ in the list *gens*.
       // effort.
 
       thing.def("add_generator",
-                &FroidurePin_::add_generator,
+                py::overload_cast<typename FroidurePin_::const_reference>(
+                    &FroidurePin_::add_generator),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: FroidurePin, x: Element) -> FroidurePin:
@@ -718,7 +727,8 @@ or number of idempotents, for example.
 )pbdoc");
 
       thing.def("contains",
-                &FroidurePin_::contains,
+                py::overload_cast<typename FroidurePin_::const_reference>(
+                    &FroidurePin_::contains),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: FroidurePin, x: Element) -> bool:
@@ -907,7 +917,8 @@ the index when the elements are sorted.
 )pbdoc");
 
       thing.def("sorted_position",
-                &FroidurePin_::sorted_position,
+                py::overload_cast<typename FroidurePin_::const_reference>(
+                    &FroidurePin_::sorted_position),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: FroidurePin, x: Element) -> int | Undefined:

@@ -735,7 +735,7 @@ The index of the child node corresponding to a letter (if any).
 :complexity: Logarithmic in the number of children.
 )pbdoc");
     node.def("is_leaf",
-             &Ukkonen::Node::is_leaf,
+             py::overload_cast<>(&Ukkonen::Node::is_leaf, py::const_),
              R"pbdoc(
 Returns ``True`` if the node is a leaf and ``False`` if not.
 
@@ -745,7 +745,7 @@ Returns ``True`` if the node is a leaf and ``False`` if not.
 :complexity: Constant.
 )pbdoc");
     node.def("is_root",
-             &Ukkonen::Node::is_root,
+             py::overload_cast<>(&Ukkonen::Node::is_root, py::const_),
              R"pbdoc(
 Returns ``True`` if the node is the root and ``False`` if not.
 
@@ -755,7 +755,7 @@ Returns ``True`` if the node is the root and ``False`` if not.
 :complexity: Constant.
 )pbdoc");
     node.def("length",
-             &Ukkonen::Node::length,
+             py::overload_cast<>(&Ukkonen::Node::length, py::const_),
              R"pbdoc(
 The length of the edge leading into the current node.
 
@@ -792,7 +792,8 @@ Copy a :any:`Ukkonen` object.
       return py::make_iterator(self.begin(), self.end());
     });
     thing.def("distance_from_root",
-              &Ukkonen::distance_from_root,
+              py::overload_cast<Ukkonen::Node const&>(
+                  &Ukkonen::distance_from_root, py::const_),
               py::arg("n"),
               R"pbdoc(
 Returns the distance of a node from the root.
@@ -806,7 +807,7 @@ Returns the distance of a node from the root.
 :complexity: At worst linear in the distance of the node *n* from the root.
 )pbdoc");
     thing.def("init",
-              &Ukkonen::init,
+              py::overload_cast<>(&Ukkonen::init),
               R"pbdoc(
 Initialize an existing Ukkonen object.
 
@@ -841,9 +842,10 @@ state is a suffix of if such a word exists, and :any:`UNDEFINED` otherwise.
 :returns: The index of a word for which *st* is a suffix, or :any:`UNDEFINED`.
 :rtype: int | Undefined
 )pbdoc");
-    thing.def("length_of_distinct_words",
-              &Ukkonen::length_of_distinct_words,
-              R"pbdoc(
+    thing.def(
+        "length_of_distinct_words",
+        py::overload_cast<>(&Ukkonen::length_of_distinct_words, py::const_),
+        R"pbdoc(
 Returns the sum of the lengths of the distinct words in the suffix tree.
 
 :returns: The length of the distinct words.
@@ -852,7 +854,7 @@ Returns the sum of the lengths of the distinct words in the suffix tree.
 :complexity: Constant.
 )pbdoc");
     thing.def("length_of_words",
-              &Ukkonen::length_of_words,
+              py::overload_cast<>(&Ukkonen::length_of_words, py::const_),
               R"pbdoc(
 Returns the sum of the lengths of all of the words in the suffix tree.
 
@@ -864,7 +866,7 @@ This is the total length of all the words added to the suffix tree including dup
 :complexity: :math:`O(n)` where :math:`n` is the return value of :any:`number_of_distinct_words`.
 )pbdoc");
     thing.def("max_word_length",
-              &Ukkonen::max_word_length,
+              py::overload_cast<>(&Ukkonen::max_word_length, py::const_),
               R"pbdoc(
 Returns the maximum length of a word in the suffix tree.
 
@@ -874,7 +876,8 @@ Returns the maximum length of a word in the suffix tree.
 :complexity: Constant.
 )pbdoc");
     thing.def("multiplicity",
-              &Ukkonen::multiplicity,
+              py::overload_cast<Ukkonen::word_index_type>(
+                  &Ukkonen::multiplicity, py::const_),
               py::arg("i"),
               R"pbdoc(
 :sig=(self: Ukkonen, i: int) -> int:
@@ -892,7 +895,7 @@ This function returns the number of times that the word corresponding to the ind
 :complexity: Constant.
 )pbdoc");
     thing.def("nodes",
-              &Ukkonen::nodes,
+              py::overload_cast<>(&Ukkonen::nodes, py::const_),
               R"pbdoc(
 Returns the nodes in the suffix tree.
 
@@ -901,9 +904,10 @@ Returns the nodes in the suffix tree.
 
 :complexity: Constant.
 )pbdoc");
-    thing.def("number_of_distinct_words",
-              &Ukkonen::number_of_distinct_words,
-              R"pbdoc(
+    thing.def(
+        "number_of_distinct_words",
+        py::overload_cast<>(&Ukkonen::number_of_distinct_words, py::const_),
+        R"pbdoc(
 Returns the number of distinct non-empty words in the suffix tree.
 
 This is the number of distinct non-empty words added via :any:`ukkonen.add_word`.
@@ -914,7 +918,7 @@ This is the number of distinct non-empty words added via :any:`ukkonen.add_word`
 :complexity: Constant.
 )pbdoc");
     thing.def("number_of_words",
-              &Ukkonen::number_of_words,
+              py::overload_cast<>(&Ukkonen::number_of_words, py::const_),
               R"pbdoc(
 Returns the number of non-empty words in the suffix tree.
 
@@ -927,7 +931,8 @@ duplicates, if any.
 :complexity: :math:`O(n)` where :math:`n` is the return value of :any:`number_of_distinct_words`.
 )pbdoc");
     thing.def("unique_letter",
-              &Ukkonen::unique_letter,
+              py::overload_cast<Ukkonen::word_index_type>(
+                  &Ukkonen::unique_letter, py::const_),
               py::arg("i"),
               R"pbdoc(
 :sig=(self: Ukkonen, i: int) -> int:
@@ -990,7 +995,7 @@ node *n* corresponds to the ``i``-th word added to the suffix tree.
     ////////////////////////////////////////////////////////////////////////
 
     m.def("ukkonen_dot",
-          &ukkonen::dot,
+          py::overload_cast<Ukkonen const&>(&ukkonen::dot),
           py::arg("u"),
           R"pbdoc(
 :sig=(u: Ukkonen) -> Dot:
@@ -1015,7 +1020,8 @@ correspond to intervals of letters in that delimited string.
 )pbdoc");
 
     m.def("ukkonen_number_of_distinct_subwords",
-          &ukkonen::number_of_distinct_subwords,
+          py::overload_cast<Ukkonen const&>(
+              &ukkonen::number_of_distinct_subwords),
           py::arg("u"),
           R"pbdoc(
 :sig=(u: Ukkonen) -> int:

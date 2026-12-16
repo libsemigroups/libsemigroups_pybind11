@@ -119,6 +119,10 @@ Before adding or changing bindings, read the binding and export sections of
 - Preserve C++ helper namespaces as Python modules. For templated classes,
   follow the existing dispatch wrappers based on `detail.CxxWrapper`, such as
   `src/libsemigroups_pybind11/sims.py`.
+- Select the C++ signature even for a currently unique overload. Use
+  `py::overload_cast<Args...>` (with `py::const_` for const members) or a
+  lambda with explicit parameter types. Preserve reference returns and
+  lifetime policies when forwarding through a lambda.
 - Check overload selection, argument names and defaults, inheritance, exception
   translation, and return-value/iterator lifetime policies against the C++
   source and existing binding patterns.

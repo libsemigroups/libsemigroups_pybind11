@@ -302,7 +302,7 @@ submodule :any:`libsemigroups_pybind11.matrix`.
 )pbdoc");
 
       thing.def("__repr__", repr);
-      thing.def("__hash__", &Mat::hash_value);
+      thing.def("__hash__", py::overload_cast<>(&Mat::hash_value, py::const_));
       thing.def("__copy__",
                 [](Mat const& x) { return std::make_unique<Mat>(x); });
       thing.def(
@@ -492,7 +492,9 @@ submodule :any:`libsemigroups_pybind11.matrix`.
 
       thing.def("__len__",
                 [](Mat const& thing) { return thing.number_of_rows(); });
-      thing.def("__pow__", &matrix::pow<Mat>);
+      thing.def("__pow__",
+                py::overload_cast<Mat const&, typename Mat::scalar_type>(
+                    &matrix::pow<Mat>));
 
       thing.def(
           "copy",
@@ -536,7 +538,7 @@ Transposes the matrix in-place.
 
 :raises LibsemigroupsError:
   if *self* is not a square matrix.)pbdoc");
-      thing.def("swap", &Mat::swap, R"pbdoc(
+      thing.def("swap", py::overload_cast<Mat&>(&Mat::swap), R"pbdoc(
 :sig=(self: Matrix, that: Matrix) -> None:
 
 Swaps the contents of *self* with the contents of *that*.

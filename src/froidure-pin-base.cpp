@@ -80,7 +80,8 @@ enumerating the semigroup. The default value of the batch size is ``8192``.
 )pbdoc");
 
     thing.def("current_left_cayley_graph",
-              &FroidurePinBase::current_left_cayley_graph,
+              py::overload_cast<>(&FroidurePinBase::current_left_cayley_graph,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> WordGraph:
 
@@ -100,7 +101,8 @@ enumerated so-far. No enumeration is triggered by calls to this function.
               py::return_value_policy::reference_internal);
 
     thing.def("current_length",
-              &FroidurePinBase::current_length,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::current_length, py::const_),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -126,7 +128,8 @@ generators) equal to the element with index *pos*.
 )pbdoc");
 
     thing.def("current_max_word_length",
-              &FroidurePinBase::current_max_word_length,
+              py::overload_cast<>(&FroidurePinBase::current_max_word_length,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -144,7 +147,8 @@ longest short-lex least word in the generators that has so far been enumerated.
 )pbdoc");
 
     thing.def("current_number_of_rules",
-              &FroidurePinBase::current_number_of_rules,
+              py::overload_cast<>(&FroidurePinBase::current_number_of_rules,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -162,7 +166,8 @@ defining the semigroup if the semigroup is fully enumerated.
 )pbdoc");
 
     thing.def("current_right_cayley_graph",
-              &FroidurePinBase::current_right_cayley_graph,
+              py::overload_cast<>(&FroidurePinBase::current_right_cayley_graph,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> WordGraph:
 
@@ -181,7 +186,7 @@ enumerated so-far. No enumeration is triggered by calls to this function.
               py::return_value_policy::reference_internal);
 
     thing.def("current_size",
-              &FroidurePinBase::current_size,
+              py::overload_cast<>(&FroidurePinBase::current_size, py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -198,7 +203,7 @@ actual size of the semigroup if the semigroup is fully enumerated.
 )pbdoc");
 
     thing.def("degree",
-              &FroidurePinBase::degree,
+              py::overload_cast<>(&FroidurePinBase::degree, py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -214,7 +219,7 @@ Returns the degree of any and all elements.
 )pbdoc");
 
     thing.def("enumerate",
-              &FroidurePinBase::enumerate,
+              py::overload_cast<size_t>(&FroidurePinBase::enumerate),
               py::arg("limit"),
               R"pbdoc(
 :sig=(self: FroidurePin, limit: int) -> None:
@@ -234,7 +239,8 @@ nothing. Otherwise, :any:`Runner.run` attempts to find at least the maximum of
   return value of :any:`FroidurePin.number_of_generators`.)pbdoc");
 
     thing.def("final_letter",
-              &FroidurePinBase::final_letter,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::final_letter, py::const_),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -260,7 +266,8 @@ final letter of the element.
 )pbdoc");
 
     thing.def("first_letter",
-              &FroidurePinBase::first_letter,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::first_letter, py::const_),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -286,7 +293,7 @@ first letter of the element.
 )pbdoc");
 
     thing.def("contains_one",
-              &FroidurePinBase::contains_one,
+              py::overload_cast<>(&FroidurePinBase::contains_one),
               R"pbdoc(
 :sig=(self: FroidurePin) -> bool:
 
@@ -305,7 +312,8 @@ Check if the categorical multiplicative identity is an element.
 )pbdoc");
 
     thing.def("currently_contains_one",
-              &FroidurePinBase::currently_contains_one,
+              py::overload_cast<>(&FroidurePinBase::currently_contains_one,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: FroidurePin) -> bool:
 
@@ -324,7 +332,7 @@ Check if the categorical multiplicative identity is an element.
 )pbdoc");
 
     thing.def("left_cayley_graph",
-              &FroidurePinBase::left_cayley_graph,
+              py::overload_cast<>(&FroidurePinBase::left_cayley_graph),
               R"pbdoc(
 :sig=(self: FroidurePin) -> WordGraph:
 
@@ -345,7 +353,8 @@ graph of the semigroup represented by a :any:`FroidurePin` instance.
 )pbdoc",
               py::return_value_policy::reference_internal);
     thing.def("length",
-              &FroidurePinBase::length,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::length),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -420,7 +429,7 @@ trigger any enumeration.
 )pbdoc");
 
     thing.def("number_of_rules",
-              &FroidurePinBase::number_of_rules,
+              py::overload_cast<>(&FroidurePinBase::number_of_rules),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -437,7 +446,8 @@ This function triggers a full enumeration of the semigroup.
 )pbdoc");
 
     thing.def("prefix",
-              &FroidurePinBase::prefix,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::prefix, py::const_),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -460,7 +470,7 @@ Returns the position of the prefix of the element ``x`` in position *pos*
 )pbdoc");
 
     thing.def("right_cayley_graph",
-              &FroidurePinBase::right_cayley_graph,
+              py::overload_cast<>(&FroidurePinBase::right_cayley_graph),
               R"pbdoc(
 :sig=(self: FroidurePin) -> WordGraph:
 
@@ -480,7 +490,7 @@ Returns the fully enumerated right Cayley graph.
               py::return_value_policy::reference_internal);
 
     thing.def("size",
-              &FroidurePinBase::size,
+              py::overload_cast<>(&FroidurePinBase::size),
               R"pbdoc(
 :sig=(self: FroidurePin) -> int:
 
@@ -498,7 +508,8 @@ Returns the size of the semigroup represented by a :any:`FroidurePin` instance.
 )pbdoc");
 
     thing.def("suffix",
-              &FroidurePinBase::suffix,
+              py::overload_cast<FroidurePinBase::element_index_type>(
+                  &FroidurePinBase::suffix, py::const_),
               py::arg("pos"),
               R"pbdoc(
 :sig=(self: FroidurePin, pos: int) -> int:
@@ -684,7 +695,10 @@ using the characters in *gen_names*.
 )pbdoc");
 
     m.def("froidure_pin_product_by_reduction",
-          &froidure_pin::product_by_reduction,
+          py::overload_cast<FroidurePinBase const&,
+                            FroidurePinBase::element_index_type,
+                            FroidurePinBase::element_index_type>(
+              &froidure_pin::product_by_reduction),
           py::arg("fp"),
           py::arg("i"),
           py::arg("j"),

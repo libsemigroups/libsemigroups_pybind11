@@ -222,7 +222,7 @@ Copy a BMat8.
               [](BMat8 const& self) { return std::make_unique<BMat8>(self); });
 
     thing.def("to_int",
-              &BMat8::to_int,
+              py::overload_cast<>(&BMat8::to_int, py::const_),
               R"pbdoc(
 Returns the integer representation of a :any:`BMat8`.
 
@@ -250,7 +250,7 @@ then realising this sequence as an integer.
 )pbdoc");
 
     thing.def("swap",
-              &BMat8::swap,
+              py::overload_cast<BMat8&>(&BMat8::swap),
               py::arg("that"),
               R"pbdoc(
 Swaps *self* with *that*.
@@ -282,7 +282,7 @@ This function swaps the values of *self* and *that*.
     ////////////////////////////////////////////////////////////////////////
 
     m.def("bmat8_one",
-          &bmat8::one<BMat8>,
+          py::overload_cast<size_t>(&bmat8::one<BMat8>),
           py::arg("dim") = 8,
           R"pbdoc(
 :sig=(dim: int) -> BMat8:
@@ -328,7 +328,7 @@ This function returns a :any:`BMat8` chosen at random, where only the top-left
 )pbdoc");
 
     m.def("bmat8_transpose",
-          &bmat8::transpose,
+          py::overload_cast<BMat8 const&>(&bmat8::transpose),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> BMat8:
@@ -356,7 +356,7 @@ using the technique found in :cite:`Knuth2009aa`.
 )pbdoc");
 
     m.def("bmat8_row_space_basis",
-          &bmat8::row_space_basis,
+          py::overload_cast<BMat8 const&>(&bmat8::row_space_basis),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> BMat8:
@@ -383,7 +383,7 @@ row space of *x*.
           [0, 0, 0]])
 )pbdoc");
     m.def("bmat8_col_space_basis",
-          &bmat8::col_space_basis,
+          py::overload_cast<BMat8 const&>(&bmat8::col_space_basis),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> BMat8:
@@ -410,7 +410,7 @@ the column space of *x*.
 )pbdoc");
 
     m.def("bmat8_number_of_rows",
-          &bmat8::number_of_rows,
+          py::overload_cast<BMat8 const&>(&bmat8::number_of_rows),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> int:
@@ -438,7 +438,7 @@ non-zero rows of a :any:`BMat8`.
 )pbdoc");
 
     m.def("bmat8_number_of_cols",
-          &bmat8::number_of_cols,
+          py::overload_cast<BMat8 const&>(&bmat8::number_of_cols),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> int:
@@ -467,7 +467,7 @@ non-zero rows of a :any:`BMat8`.
 )pbdoc");
 
     m.def("bmat8_row_space_size",
-          &bmat8::row_space_size,
+          py::overload_cast<BMat8 const&>(&bmat8::row_space_size),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> int:
@@ -492,7 +492,7 @@ Returns the size of the row space of a :any:`BMat8`.
 )pbdoc");
 
     m.def("bmat8_col_space_size",
-          &bmat8::col_space_size,
+          py::overload_cast<BMat8 const&>(&bmat8::col_space_size),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> int:
@@ -516,7 +516,7 @@ Returns the size of the column space of a :any:`BMat8`.
    4
 )pbdoc");
     m.def("bmat8_minimum_dim",
-          &bmat8::minimum_dim,
+          py::overload_cast<BMat8 const&>(&bmat8::minimum_dim),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> int:
@@ -584,7 +584,7 @@ even if *x* was constructed with fewer rows.
 )pbdoc");
 
     m.def("bmat8_is_regular_element",
-          &bmat8::is_regular_element,
+          py::overload_cast<BMat8 const&>(&bmat8::is_regular_element),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: BMat8) -> bool:

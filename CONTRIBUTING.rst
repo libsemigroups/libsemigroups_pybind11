@@ -137,14 +137,23 @@ ________________________________
 A basic guide on how to create bindings for a simple function can be found
 `here <https://pybind11.readthedocs.io/en/stable/basics.html#creating-bindings-for-a-simple-function>`__.
 
-In the libsemigroups_ context, to bind the function ``bar`` from the class
-``foo`` to the module ``m``:
+Select the C++ signature explicitly when binding a libsemigroups_ function,
+even if it currently has only one overload. A bare function name can become
+ambiguous when libsemigroups_ adds another overload. This also applies to
+generated bindings. When passing a function to a binding helper, select the
+overload at the call site or give the helper parameter the exact function
+pointer type.
+
+For example, suppose the static member function ``foo::bar`` takes a
+``std::string const&`` and a ``std::vector<int> const&``. Use those exact
+parameter types to expose it as a function in the module ``m``.
 
 .. code-block:: cpp
 
     // This is the left-hand side of the file
         m.def("bar",
-            &libsemigroups::foo::bar,
+            py::overload_cast<std::string const&, std::vector<int> const&>(
+                &libsemigroups::foo::bar),
             py::arg("a"),
             py::arg("b"),
             R"pbdoc(
@@ -172,6 +181,25 @@ In the libsemigroups_ context, to bind the function ``bar`` from the class
 
 Notice that there should be **NO BLOCK INDENTATION** in the docstring. This is
 so that ``sphinx`` builds the docs correctly.
+
+For a const member function, pass ``py::const_`` as the second argument to
+``py::overload_cast``. An empty ``<>`` selects a function with no parameters.
+
+.. code-block:: cpp
+
+    forest.def("number_of_nodes",
+               py::overload_cast<>(&Forest::number_of_nodes, py::const_));
+
+A lambda with explicit parameter types is also suitable, especially when
+adapting arguments for Python. If the lambda forwards a reference, use an
+explicit reference return type or ``-> decltype(auto)`` to preserve it, and
+keep the binding's return-value and lifetime policies.
+
+.. code-block:: cpp
+
+    gabow.def("word_graph",
+              [](Gabow_ const& self) -> decltype(auto) { return self.word_graph(); },
+              py::return_value_policy::reference_internal);
 
 
 Some more on docstings

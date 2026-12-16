@@ -34,7 +34,7 @@ namespace libsemigroups {
     namespace examples = presentation::examples;
 
     m.def("presentation_examples_braid_group_Art25",
-          &examples::braid_group_Art25,
+          py::overload_cast<size_t>(&examples::braid_group_Art25),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -55,7 +55,7 @@ Section 3, Theorem 1 of :cite:`Artin1925aa`. The alphabet contains the
 
     // Until the n - 3 loop bound in catalan_monoid_Sol96 is fixed upstream,
     // use the identical one-generator presentation for degree two.
-    auto catalan = [](auto make) {
+    auto catalan = [](Presentation<word_type> (*make)(size_t)) {
       return [make](size_t n) {
         return n == 2 ? examples::double_catalan_monoid_MS12(2) : make(n);
       };
@@ -80,7 +80,7 @@ and the defining relations of :cite:`Solomon1996aa`.
 )pbdoc");
 
     m.def("presentation_examples_double_catalan_monoid_MS12",
-          &examples::double_catalan_monoid_MS12,
+          py::overload_cast<size_t>(&examples::double_catalan_monoid_MS12),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -100,7 +100,8 @@ It has :math:`n - 1` generators and, for :math:`n \geq 4`,
 )pbdoc");
 
     m.def("presentation_examples_full_domain_partition_monoid_CEF26",
-          &examples::full_domain_partition_monoid_CEF26,
+          py::overload_cast<size_t>(
+              &examples::full_domain_partition_monoid_CEF26),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -119,7 +120,7 @@ on :math:`n + 1` generators given in :cite:`Carroll2025aa`.
 )pbdoc");
 
     m.def("presentation_examples_grammic_monoid_LXZ26",
-          &examples::grammic_monoid_LXZ26,
+          py::overload_cast<size_t>(&examples::grammic_monoid_LXZ26),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -139,7 +140,7 @@ relations of :any:`plactic_monoid_Knu70`.
 )pbdoc");
 
     m.def("presentation_examples_okada_monoid_HS26",
-          &examples::okada_monoid_HS26,
+          py::overload_cast<size_t>(&examples::okada_monoid_HS26),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -160,7 +161,7 @@ differ by at least two commute, and adjacent generators satisfy
 )pbdoc");
 
     m.def("presentation_examples_shifted_plactic_monoid_Ser09",
-          &examples::shifted_plactic_monoid_Ser09,
+          py::overload_cast<size_t>(&examples::shifted_plactic_monoid_Ser09),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -179,7 +180,7 @@ This presentation uses the shifted Knuth relations in Theorem 1.4 of
 )pbdoc");
 
     m.def("presentation_examples_stellar_monoid_GH19",
-          &examples::stellar_monoid_GH19,
+          py::overload_cast<size_t>(&examples::stellar_monoid_GH19),
           py::arg("l"),
           R"pbdoc(
 :sig=(l: int) -> Presentation:
@@ -198,7 +199,8 @@ generators, as in Theorem 4.39 of :cite:`Gay1999aa`.
 )pbdoc");
 
     m.def("presentation_examples_dual_symmetric_inverse_monoid_EEF07",
-          &examples::dual_symmetric_inverse_monoid_EEF07,
+          py::overload_cast<size_t>(
+              &examples::dual_symmetric_inverse_monoid_EEF07),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -216,7 +218,8 @@ monoid of degree *n*, as in Section 3 of :cite:`Easdown2007aa`.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_uniform_block_bijection_monoid_Fit03",
-          &examples::uniform_block_bijection_monoid_Fit03,
+          py::overload_cast<size_t>(
+              &examples::uniform_block_bijection_monoid_Fit03),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -234,7 +237,7 @@ monoid of degree *n*, as in :cite:`FitzGerald2003aa`.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_partition_monoid_HR05",
-          &examples::partition_monoid_HR05,
+          py::overload_cast<size_t>(&examples::partition_monoid_HR05),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -252,7 +255,7 @@ degree *n*, as in :cite:`Halverson2005aa`.
 :raises LibsemigroupsError:  if ``n < 1``.
 )pbdoc");
     m.def("presentation_examples_partition_monoid_Eas11",
-          &examples::partition_monoid_Eas11,
+          py::overload_cast<size_t>(&examples::partition_monoid_Eas11),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -270,7 +273,8 @@ degree *n*, as in Theorem 41 of :cite:`East2011aa`.
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_sigma_plactic_monoid_AHMNT24",
-          &examples::sigma_plactic_monoid_AHMNT24,
+          py::overload_cast<std::vector<size_t> const&>(
+              &examples::sigma_plactic_monoid_AHMNT24),
           py::arg("sigma"),
           R"pbdoc(
 :sig=(sigma: list[int]) -> Presentation:
@@ -295,7 +299,7 @@ given in :any:`stylic_monoid`.
 :raises LibsemigroupsError:  if ``len(sigma) < 1``.
 )pbdoc");
     m.def("presentation_examples_singular_brauer_monoid_MM07",
-          &examples::singular_brauer_monoid_MM07,
+          py::overload_cast<size_t>(&examples::singular_brauer_monoid_MM07),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -313,7 +317,8 @@ monoid of degree *n*, as in Theorem 5 of :cite:`Maltcev2007aa`.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_orientation_preserving_monoid_AR00",
-          &examples::orientation_preserving_monoid_AR00,
+          py::overload_cast<size_t>(
+              &examples::orientation_preserving_monoid_AR00),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -332,7 +337,8 @@ preserving mappings on a finite chain of order *n*, as described in
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_orientation_preserving_reversing_monoid_AR00",
-          &examples::orientation_preserving_reversing_monoid_AR00,
+          py::overload_cast<size_t>(
+              &examples::orientation_preserving_reversing_monoid_AR00),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -351,7 +357,7 @@ described in :cite:`Arthur2000aa`.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_temperley_lieb_monoid_Eas21",
-          &examples::temperley_lieb_monoid_Eas21,
+          py::overload_cast<size_t>(&examples::temperley_lieb_monoid_Eas21),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -369,7 +375,7 @@ with *n* generators, as described in Theorem 2.2 of :cite:`East2022aa`.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_brauer_monoid_KM07",
-          &examples::brauer_monoid_KM07,
+          py::overload_cast<size_t>(&examples::brauer_monoid_KM07),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -387,7 +393,7 @@ This function returns a monoid presentation defining the Brauer monoid of degree
 :raises LibsemigroupsError:  if ``n < 1``.
 )pbdoc");
     m.def("presentation_examples_partial_brauer_monoid_KM07",
-          &examples::partial_brauer_monoid_KM07,
+          py::overload_cast<size_t>(&examples::partial_brauer_monoid_KM07),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -405,7 +411,7 @@ of degree *n*, as described in Theorem 5.1 of :cite:`Kudryavtseva2006aa`.
 :raises LibsemigroupsError:  if ``n < 1``.
 )pbdoc");
     m.def("presentation_examples_motzkin_monoid_PHL13",
-          &examples::motzkin_monoid_PHL13,
+          py::overload_cast<size_t>(&examples::motzkin_monoid_PHL13),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -425,7 +431,8 @@ Lemma 4.10 which rendered the presentation as stated in the paper incorrect.
 :raises LibsemigroupsError:  if ``n < 1``.
 )pbdoc");
     m.def("presentation_examples_fibonacci_semigroup_CRRT94",
-          &examples::fibonacci_semigroup_CRRT94,
+          py::overload_cast<size_t, size_t>(
+              &examples::fibonacci_semigroup_CRRT94),
           py::arg("r"),
           py::arg("n"),
           R"pbdoc(
@@ -449,7 +456,7 @@ This function returns a semigroup presentation defining the Fibonacci semigroup
 :raises LibsemigroupsError:  if ``r < 1``.
 )pbdoc");
     m.def("presentation_examples_plactic_monoid_Knu70",
-          &examples::plactic_monoid_Knu70,
+          py::overload_cast<size_t>(&examples::plactic_monoid_Knu70),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -467,7 +474,7 @@ generators, as in Theorem 6 of :cite:`Knuth1970aa`.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_stylic_monoid_AR22",
-          &examples::stylic_monoid_AR22,
+          py::overload_cast<size_t>(&examples::stylic_monoid_AR22),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -485,7 +492,7 @@ generators, as in Theorem 8.1 of :cite:`Abram2022aa`.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_group_Bur12",
-          &examples::symmetric_group_Bur12,
+          py::overload_cast<size_t>(&examples::symmetric_group_Bur12),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -504,7 +511,7 @@ generators and :math:`n^3 - 5n^2 + 9n - 5` relations.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_group_Car56",
-          &examples::symmetric_group_Car56,
+          py::overload_cast<size_t>(&examples::symmetric_group_Car56),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -523,7 +530,7 @@ This function returns a monoid presentation for the symmetric group of degree
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_group_Moo97_a",
-          &examples::symmetric_group_Moo97_a,
+          py::overload_cast<size_t>(&examples::symmetric_group_Moo97_a),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -542,7 +549,7 @@ generators and :math:`\frac{1}{2}n(n - 1)` relations.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_group_Moo97_b",
-          &examples::symmetric_group_Moo97_b,
+          py::overload_cast<size_t>(&examples::symmetric_group_Moo97_b),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -565,7 +572,7 @@ then there are :math:`4` relations.
 
 )pbdoc");
     m.def("presentation_examples_alternating_group_Moo97",
-          &examples::alternating_group_Moo97,
+          py::overload_cast<size_t>(&examples::alternating_group_Moo97),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -583,7 +590,7 @@ degree *n*, as in Theorem B of :cite:`Moore1897aa`.
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_rectangular_band_ACOR00",
-          &examples::rectangular_band_ACOR00,
+          py::overload_cast<size_t, size_t>(&examples::rectangular_band_ACOR00),
           py::arg("m"),
           py::arg("n"),
           R"pbdoc(
@@ -607,10 +614,11 @@ rectangular band, as given in Proposition 4.2 of :cite:`Ayik2000aa`.
 :raises LibsemigroupsError:  if ``n == 0``.
 
 )pbdoc");
-    m.def("presentation_examples_full_transformation_monoid_Aiz58",
-          &examples::full_transformation_monoid_Aiz58,
-          py::arg("n"),
-          R"pbdoc(
+    m.def(
+        "presentation_examples_full_transformation_monoid_Aiz58",
+        py::overload_cast<size_t>(&examples::full_transformation_monoid_Aiz58),
+        py::arg("n"),
+        R"pbdoc(
 :sig=(n: int) -> Presentation:
 A presentation for the full transformation monoid.
 
@@ -627,7 +635,7 @@ monoid of degree *n*, as in Section 5, Theorem 2 of :cite:`Aizenstat1958aa`
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_full_transformation_monoid_II74",
-          &examples::full_transformation_monoid_II74,
+          py::overload_cast<size_t>(&examples::full_transformation_monoid_II74),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -645,10 +653,11 @@ Theorem 9.3.1 of :cite:`Ganyushkin2009aa`.
 
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
-    m.def("presentation_examples_full_transformation_monoid_MW24_a",
-          &examples::full_transformation_monoid_MW24_a,
-          py::arg("n"),
-          R"pbdoc(
+    m.def(
+        "presentation_examples_full_transformation_monoid_MW24_a",
+        py::overload_cast<size_t>(&examples::full_transformation_monoid_MW24_a),
+        py::arg("n"),
+        R"pbdoc(
 :sig=(n: int) -> Presentation:
 A presentation for the full transformation monoid.
 
@@ -665,10 +674,11 @@ non-symmetric-group relations.
 
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
-    m.def("presentation_examples_full_transformation_monoid_MW24_b",
-          &examples::full_transformation_monoid_MW24_b,
-          py::arg("n"),
-          R"pbdoc(
+    m.def(
+        "presentation_examples_full_transformation_monoid_MW24_b",
+        py::overload_cast<size_t>(&examples::full_transformation_monoid_MW24_b),
+        py::arg("n"),
+        R"pbdoc(
 :sig=(n: int) -> Presentation:
 A presentation for the full transformation monoid.
 
@@ -688,7 +698,8 @@ and for ``n >= 5`` this presentation has four non-symmetric-group relations.
 :raises LibsemigroupsError:  if *n* is not odd.
 )pbdoc");
     m.def("presentation_examples_partial_transformation_monoid_Shu60",
-          &examples::partial_transformation_monoid_Shu60,
+          py::overload_cast<size_t>(
+              &examples::partial_transformation_monoid_Shu60),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -707,7 +718,8 @@ Theorem 9.4.1 of :cite:`Ganyushkin2009aa`.
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_partial_transformation_monoid_MW24",
-          &examples::partial_transformation_monoid_MW24,
+          py::overload_cast<size_t>(
+              &examples::partial_transformation_monoid_MW24),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -725,7 +737,7 @@ monoid of degree *n*, as in Theorem 1.6 of :cite:`Mitchell2024aa`.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_inverse_monoid_Sol04",
-          &examples::symmetric_inverse_monoid_Sol04,
+          py::overload_cast<size_t>(&examples::symmetric_inverse_monoid_Sol04),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -743,7 +755,7 @@ monoid of degree *n*, as in Example 7.1.2 of :cite:`Gay2018aa`.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_symmetric_inverse_monoid_Shu60",
-          &examples::symmetric_inverse_monoid_Shu60,
+          py::overload_cast<size_t>(&examples::symmetric_inverse_monoid_Shu60),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -762,7 +774,7 @@ monoid of degree *n* due to Shutov :cite:`Shutov1960aa`, as in Theorem
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_symmetric_inverse_monoid_MW24",
-          &examples::symmetric_inverse_monoid_MW24,
+          py::overload_cast<size_t>(&examples::symmetric_inverse_monoid_MW24),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -780,7 +792,7 @@ monoid of degree *n*, as in Theorem 1.4 of :cite:`Mitchell2024aa`.
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_chinese_monoid_CEKNH01",
-          &examples::chinese_monoid_CEKNH01,
+          py::overload_cast<size_t>(&examples::chinese_monoid_CEKNH01),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -798,7 +810,7 @@ generators, as in :cite:`Cassaigne2001aa`.
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_order_preserving_monoid_AR00",
-          &examples::order_preserving_monoid_AR00,
+          py::overload_cast<size_t>(&examples::order_preserving_monoid_AR00),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -818,7 +830,7 @@ order preserving transformations of degree *n*, as described in Section 2 of
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_cyclic_inverse_monoid_Fer22_a",
-          &examples::cyclic_inverse_monoid_Fer22_a,
+          py::overload_cast<size_t>(&examples::cyclic_inverse_monoid_Fer22_a),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -838,7 +850,7 @@ relations.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_cyclic_inverse_monoid_Fer22_b",
-          &examples::cyclic_inverse_monoid_Fer22_b,
+          py::overload_cast<size_t>(&examples::cyclic_inverse_monoid_Fer22_b),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -858,7 +870,8 @@ relations.
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_order_preserving_cyclic_inverse_monoid_Fer22",
-          &examples::order_preserving_cyclic_inverse_monoid_Fer22,
+          py::overload_cast<size_t>(
+              &examples::order_preserving_cyclic_inverse_monoid_Fer22),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -877,7 +890,8 @@ of the cyclic inverse monoid of degree *n*, as in Theorem 2.17 of
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_partial_isometries_cycle_graph_monoid_FP22",
-          &examples::partial_isometries_cycle_graph_monoid_FP22,
+          py::overload_cast<size_t>(
+              &examples::partial_isometries_cycle_graph_monoid_FP22),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -896,7 +910,7 @@ isometries of an :math:`n`-cycle graph, as in Theorem 2.8 of
 :raises LibsemigroupsError:  if ``n < 3``.
 )pbdoc");
     m.def("presentation_examples_not_symmetric_group_GKKL08",
-          &examples::not_symmetric_group_GKKL08,
+          py::overload_cast<size_t>(&examples::not_symmetric_group_GKKL08),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -915,7 +929,7 @@ symmetric group of degree *n*, but does not, as in Section 2.2 of
 :raises LibsemigroupsError:  if ``n < 4``.
 )pbdoc");
     m.def("presentation_examples_special_linear_group_2_CR80",
-          &examples::special_linear_group_2_CR80,
+          py::overload_cast<size_t>(&examples::special_linear_group_2_CR80),
           py::arg("q"),
           R"pbdoc(
 :sig=(q: int) -> Presentation:
@@ -937,7 +951,7 @@ This function returns a presentation for the special linear group
 :raises LibsemigroupsError:  if ``q < 3``.
 )pbdoc");
     m.def("presentation_examples_hypo_plactic_monoid_Nov00",
-          &examples::hypo_plactic_monoid_Nov00,
+          py::overload_cast<size_t>(&examples::hypo_plactic_monoid_Nov00),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -957,7 +971,7 @@ from :any:`plactic_monoid_Knu70`.
 :raises LibsemigroupsError:  if ``n < 1``.
 )pbdoc");
     m.def("presentation_examples_zero_rook_monoid_Gay18",
-          &examples::zero_rook_monoid_Gay18,
+          py::overload_cast<size_t>(&examples::zero_rook_monoid_Gay18),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -975,7 +989,7 @@ This function returns a presentation for the :math:`0`-rook monoid of degree
 :raises LibsemigroupsError:  if ``n < 2``.
 )pbdoc");
     m.def("presentation_examples_renner_type_B_monoid_Gay18",
-          &examples::renner_type_B_monoid_Gay18,
+          py::overload_cast<size_t, int>(&examples::renner_type_B_monoid_Gay18),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -1002,7 +1016,8 @@ When ``q == 1``, this corresponds to Theorem 8.4.19 of :cite:`Gay2018aa`.
 :raises LibsemigroupsError:  if ``q`` is neither ``0`` nor ``1``.
 )pbdoc");
     m.def("presentation_examples_not_renner_type_B_monoid_Gay18",
-          &examples::not_renner_type_B_monoid_Gay18,
+          py::overload_cast<size_t, int>(
+              &examples::not_renner_type_B_monoid_Gay18),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -1028,7 +1043,7 @@ When ``q == 1``, this corresponds to Section 3.2 of :cite:`Godelle2009aa`.
 :raises LibsemigroupsError:  if ``q`` is neither ``0`` nor ``1``.
 )pbdoc");
     m.def("presentation_examples_renner_type_D_monoid_Gay18",
-          &examples::renner_type_D_monoid_Gay18,
+          py::overload_cast<size_t, int>(&examples::renner_type_D_monoid_Gay18),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -1054,7 +1069,8 @@ When ``q == 1``, this corresponds to Theorem 8.4.43 of :cite:`Gay2018aa`.
 :raises LibsemigroupsError:  if ``q`` is neither ``0`` nor ``1``.
 )pbdoc");
     m.def("presentation_examples_not_renner_type_D_monoid_God09",
-          &examples::not_renner_type_D_monoid_God09,
+          py::overload_cast<size_t, int>(
+              &examples::not_renner_type_D_monoid_God09),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -1079,7 +1095,7 @@ When ``q == 1``, this corresponds to Section 3.3 of :cite:`Godelle2009aa`.
 )pbdoc");
 
     m.def("presentation_examples_double_catalan_monoid",
-          &examples::double_catalan_monoid,
+          py::overload_cast<size_t>(&examples::double_catalan_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1097,7 +1113,7 @@ Return the presentation given by :any:`double_catalan_monoid_MS12`.
 )pbdoc");
 
     m.def("presentation_examples_full_domain_partition_monoid",
-          &examples::full_domain_partition_monoid,
+          py::overload_cast<size_t>(&examples::full_domain_partition_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1115,7 +1131,7 @@ Return the presentation given by :any:`full_domain_partition_monoid_CEF26`.
 )pbdoc");
 
     m.def("presentation_examples_grammic_monoid",
-          &examples::grammic_monoid,
+          py::overload_cast<size_t>(&examples::grammic_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1133,7 +1149,7 @@ Return the presentation given by :any:`grammic_monoid_LXZ26`.
 )pbdoc");
 
     m.def("presentation_examples_okada_monoid",
-          &examples::okada_monoid,
+          py::overload_cast<size_t>(&examples::okada_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1151,7 +1167,7 @@ Return the presentation given by :any:`okada_monoid_HS26`.
 )pbdoc");
 
     m.def("presentation_examples_shifted_plactic_monoid",
-          &examples::shifted_plactic_monoid,
+          py::overload_cast<size_t>(&examples::shifted_plactic_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1169,7 +1185,7 @@ Return the presentation given by :any:`shifted_plactic_monoid_Ser09`.
 )pbdoc");
 
     m.def("presentation_examples_stellar_monoid",
-          &examples::stellar_monoid,
+          py::overload_cast<size_t>(&examples::stellar_monoid),
           py::arg("l"),
           R"pbdoc(
 :sig=(l: int) -> Presentation:
@@ -1193,7 +1209,7 @@ This function returns a monoid presentation defining the stellar monoid with
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_dual_symmetric_inverse_monoid",
-          &examples::dual_symmetric_inverse_monoid,
+          py::overload_cast<size_t>(&examples::dual_symmetric_inverse_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1217,7 +1233,7 @@ monoid of degree *n*, as in Section 3 of :cite:`Easdown2007aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_uniform_block_bijection_monoid",
-          &examples::uniform_block_bijection_monoid,
+          py::overload_cast<size_t>(&examples::uniform_block_bijection_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1241,7 +1257,7 @@ monoid of degree *n*, as in :cite:`FitzGerald2003aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_partition_monoid",
-          &examples::partition_monoid,
+          py::overload_cast<size_t>(&examples::partition_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1267,7 +1283,7 @@ degree *n*, as in Theorem 41 of :cite:`East2011aa`.
             * :any:`partition_monoid_HR05`.
 )pbdoc");
     m.def("presentation_examples_singular_brauer_monoid",
-          &examples::singular_brauer_monoid,
+          py::overload_cast<size_t>(&examples::singular_brauer_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1291,7 +1307,7 @@ monoid of degree *n*, as in Theorem 5 of :cite:`Maltcev2007aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_orientation_preserving_monoid",
-          &examples::orientation_preserving_monoid,
+          py::overload_cast<size_t>(&examples::orientation_preserving_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1316,7 +1332,8 @@ preserving mappings on a finite chain of order *n*, as described in
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_orientation_preserving_reversing_monoid",
-          &examples::orientation_preserving_reversing_monoid,
+          py::overload_cast<size_t>(
+              &examples::orientation_preserving_reversing_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1341,7 +1358,7 @@ preserving or reversing mappings on a finite chain of order *n*, as described in
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_temperley_lieb_monoid",
-          &examples::temperley_lieb_monoid,
+          py::overload_cast<size_t>(&examples::temperley_lieb_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1365,7 +1382,7 @@ with *n* generators, as described in Theorem 2.2 of :cite:`East2022aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_brauer_monoid",
-          &examples::brauer_monoid,
+          py::overload_cast<size_t>(&examples::brauer_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1389,7 +1406,7 @@ degree *n*, as described in Theorem 3.1 of :cite:`Kudryavtseva2006aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_partial_brauer_monoid",
-          &examples::partial_brauer_monoid,
+          py::overload_cast<size_t>(&examples::partial_brauer_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1413,7 +1430,7 @@ of degree *n*, as described in Theorem 5.1 of :cite:`Kudryavtseva2006aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_motzkin_monoid",
-          &examples::motzkin_monoid,
+          py::overload_cast<size_t>(&examples::motzkin_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1439,7 +1456,7 @@ Lemma 4.10 which rendered the presentation as stated in the paper incorrect.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_fibonacci_semigroup",
-          &examples::fibonacci_semigroup,
+          py::overload_cast<size_t, size_t>(&examples::fibonacci_semigroup),
           py::arg("r"),
           py::arg("n"),
           R"pbdoc(
@@ -1472,7 +1489,7 @@ This function returns a semigroup presentation defining the Fibonacci semigroup
 
 )pbdoc");
     m.def("presentation_examples_plactic_monoid",
-          &examples::plactic_monoid,
+          py::overload_cast<size_t>(&examples::plactic_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1496,7 +1513,7 @@ This function returns a monoid presentation defining the plactic monoid with
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_stylic_monoid",
-          &examples::stylic_monoid,
+          py::overload_cast<size_t>(&examples::stylic_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1520,7 +1537,7 @@ This function returns a monoid presentation defining the stylic monoid with
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_symmetric_group",
-          &examples::symmetric_group,
+          py::overload_cast<size_t>(&examples::symmetric_group),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1549,7 +1566,7 @@ This function returns a monoid presentation for the symmetric group of degree
             * :any:`symmetric_group_Moo97_b`.
 )pbdoc");
     m.def("presentation_examples_alternating_group",
-          &examples::alternating_group,
+          py::overload_cast<size_t>(&examples::alternating_group),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1573,7 +1590,7 @@ degree *n*, as in Theorem B of :cite:`Moore1897aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_rectangular_band",
-          &examples::rectangular_band,
+          py::overload_cast<size_t, size_t>(&examples::rectangular_band),
           py::arg("m"),
           py::arg("n"),
           R"pbdoc(
@@ -1602,7 +1619,7 @@ rectangular band, as given in Proposition 4.2 of :cite:`Ayik2000aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_full_transformation_monoid",
-          &examples::full_transformation_monoid,
+          py::overload_cast<size_t>(&examples::full_transformation_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1632,7 +1649,7 @@ non-symmetric-group relations.
             * :any:`full_transformation_monoid_MW24_b`.
 )pbdoc");
     m.def("presentation_examples_partial_transformation_monoid",
-          &examples::partial_transformation_monoid,
+          py::overload_cast<size_t>(&examples::partial_transformation_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1658,7 +1675,7 @@ monoid of degree *n*, as in Theorem 1.6 of :cite:`Mitchell2024aa`.
             * :any:`partial_transformation_monoid_MW24`.
 )pbdoc");
     m.def("presentation_examples_symmetric_inverse_monoid",
-          &examples::symmetric_inverse_monoid,
+          py::overload_cast<size_t>(&examples::symmetric_inverse_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1685,7 +1702,7 @@ monoid of degree *n*, as in Theorem 1.4 of :cite:`Mitchell2024aa`.
             * :any:`symmetric_inverse_monoid_MW24`.
 )pbdoc");
     m.def("presentation_examples_chinese_monoid",
-          &examples::chinese_monoid,
+          py::overload_cast<size_t>(&examples::chinese_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1709,7 +1726,7 @@ generators, as in :cite:`Cassaigne2001aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_monogenic_semigroup",
-          &examples::monogenic_semigroup,
+          py::overload_cast<size_t, size_t>(&examples::monogenic_semigroup),
           py::arg("m"),
           py::arg("r"),
           R"pbdoc(
@@ -1734,7 +1751,7 @@ semigroup presentation is returned.
 :raises LibsemigroupsError:  if ``r == 0``.
 )pbdoc");
     m.def("presentation_examples_order_preserving_monoid",
-          &examples::order_preserving_monoid,
+          py::overload_cast<size_t>(&examples::order_preserving_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1760,7 +1777,7 @@ order preserving transformations of degree *n*, as described in Section 2 of
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_cyclic_inverse_monoid",
-          &examples::cyclic_inverse_monoid,
+          py::overload_cast<size_t>(&examples::cyclic_inverse_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1789,7 +1806,8 @@ This presentation has :math:`2` generators and
             * :any:`cyclic_inverse_monoid_Fer22_b`.
 )pbdoc");
     m.def("presentation_examples_order_preserving_cyclic_inverse_monoid",
-          &examples::order_preserving_cyclic_inverse_monoid,
+          py::overload_cast<size_t>(
+              &examples::order_preserving_cyclic_inverse_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1814,7 +1832,8 @@ of the cyclic inverse monoid of degree *n*, as in Theorem 2.17 of
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_partial_isometries_cycle_graph_monoid",
-          &examples::partial_isometries_cycle_graph_monoid,
+          py::overload_cast<size_t>(
+              &examples::partial_isometries_cycle_graph_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1839,7 +1858,7 @@ isometries of an :math:`n`-cycle graph, as in Theorem 2.8 of
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_not_symmetric_group",
-          &examples::not_symmetric_group,
+          py::overload_cast<size_t>(&examples::not_symmetric_group),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1864,7 +1883,7 @@ symmetric group of degree *n*, but does not, as in Section 2.2 of
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_special_linear_group_2",
-          &examples::special_linear_group_2,
+          py::overload_cast<size_t>(&examples::special_linear_group_2),
           py::arg("q"),
           R"pbdoc(
 :sig=(q: int) -> Presentation:
@@ -1891,7 +1910,7 @@ where *q* is an odd prime, as in Theorem 4 of :cite:`Campbell1980aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_hypo_plactic_monoid",
-          &examples::hypo_plactic_monoid,
+          py::overload_cast<size_t>(&examples::hypo_plactic_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1919,7 +1938,8 @@ includes the rules from :any:`plactic_monoid_Knu70`.
 )pbdoc");
 
     m.def("presentation_examples_sigma_plactic_monoid",
-          &examples::sigma_plactic_monoid,
+          py::overload_cast<std::vector<size_t> const&>(
+              &examples::sigma_plactic_monoid),
           py::arg("sigma"),
           R"pbdoc(
 :sig=(sigma: list[int]) -> Presentation:
@@ -1943,7 +1963,7 @@ and is given in :any:`stylic_monoid`.
 )pbdoc");
 
     m.def("presentation_examples_zero_rook_monoid",
-          &examples::zero_rook_monoid,
+          py::overload_cast<size_t>(&examples::zero_rook_monoid),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:
@@ -1967,7 +1987,7 @@ This function returns a presentation for the :math:`0`-rook monoid of degree
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_renner_type_B_monoid",
-          &examples::renner_type_B_monoid,
+          py::overload_cast<size_t, int>(&examples::renner_type_B_monoid),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -2000,7 +2020,7 @@ When ``q == 1``, this corresponds to Theorem 8.4.19 of :cite:`Gay2018aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_not_renner_type_B_monoid",
-          &examples::not_renner_type_B_monoid,
+          py::overload_cast<size_t, int>(&examples::not_renner_type_B_monoid),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -2032,7 +2052,7 @@ When ``q == 1``, this corresponds to Section 3.2 of :cite:`Godelle2009aa`.
       but the specific presentation is not important.
 )pbdoc");
     m.def("presentation_examples_renner_type_D_monoid",
-          &examples::renner_type_D_monoid,
+          py::overload_cast<size_t, int>(&examples::renner_type_D_monoid),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -2065,7 +2085,7 @@ When ``q == 1``, this corresponds to Theorem 8.4.43 of :cite:`Gay2018aa`.
 )pbdoc");
 
     m.def("presentation_examples_not_renner_type_D_monoid",
-          &examples::not_renner_type_D_monoid,
+          py::overload_cast<size_t, int>(&examples::not_renner_type_D_monoid),
           py::arg("l"),
           py::arg("q"),
           R"pbdoc(
@@ -2096,7 +2116,8 @@ When ``q == 1``, this corresponds to Section 3.3 of :cite:`Godelle2009aa`.
 )pbdoc");
 
     m.def("presentation_examples_abacus_jones_monoid",
-          &presentation::examples::abacus_jones_monoid,
+          py::overload_cast<size_t, size_t>(
+              &presentation::examples::abacus_jones_monoid),
           py::arg("n"),
           py::arg("d"),
           R"pbdoc(
@@ -2147,7 +2168,8 @@ standard generators :math:`e_1, \ldots, e_{n - 1}`.
 )pbdoc");
 
     m.def("presentation_examples_abacus_jones_monoid_AJP25",
-          &presentation::examples::abacus_jones_monoid_AJP25,
+          py::overload_cast<size_t, size_t>(
+              &presentation::examples::abacus_jones_monoid_AJP25),
           py::arg("n"),
           py::arg("d"),
           R"pbdoc(
@@ -2177,7 +2199,7 @@ defines a monoid of size :math:`C_n d^n` where :math:`C_n` is the
 )pbdoc");
 
     m.def("presentation_examples_braid_group",
-          &examples::braid_group,
+          py::overload_cast<size_t>(&examples::braid_group),
           py::arg("n"),
           R"pbdoc(
 :sig=(n: int) -> Presentation:

@@ -212,9 +212,10 @@ Clear the set of long rules.
                     doc_type)
             .c_str());
 
-    ss.def("number_of_long_rules",
-           &SimsSettings_::number_of_long_rules,
-           R"pbdoc(
+    ss.def(
+        "number_of_long_rules",
+        py::overload_cast<>(&SimsSettings_::number_of_long_rules, py::const_),
+        R"pbdoc(
 Returns the number of rules marked as long rules.
 
 :returns: The number of long rules.
@@ -501,7 +502,7 @@ Clear the set of excluded pairs.
             .c_str());
 
     ss.def("stats",
-           &SimsSettings_::stats,
+           py::overload_cast<>(&SimsSettings_::stats, py::const_),
            R"pbdoc(
 Get the current stats object.
 
@@ -702,11 +703,12 @@ constructed from the presentation *p*.
 
     // Worker threads may call Python predicates or pruners. Release the GIL
     // while waiting for them; pybind11's std::function wrapper reacquires it.
-    thing.def("number_of_congruences",
-              &Thing::number_of_congruences,
-              py::call_guard<py::gil_scoped_release>(),
-              py::arg("n"),
-              fmt::format(R"pbdoc(
+    thing.def(
+        "number_of_congruences",
+        py::overload_cast<size_type>(&Thing::number_of_congruences, py::const_),
+        py::call_guard<py::gil_scoped_release>(),
+        py::arg("n"),
+        fmt::format(R"pbdoc(
 :sig=(self: {0}, n: int) -> int:
 
 Returns the number of one-sided congruences with up to a given number of
@@ -732,11 +734,13 @@ This function exists to:
     if :py:meth:`~{0}.presentation()` has 0-generators and 0-relations (i.e.
     it has not been initialised).
 )pbdoc",
-                          doc_type)
-                  .c_str());
+                    doc_type)
+            .c_str());
 
     thing.def("for_each",
-              &Thing::for_each,
+              py::overload_cast<size_type,
+                                std::function<void(word_graph_type const&)>>(
+                  &Thing::for_each, py::const_),
               py::call_guard<py::gil_scoped_release>(),
               py::arg("n"),
               py::arg("pred"),
@@ -772,7 +776,9 @@ most *n* classes. This function exists to:
                   .c_str());
 
     thing.def("find_if",
-              &Thing::find_if,
+              py::overload_cast<size_type,
+                                std::function<bool(word_graph_type const&)>>(
+                  &Thing::find_if, py::const_),
               py::call_guard<py::gil_scoped_release>(),
               py::arg("n"),
               py::arg("pred"),
@@ -1134,7 +1140,7 @@ atomic load on the member variables of *that*.
 )pbdoc");
 
     st.def("stats_check_point",
-           &SimsStats::stats_check_point,
+           py::overload_cast<>(&SimsStats::stats_check_point),
            R"pbdoc(
 Store the current statistic values.
 
@@ -1149,7 +1155,7 @@ load on :py:meth:`~SimsStats.count_now` and
 )pbdoc");
 
     st.def("stats_zero",
-           &SimsStats::stats_zero,
+           py::overload_cast<>(&SimsStats::stats_zero),
            R"pbdoc(
 Set all statistics to zero.
 
@@ -1508,7 +1514,7 @@ are seeking.
     // The next function returns by value, so no
     // return_value_policy required here.
     ro.def("word_graph",
-           &RepOrc::word_graph,
+           py::overload_cast<>(&RepOrc::word_graph, py::const_),
            R"pbdoc(
 Get the word graph.
 
@@ -1558,7 +1564,7 @@ returned (with ``0`` nodes and ``0`` edges).
     // The next function returns by value, so no
     // return_value_policy required here.
     mro.def("word_graph",
-            &MinimalRepOrc::word_graph,
+            py::overload_cast<>(&MinimalRepOrc::word_graph, py::const_),
             R"pbdoc(
 Get the word graph.
 
