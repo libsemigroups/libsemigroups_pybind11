@@ -205,7 +205,8 @@ def make_only_doc(lines):
     # signature is followed by a blank line and the next overload of the
     # same function, with no intervening docstring.
     undocumented = re.compile(r"^\d+\. (\w+)\(.*\n\n(?=\d+\. \1\()", re.MULTILINE)
-    lines[:] = undocumented.sub("", "\n".join(lines)).split("\n")
+    documented, skipped = undocumented.subn("", "\n".join(lines))
+    lines[:] = documented.split("\n")
 
     # To keep track of unique strings
     sigs = set()
@@ -216,8 +217,8 @@ def make_only_doc(lines):
     # To track whether or not to delete overloads
     deleting = False
 
-    # To track if we actually have any repeated documentation
-    called_correctly = False
+    # A single documented overload can cover several native comparators.
+    called_correctly = skipped > 0
     i = 0
     while i < len(lines):
         line = lines[i]

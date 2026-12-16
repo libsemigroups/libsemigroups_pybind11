@@ -17,21 +17,26 @@
 //
 
 // C++ stl headers....
-#include <cstddef>  // for uint32_t
-#include <memory>   // for make_unique
-#include <vector>   // for vector
+#include <cstddef>     // for size_t
+#include <cstdint>     // for uint32_t
+#include <functional>  // for function
+#include <memory>      // for make_unique
+#include <vector>      // for vector
 
 // libsemigroups....
 #include <libsemigroups/config.hpp>     // for LIBSEMIGROUPS_EIGEN_ENABLED
 #include <libsemigroups/constants.hpp>  // for operator!=, operator==
 #include <libsemigroups/detail/int-range.hpp>  // for IntegralRange<>::value_type
+#include <libsemigroups/order.hpp>             // for LexCmp, LenLexCmp, ...
+#include <libsemigroups/types.hpp>             // for word_type
 #include <libsemigroups/word-graph-helpers.hpp>  // for v4 word graph helpers
 #include <libsemigroups/word-graph.hpp>          // for WordGraph
 
 // pybind11....
-#include <pybind11/operators.h>  // for self, self_t, operator!=, operator*
-#include <pybind11/pybind11.h>   // for class_, make_iterator, init, enum_
-#include <pybind11/stl.h>        // for conversion of C++ to py types
+#include <pybind11/functional.h>  // for std::function conversion
+#include <pybind11/operators.h>   // for self, self_t, operator!=, operator*
+#include <pybind11/pybind11.h>    // for class_, make_iterator, init, enum_
+#include <pybind11/stl.h>         // for conversion of C++ to py types
 
 #ifdef LIBSEMIGROUPS_EIGEN_ENABLED
 #include <pybind11/eigen.h>  // for adjacency_matrix
@@ -43,9 +48,53 @@
 namespace libsemigroups {
   namespace py = pybind11;
 
-  void init_word_graph(py::module& m) {
+  namespace {
     using WordGraph_ = WordGraph<uint32_t>;
 
+    using WordCmp = std::function<bool(word_type const&, word_type const&)>;
+
+    // The lexicographic traversal starts by following label 0. With no
+    // labels, every order gives the same trivial tree.
+    template <typename Cmp>
+    bool is_standardized(WordGraph_ const& wg, Cmp const& cmp) {
+      return wg.out_degree() == 0 || word_graph::is_standardized(wg, cmp);
+    }
+
+    template <typename Cmp>
+    bool standardize_with_forest(WordGraph_& wg, Forest& f, Cmp const& cmp) {
+      if (wg.out_degree() == 0) {
+        return word_graph::standardize(wg, f, LenLexCmp<>());
+      }
+      return word_graph::standardize(wg, f, cmp);
+    }
+
+    template <typename Cmp>
+    auto standardize(WordGraph_& wg, Cmp const& cmp) {
+      if (wg.out_degree() == 0) {
+        return word_graph::standardize(wg, LenLexCmp<>());
+      }
+      return word_graph::standardize(wg, cmp);
+    }
+
+    template <typename Cmp>
+    void bind_word_graph_comparisons(py::module& m) {
+      m.def("word_graph_is_standardized",
+            &is_standardized<Cmp>,
+            py::arg("wg"),
+            py::arg("cmp"));
+      m.def("word_graph_standardize",
+            &standardize_with_forest<Cmp>,
+            py::arg("wg"),
+            py::arg("f"),
+            py::arg("cmp"));
+      m.def("word_graph_standardize",
+            &standardize<Cmp>,
+            py::arg("wg"),
+            py::arg("cmp"));
+    }
+  }  // namespace
+
+  void init_word_graph(py::module& m) {
     using node_type  = typename WordGraph_::node_type;
     using label_type = typename WordGraph_::label_type;
 
@@ -699,6 +748,41 @@ matrix has the number of edges with source ``s`` and target ``t`` in the
 )pbdoc");
 
     m.def(
+        "word_graph_ancestors_of",
+        [](WordGraph_ const& wg, node_type target) {
+          return word_graph::ancestors_of(wg, target);
+        },
+        py::arg("wg"),
+        py::arg("target"),
+        R"pbdoc(
+:sig=(wg: WordGraph, target: int) -> set[int]:
+Return the nodes from which *target* is reachable.
+
+The set includes *target* itself via the empty path. A node *s* belongs to
+this set exactly when *target* belongs to ``nodes_reachable_from(wg, s)``.
+
+:param wg: the word graph.
+:type wg: WordGraph
+
+:param target: the node at the end of the paths.
+:type target: int
+
+:returns: The set of nodes that can reach *target*.
+:rtype: set[int]
+
+:raises LibsemigroupsError: if *target* or any edge target is out of bounds.
+
+.. seealso:: :any:`nodes_reachable_from`.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import WordGraph, word_graph
+   >>> wg = WordGraph(4, [[1], [2], [2], [3]])
+   >>> sorted(word_graph.ancestors_of(wg, 2))
+   [0, 1, 2]
+)pbdoc");
+
+    m.def(
         "word_graph_dot",
         [](WordGraph_ const& wg) { return word_graph::dot(wg); },
         py::arg("wg"),
@@ -1106,6 +1190,27 @@ the node *target* in the word graph *wg*.
   :any:`WordGraph` objects the number of edges is always at most :math:`mk`
   where :math:`k` is the :any:`WordGraph.out_degree`.)pbdoc");
 
+    m.def("word_graph_is_standardized",
+          &is_standardized<Order>,
+          py::arg("wg"),
+          py::arg("val") = Order::lenlex,
+          R"pbdoc(
+:sig=(wg: WordGraph, val: Order = Order.lenlex) -> bool:
+Check whether *wg* is standardized without changing it.
+
+:param wg: the word graph.
+:type wg: WordGraph
+
+:param val: the order to check (default: :any:`Order.lenlex`). For
+            :any:`Order.none` the result is always ``True``.
+:type val: Order
+
+:returns: Whether :any:`standardize` would leave the node numbering unchanged.
+:rtype: bool
+
+:raises LibsemigroupsError: if any edge target is out of bounds.
+)pbdoc");
+
     m.def(
         "word_graph_is_strictly_cyclic",
         [](WordGraph_ const& wg) { return word_graph::is_strictly_cyclic(wg); },
@@ -1385,15 +1490,12 @@ length at most *max_depth*.
   if *root* is out of bounds, i.e. greater than or equal to
   :any:`WordGraph.number_of_nodes`.)pbdoc");
 
-    m.def(
-        "word_graph_standardize",
-        [](WordGraph_& wg, Forest& f, Order val) {
-          return word_graph::standardize(wg, f, val);
-        },
-        py::arg("wg"),
-        py::arg("f"),
-        py::arg("val"),
-        R"pbdoc(
+    m.def("word_graph_standardize",
+          &standardize_with_forest<Order>,
+          py::arg("wg"),
+          py::arg("f"),
+          py::arg("val"),
+          R"pbdoc(
 :sig=(wg: WordGraph, f: Forest, val: Order) -> bool:
 Standardizes a word graph in-place.
 
@@ -1417,14 +1519,11 @@ order specified by *val*, and replaces the contents of the :any:`Forest`
   ``False`` otherwise.
 :rtype: bool
 )pbdoc");
-    m.def(
-        "word_graph_standardize",
-        [](WordGraph_& wg, Order val) {
-          return word_graph::standardize(wg, val);
-        },
-        py::arg("wg"),
-        py::arg("val") = Order::lenlex,
-        R"pbdoc(
+    m.def("word_graph_standardize",
+          &standardize<Order>,
+          py::arg("wg"),
+          py::arg("val") = Order::lenlex,
+          R"pbdoc(
 :sig=(wg: WordGraph, val: Order = Order.lenlex) -> tuple[bool, Forest]:
 Standardizes a word graph in-place.
 
@@ -1446,6 +1545,137 @@ spanning tree corresponds to the order *val*.
   otherwise. The second entry is a :any:`Forest` object containing a spanning
   tree for *wg*.
 :rtype: tuple[bool, Forest]
+)pbdoc");
+
+    // Paths have integer labels, so only integer alphabets apply here.
+    bind_word_graph_comparisons<LexCmp<>>(m);
+    bind_word_graph_comparisons<LexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevLexCmp<>>(m);
+    bind_word_graph_comparisons<RevLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<LenLexCmp<>>(m);
+    bind_word_graph_comparisons<LenLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevLenLexCmp<>>(m);
+    bind_word_graph_comparisons<RevLenLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RPOCmp<>>(m);
+    bind_word_graph_comparisons<RPOCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevRPOCmp<>>(m);
+    bind_word_graph_comparisons<RevRPOCmp<word_type>>(m);
+    bind_word_graph_comparisons<WrCmp<>>(m);
+    bind_word_graph_comparisons<WrCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevWrCmp<>>(m);
+    bind_word_graph_comparisons<RevWrCmp<word_type>>(m);
+    bind_word_graph_comparisons<WtLexCmp<>>(m);
+    bind_word_graph_comparisons<WtLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevWtLexCmp<>>(m);
+    bind_word_graph_comparisons<RevWtLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<WtLenLexCmp<>>(m);
+    bind_word_graph_comparisons<WtLenLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevWtLenLexCmp<>>(m);
+    bind_word_graph_comparisons<RevWtLenLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<LenWtLexCmp<>>(m);
+    bind_word_graph_comparisons<LenWtLexCmp<word_type>>(m);
+    bind_word_graph_comparisons<RevLenWtLexCmp<>>(m);
+    bind_word_graph_comparisons<RevLenWtLexCmp<word_type>>(m);
+
+    // Register the callable overloads last since the bound comparators
+    // also implement __call__.
+    m.def("word_graph_is_standardized",
+          &is_standardized<WordCmp>,
+          py::arg("wg"),
+          py::arg("cmp").none(false),
+          R"pbdoc(
+:sig=(wg: WordGraph, cmp: collections.abc.Callable[[list[int], list[int]], bool]) -> bool:
+:only-document-once:
+Check whether *wg* is standardized according to *cmp* without changing it.
+
+:param wg: the word graph.
+:type wg: WordGraph
+
+:param cmp: a comparison object such as :any:`WtLenLexCmp`, or a callable
+            returning ``True`` if its first path precedes its second.
+            Paths are represented by lists of integer edge labels.
+:type cmp: collections.abc.Callable[[list[int], list[int]], bool]
+
+:returns: Whether :any:`standardize` would leave the node numbering unchanged.
+:rtype: bool
+
+:raises LibsemigroupsError: if an edge target is out of bounds or a
+   comparison object rejects a label.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import WordGraph, WtLenLexCmp, word_graph
+   >>> wg = WordGraph(3, [[1, 2]])
+   >>> word_graph.is_standardized(wg)
+   True
+   >>> word_graph.is_standardized(wg, WtLenLexCmp([2, 1]))
+   False
+)pbdoc");
+
+    m.def("word_graph_standardize",
+          &standardize_with_forest<WordCmp>,
+          py::arg("wg"),
+          py::arg("f"),
+          py::arg("cmp").none(false),
+          R"pbdoc(
+:sig=(wg: WordGraph, f: Forest, cmp: collections.abc.Callable[[list[int], list[int]], bool]) -> bool:
+:only-document-once:
+Standardize *wg* in place according to *cmp* and store the tree in *f*.
+
+:param wg: the word graph.
+:type wg: WordGraph
+
+:param f: the forest in which to store the spanning tree rooted at ``0``.
+:type f: Forest
+
+:param cmp: a comparison object or callable that orders paths by their
+            lists of integer edge labels.
+:type cmp: collections.abc.Callable[[list[int], list[int]], bool]
+
+:returns: Whether the node numbering changed.
+:rtype: bool
+
+:raises LibsemigroupsError: if an edge target is out of bounds or a
+   comparison object rejects a label.
+)pbdoc");
+    m.def("word_graph_standardize",
+          &standardize<WordCmp>,
+          py::arg("wg"),
+          py::arg("cmp").none(false),
+          R"pbdoc(
+:sig=(wg: WordGraph, cmp: collections.abc.Callable[[list[int], list[int]], bool]) -> tuple[bool, Forest]:
+:only-document-once:
+Standardize *wg* in place according to *cmp* and return the spanning tree.
+
+Nodes reachable from ``0`` are numbered in the order in which their paths
+are discovered. In the example below, label ``1`` has lower weight than
+label ``0``, so its target is numbered first.
+
+:param wg: the word graph.
+:type wg: WordGraph
+
+:param cmp: a comparison object such as :any:`WtLenLexCmp`, or a callable
+            returning ``True`` if its first path precedes its second.
+            Paths are represented by lists of integer edge labels.
+:type cmp: collections.abc.Callable[[list[int], list[int]], bool]
+
+:returns: Whether the node numbering changed and a spanning tree rooted at
+          ``0`` for the nodes reachable from ``0``.
+:rtype: tuple[bool, Forest]
+
+:raises LibsemigroupsError: if an edge target is out of bounds or a
+   comparison object rejects a label.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import WordGraph, WtLenLexCmp, word_graph
+   >>> wg = WordGraph(3, [[1, 2]])
+   >>> cmp = WtLenLexCmp([2, 1])
+   >>> changed, f = word_graph.standardize(wg, cmp)
+   >>> changed, list(wg.targets(0))
+   (True, [2, 1])
+   >>> word_graph.is_standardized(wg, cmp)
+   True
 )pbdoc");
 
     m.def(
