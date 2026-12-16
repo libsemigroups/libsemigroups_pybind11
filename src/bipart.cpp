@@ -58,7 +58,9 @@ See also :any:`Bipartition` for more details and context.
     thing.def("__copy__", [](Blocks const& self) {
       return std::make_unique<Blocks>(self);
     });
-    thing.def("__hash__", &Blocks::hash_value, py::is_operator());
+    thing.def("__hash__",
+              py::overload_cast<>(&Blocks::hash_value, py::const_),
+              py::is_operator());
 
     thing.def(
         "copy",
@@ -123,7 +125,7 @@ Return a const iterator yielding the indices of the blocks.
 )pbdoc");
 
     thing.def("degree",
-              &Blocks::degree,
+              py::overload_cast<>(&Blocks::degree, py::const_),
               R"pbdoc(
 Return the degree of a blocks object. The *degree* of a :any:`Blocks`
 object is the size of the set of which it is a partition, or the size of
@@ -165,7 +167,7 @@ unsigned).
 )pbdoc");
 
     thing.def("lookup",
-              &Blocks::lookup,
+              py::overload_cast<>(&Blocks::lookup, py::const_),
               R"pbdoc(
 Returns the transverse blocks lookup.
 
@@ -183,7 +185,7 @@ and ``False`` if it is not.
 )pbdoc");
 
     thing.def("number_of_blocks",
-              &Blocks::number_of_blocks,
+              py::overload_cast<>(&Blocks::number_of_blocks, py::const_),
               R"pbdoc(
 Return the number of blocks in a Blocks object. This function returns the
 number of parts in the partition that instances of this class represent.
@@ -198,7 +200,7 @@ number of parts in the partition that instances of this class represent.
 )pbdoc");
 
     thing.def("rank",
-              &Blocks::rank,
+              py::overload_cast<>(&Blocks::rank, py::const_),
               R"pbdoc(
 Return the number of transverse blocks. This function returns the number
 of ``True`` values in :any:`lookup()`.
@@ -222,7 +224,7 @@ of ``True`` values in :any:`lookup()`.
     ////////////////////////////////////////////////////////////////////////
 
     m.def("blocks_underlying_partition",
-          &blocks::underlying_partition,
+          py::overload_cast<Blocks const&>(&blocks::underlying_partition),
           py::arg("x"),
           R"pbdoc(
 :sig=(x: Blocks) -> list[list[int]]:
@@ -266,7 +268,9 @@ for more details.
     thing.def("__copy__", [](Bipartition const& self) {
       return std::make_unique<Bipartition>(self);
     });
-    thing.def("__hash__", &Bipartition::hash_value, py::is_operator());
+    thing.def("__hash__",
+              py::overload_cast<>(&Bipartition::hash_value, py::const_),
+              py::is_operator());
     thing.def(
         "__getitem__",
         [](Bipartition const& a, size_t b) { return a.at(b); },
@@ -358,7 +362,7 @@ Return an iterator yielding the indices of the blocks.
 )pbdoc");
 
     thing.def("degree",
-              &Bipartition::degree,
+              py::overload_cast<>(&Bipartition::degree, py::const_),
               R"pbdoc(
 Return the degree of the bipartition.
 
@@ -372,7 +376,8 @@ A bipartition is of degree :math:`n` if it is a partition of
 )pbdoc");
 
     thing.def("is_transverse_block",
-              &Bipartition::is_transverse_block,
+              py::overload_cast<size_t>(&Bipartition::is_transverse_block,
+                                        py::const_),
               py::arg("index"),
               R"pbdoc(
 :sig=(self: Bipartition, index: int) -> bool:
@@ -397,7 +402,7 @@ greater than :math:`n`, which is the degree of the bipartition.
 )pbdoc");
 
     thing.def("number_of_blocks",
-              &Bipartition::number_of_blocks,
+              py::overload_cast<>(&Bipartition::number_of_blocks, py::const_),
               R"pbdoc(
 Return the number of blocks in a Bipartition. This function returns the
 number of parts in the partition that instances of this class represent.
@@ -412,9 +417,10 @@ number of parts in the partition that instances of this class represent.
    At worst :math:`O(n)` where :math:`n` is the :any:`degree()`.
 )pbdoc");
 
-    thing.def("number_of_left_blocks",
-              &Bipartition::number_of_left_blocks,
-              R"pbdoc(
+    thing.def(
+        "number_of_left_blocks",
+        py::overload_cast<>(&Bipartition::number_of_left_blocks, py::const_),
+        R"pbdoc(
 Return the number of blocks containing a positive integer. The *left
 blocks* of a bipartition is the partition of :math:`\{0, \ldots, n -
 1\}` induced by the bipartition. This member function returns the number
@@ -472,9 +478,10 @@ function returns a :any:`Blocks` object representing this partition.
 :complexity: :math:`O(n)` where :math:`n` is :any:`degree()`.
 )pbdoc");
 
-    thing.def("number_of_right_blocks",
-              &Bipartition::number_of_right_blocks,
-              R"pbdoc(
+    thing.def(
+        "number_of_right_blocks",
+        py::overload_cast<>(&Bipartition::number_of_right_blocks, py::const_),
+        R"pbdoc(
 Return the number of blocks containing a negative integer. The *right
 blocks* of a bipartition is the partition of :math:`\{n, \ldots, 2n -
 1\}` induced by the bipartition. This member function returns the number
@@ -491,7 +498,7 @@ of blocks in this partition.
 )pbdoc");
 
     thing.def("rank",
-              &Bipartition::rank,
+              py::overload_cast<>(&Bipartition::rank, py::const_),
               R"pbdoc(
 Return the number of transverse blocks. The *rank* of a bipartition is
 the number of blocks containing both positive and negative values, which
@@ -508,7 +515,7 @@ are referred to as the *transverse* blocks.
 )pbdoc");
 
     thing.def_static("one",
-                     &Bipartition::one,
+                     py::overload_cast<size_t>(&Bipartition::one),
                      py::arg("n"),
                      R"pbdoc(
 :sig=(n: int) -> Bipartition:
@@ -528,7 +535,7 @@ equal to ``n``.
 )pbdoc");
 
     thing.def("lookup",
-              &Bipartition::lookup,
+              py::overload_cast<>(&Bipartition::lookup, py::const_),
               R"pbdoc(
 Returns the transverse blocks lookup. The value in position ``i`` of the
 returned list is ``True`` if the block with index ``i`` is transverse and
@@ -548,7 +555,7 @@ returned list is ``True`` if the block with index ``i`` is transverse and
     ////////////////////////////////////////////////////////////////////////
 
     m.def("bipartition_one",
-          &bipartition::one,
+          py::overload_cast<Bipartition const&>(&bipartition::one),
           py::arg("f"),
           R"pbdoc(
 :sig=(f: Bipartition) -> Bipartition:
@@ -566,7 +573,8 @@ bipartition of degree equal to the degree of *self*.
 )pbdoc");
 
     m.def("bipartition_underlying_partition",
-          &bipartition::underlying_partition,
+          py::overload_cast<Bipartition const&>(
+              &bipartition::underlying_partition),
           py::arg("f"),
           R"pbdoc(
 :sig=(f: Bipartition) -> list[list[int]]:

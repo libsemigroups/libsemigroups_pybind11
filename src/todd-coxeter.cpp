@@ -876,7 +876,10 @@ full enumeration of *tc*.
 )pbdoc");
 
       m.def("todd_coxeter_is_non_trivial",
-            &todd_coxeter::is_non_trivial,
+            py::overload_cast<detail::ToddCoxeterImpl&,
+                              size_t,
+                              std::chrono::milliseconds,
+                              float>(&todd_coxeter::is_non_trivial),
             py::arg("tc"),
             py::arg("tries")     = 10,
             py::arg("try_for")   = std::chrono::milliseconds(100),
@@ -916,7 +919,8 @@ non-trivial congruence containing the congruence represented by a
 )pbdoc");
 
       m.def("todd_coxeter_perform_lookbehind",
-            &todd_coxeter::perform_lookbehind,
+            py::overload_cast<detail::ToddCoxeterImpl&>(
+                &todd_coxeter::perform_lookbehind),
             py::arg("tc"),
             R"pbdoc(
 :sig=(tc: ToddCoxeter) -> None:

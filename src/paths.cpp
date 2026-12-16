@@ -168,7 +168,7 @@ return value of :any:`count` decreases by ``1``).
     )pbdoc");
 
     thing1.def("current_target",
-               &Paths_::current_target,
+               py::overload_cast<>(&Paths_::current_target, py::const_),
                R"pbdoc(
 Get the current target node of the path labelled by :any:`Paths.get`. This
 function returns the current target node of the path labelled by
@@ -395,7 +395,7 @@ node is set to :any:`UNDEFINED`, then the range will contain every path from
   and *n* is not :any:`UNDEFINED`.
 )pbdoc");
     thing1.def("word_graph",
-               &Paths_::word_graph,
+               py::overload_cast<>(&Paths_::word_graph, py::const_),
                R"pbdoc(
 The underlying word graph. This function returns the underlying
 :any:`WordGraph` of the :any:`Paths` object. This is the

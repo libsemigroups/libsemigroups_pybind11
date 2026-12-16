@@ -191,7 +191,7 @@ if it had been newly default constructed.
 )pbdoc",
         py::return_value_policy::reference_internal);
     thing.def("report",
-              &Reporter::report,
+              py::overload_cast<>(&Reporter::report, py::const_),
               R"pbdoc(
 Check if it is time to report.
 
@@ -256,7 +256,7 @@ which is also the time of construction of a :any:`Reporter` instance if
    datetime.datetime
 )pbdoc");
     thing.def("reset_start_time",
-              &Reporter::reset_start_time,
+              py::overload_cast<>(&Reporter::reset_start_time, py::const_),
               R"pbdoc(
 Reset the start time (and last report) to now.
 
@@ -316,7 +316,7 @@ last report, as set by one of:
   This will be removed from |libsemigroups_pybind11| in v2.
 )pbdoc");
     thing.def("reset_last_report",
-              &Reporter::reset_last_report,
+              py::overload_cast<>(&Reporter::reset_last_report, py::const_),
               R"pbdoc(
 Set the last report time point to now.
 
@@ -485,7 +485,7 @@ been newly default constructed.
 )pbdoc",
         py::return_value_policy::reference_internal);
     thing.def("run",
-              &Runner::run,
+              py::overload_cast<>(&Runner::run),
               R"pbdoc(
 Run until finished.
 
@@ -523,7 +523,7 @@ Run until a nullary predicate returns true or finished.
    collections.abc.Callable[[], bool]
 )pbdoc");
     thing.def("timed_out",
-              &Runner::timed_out,
+              py::overload_cast<>(&Runner::timed_out, py::const_),
               R"pbdoc(
 Check if the amount of time passed to run_for has elapsed.
 
@@ -533,13 +533,13 @@ Check if the amount of time passed to run_for has elapsed.
 .. seealso::  :any:`run_for`.
 )pbdoc");
     thing.def("report_why_we_stopped",
-              &Runner::report_why_we_stopped,
+              py::overload_cast<>(&Runner::report_why_we_stopped, py::const_),
               R"pbdoc(
 Report why :any:`Runner.run` stopped. Reports whether :any:`run()` was stopped because
 it is :any:`finished()`, :any:`timed_out()`, or :any:`dead()`.
 )pbdoc");
     thing.def("finished",
-              &Runner::finished,
+              py::overload_cast<>(&Runner::finished, py::const_),
               R"pbdoc(
 Check if :any:`Runner.run` has run to completion.
 
@@ -553,7 +553,7 @@ this to work, the implementation of :any:`run()` in a derived class of
 .. seealso::  :any:`started()`
 )pbdoc");
     thing.def("success",
-              &Runner::success,
+              py::overload_cast<>(&Runner::success, py::const_),
               R"pbdoc(
 Check if :any:`Runner.run` has run to completion successfully.
 
@@ -566,7 +566,7 @@ it was successful.
 .. seealso::  :any:`started()`
 )pbdoc");
     thing.def("started",
-              &Runner::started,
+              py::overload_cast<>(&Runner::started, py::const_),
               R"pbdoc(
 Check if :any:`Runner.run` has been called at least once before.
 
@@ -579,7 +579,7 @@ running or not).
 .. seealso::  :any:`finished()`
 )pbdoc");
     thing.def("running",
-              &Runner::running,
+              py::overload_cast<>(&Runner::running, py::const_),
               R"pbdoc(
 Check if currently running.
 
@@ -592,7 +592,7 @@ This function returns ``True`` if :any:`run()` is in the process of running and
 .. seealso::  :any:`finished()`
 )pbdoc");
     thing.def("kill",
-              &Runner::kill,
+              py::overload_cast<>(&Runner::kill),
               R"pbdoc(
 Stop :any:`Runner.run` from running (thread-safe).
 
@@ -603,7 +603,7 @@ state, but will return ``True`` from :any:`dead()`.
 .. seealso::  :any:`finished()`.
 )pbdoc");
     thing.def("dead",
-              &Runner::dead,
+              py::overload_cast<>(&Runner::dead, py::const_),
               R"pbdoc(
 Check if the runner is dead.
 
@@ -616,7 +616,7 @@ it has been killed by another thread.
 .. seealso::  :any:`kill()`
 )pbdoc");
     thing.def("stopped",
-              &Runner::stopped,
+              py::overload_cast<>(&Runner::stopped, py::const_),
               R"pbdoc(
 Check if the runner is stopped. This function can be used to check
 whether or not :any:`run()` has been stopped for whatever reason. In
@@ -630,7 +630,7 @@ other words, it checks if :any:`timed_out()`, :any:`finished()`, or
    bool
 )pbdoc");
     thing.def("stopped_by_predicate",
-              &Runner::stopped_by_predicate,
+              py::overload_cast<>(&Runner::stopped_by_predicate, py::const_),
               R"pbdoc(
 Check if the runner was stopped, or should stop, because of the argument
 last passed to :any:`run_until`. If *self* is running, then the nullary
@@ -649,7 +649,7 @@ was running it was stopped by a call to the nullary predicate passed to
    Constant.
 )pbdoc");
     thing.def("running_for",
-              &Runner::running_for,
+              py::overload_cast<>(&Runner::running_for, py::const_),
               R"pbdoc(
 Check if the runner is currently running for a particular length of
 time. If the :any:`Runner` is currently running because its member
@@ -666,7 +666,7 @@ function :any:`run_for` has been invoked, then this function returns
    Constant.
 )pbdoc");
     thing.def("running_until",
-              &Runner::running_until,
+              py::overload_cast<>(&Runner::running_until, py::const_),
               R"pbdoc(
 Check if the runner is currently running until a nullary predicate
 returns true. If the :any:`Runner` is currently running because its
@@ -683,7 +683,7 @@ returns ``True``. Otherwise, ``False`` is returned.
    Constant.
 )pbdoc");
     thing.def("current_state",
-              &Runner::current_state,
+              py::overload_cast<>(&Runner::current_state, py::const_),
               R"pbdoc(
 Return the current state.
 

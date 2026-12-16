@@ -116,7 +116,7 @@ occur in *gens*.
 )pbdoc");
 
       thing.def("init",
-                &Konieczny_::init,
+                py::overload_cast<>(&Konieczny_::init),
                 R"pbdoc(
 :sig=(self: Konieczny) -> Konieczny:
 
@@ -135,7 +135,8 @@ same (logical) state as if it had just been default-constructed.
 )pbdoc");
 
       thing.def("add_generator",
-                &Konieczny_::add_generator,
+                py::overload_cast<typename Konieczny_::const_reference>(
+                    &Konieczny_::add_generator),
                 py::arg("gen"),
                 R"pbdoc(
 :sig=(self: Konieczny, gen: Element) -> Konieczny:
@@ -260,7 +261,8 @@ any call to a non-const member function of the :any:`Konieczny` class.
 :rtype: collections.abc.Iterator[Konieczny.DClass]
 )pbdoc");
       thing.def("contains",
-                &Konieczny_::contains,
+                py::overload_cast<typename Konieczny_::const_reference>(
+                    &Konieczny_::contains),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: Konieczny, x: Element) -> bool:
@@ -278,7 +280,8 @@ Returns ``True`` if *x* belongs to *self* and ``False`` if it does not.
 :rtype: bool
 )pbdoc");
       thing.def("current_number_of_D_classes",
-                &Konieczny_::current_number_of_D_classes,
+                py::overload_cast<>(&Konieczny_::current_number_of_D_classes,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -290,7 +293,8 @@ Returns the current number of :math:`\mathscr{D}`-classes.
    int
 )pbdoc");
       thing.def("current_number_of_H_classes",
-                &Konieczny_::current_number_of_H_classes,
+                py::overload_cast<>(&Konieczny_::current_number_of_H_classes,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -302,7 +306,8 @@ Returns the current number of :math:`\mathscr{H}`-classes.
    int
 )pbdoc");
       thing.def("current_number_of_idempotents",
-                &Konieczny_::current_number_of_idempotents,
+                py::overload_cast<>(&Konieczny_::current_number_of_idempotents,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -314,7 +319,8 @@ Returns the current number of idempotents.
    int
 )pbdoc");
       thing.def("current_number_of_L_classes",
-                &Konieczny_::current_number_of_L_classes,
+                py::overload_cast<>(&Konieczny_::current_number_of_L_classes,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -326,7 +332,8 @@ Returns the current number of :math:`\mathscr{L}`-classes.
    int
 )pbdoc");
       thing.def("current_number_of_R_classes",
-                &Konieczny_::current_number_of_R_classes,
+                py::overload_cast<>(&Konieczny_::current_number_of_R_classes,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -337,9 +344,11 @@ Returns the current number of :math:`\mathscr{R}`-classes.
 :rtype:
    int
 )pbdoc");
-      thing.def("current_number_of_regular_D_classes",
-                &Konieczny_::current_number_of_regular_D_classes,
-                R"pbdoc(
+      thing.def(
+          "current_number_of_regular_D_classes",
+          py::overload_cast<>(&Konieczny_::current_number_of_regular_D_classes,
+                              py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
 Returns the current number of regular :math:`\mathscr{D}`-classes.
@@ -349,9 +358,11 @@ Returns the current number of regular :math:`\mathscr{D}`-classes.
 :rtype:
    int
 )pbdoc");
-      thing.def("current_number_of_regular_elements",
-                &Konieczny_::current_number_of_regular_elements,
-                R"pbdoc(
+      thing.def(
+          "current_number_of_regular_elements",
+          py::overload_cast<>(&Konieczny_::current_number_of_regular_elements,
+                              py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
 Returns the current number of regular elements.
@@ -361,9 +372,11 @@ Returns the current number of regular elements.
 :rtype:
    int
 )pbdoc");
-      thing.def("current_number_of_regular_L_classes",
-                &Konieczny_::current_number_of_regular_L_classes,
-                R"pbdoc(
+      thing.def(
+          "current_number_of_regular_L_classes",
+          py::overload_cast<>(&Konieczny_::current_number_of_regular_L_classes,
+                              py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
 Returns the current number of regular :math:`\mathscr{L}`-classes.
@@ -373,9 +386,11 @@ Returns the current number of regular :math:`\mathscr{L}`-classes.
 :rtype:
    int
 )pbdoc");
-      thing.def("current_number_of_regular_R_classes",
-                &Konieczny_::current_number_of_regular_R_classes,
-                R"pbdoc(
+      thing.def(
+          "current_number_of_regular_R_classes",
+          py::overload_cast<>(&Konieczny_::current_number_of_regular_R_classes,
+                              py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
 Returns the current number of regular :math:`\mathscr{R}`-classes.
@@ -386,7 +401,7 @@ Returns the current number of regular :math:`\mathscr{R}`-classes.
    int
 )pbdoc");
       thing.def("current_size",
-                &Konieczny_::current_size,
+                py::overload_cast<>(&Konieczny_::current_size, py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -418,7 +433,7 @@ Returns the :math:`\mathscr{D}`-class containing an element.
           py::return_value_policy::reference_internal);
 
       thing.def("degree",
-                &Konieczny_::degree,
+                py::overload_cast<>(&Konieczny_::degree, py::const_),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -429,7 +444,7 @@ the same degree; this function returns that degree.
 :rtype: int
 )pbdoc");
       thing.def("generator",
-                &Konieczny_::generator,
+                py::overload_cast<size_t>(&Konieczny_::generator, py::const_),
                 py::return_value_policy::reference_internal,
                 py::arg("pos"),
                 R"pbdoc(
@@ -455,7 +470,8 @@ This function returns the generator of *self* with index *pos*.
   :any:`Konieczny.add_generator` and :any:`Konieczny.add_generators`.
 )pbdoc");
       thing.def("is_regular_element",
-                &Konieczny_::is_regular_element,
+                py::overload_cast<typename Konieczny_::const_reference>(
+                    &Konieczny_::is_regular_element),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: Konieczny, x: Element) -> bool:
@@ -472,7 +488,7 @@ and ``False`` if it is not. If *x* is not an element of *self*, then ``False`` i
 :rtype: bool
 )pbdoc");
       thing.def("number_of_D_classes",
-                &Konieczny_::number_of_D_classes,
+                py::overload_cast<>(&Konieczny_::number_of_D_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -483,9 +499,10 @@ Returns the number of :math:`\mathscr{D}`-classes.
 :rtype:
    int
 )pbdoc");
-      thing.def("number_of_generators",
-                &Konieczny_::number_of_generators,
-                R"pbdoc(
+      thing.def(
+          "number_of_generators",
+          py::overload_cast<>(&Konieczny_::number_of_generators, py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
 Returns the number of generators.
@@ -501,7 +518,7 @@ generators.
   :any:`Konieczny.add_generator` and :any:`Konieczny.add_generators`.
 )pbdoc");
       thing.def("number_of_H_classes",
-                &Konieczny_::number_of_H_classes,
+                py::overload_cast<>(&Konieczny_::number_of_H_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -513,7 +530,7 @@ Returns the number of :math:`\mathscr{H}`-classes.
    int
 )pbdoc");
       thing.def("number_of_idempotents",
-                &Konieczny_::number_of_idempotents,
+                py::overload_cast<>(&Konieczny_::number_of_idempotents),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -525,7 +542,7 @@ Returns the number of idempotents.
    int
 )pbdoc");
       thing.def("number_of_L_classes",
-                &Konieczny_::number_of_L_classes,
+                py::overload_cast<>(&Konieczny_::number_of_L_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -537,7 +554,7 @@ Returns the number of :math:`\mathscr{L}`-classes.
    int
 )pbdoc");
       thing.def("number_of_R_classes",
-                &Konieczny_::number_of_R_classes,
+                py::overload_cast<>(&Konieczny_::number_of_R_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -549,7 +566,7 @@ Returns the number of :math:`\mathscr{R}`-classes.
    int
 )pbdoc");
       thing.def("number_of_regular_D_classes",
-                &Konieczny_::number_of_regular_D_classes,
+                py::overload_cast<>(&Konieczny_::number_of_regular_D_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -561,7 +578,7 @@ Returns the number of regular :math:`\mathscr{D}`-classes.
    int
 )pbdoc");
       thing.def("number_of_regular_elements",
-                &Konieczny_::number_of_regular_elements,
+                py::overload_cast<>(&Konieczny_::number_of_regular_elements),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -573,7 +590,7 @@ Returns the number of regular elements.
    int
 )pbdoc");
       thing.def("number_of_regular_L_classes",
-                &Konieczny_::number_of_regular_L_classes,
+                py::overload_cast<>(&Konieczny_::number_of_regular_L_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -585,7 +602,7 @@ Returns the number of regular :math:`\mathscr{L}`-classes.
    int
 )pbdoc");
       thing.def("number_of_regular_R_classes",
-                &Konieczny_::number_of_regular_R_classes,
+                py::overload_cast<>(&Konieczny_::number_of_regular_R_classes),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -597,7 +614,7 @@ Returns the number of regular :math:`\mathscr{R}`-classes.
    int
 )pbdoc");
       thing.def("size",
-                &Konieczny_::size,
+                py::overload_cast<>(&Konieczny_::size),
                 R"pbdoc(
 :sig=(self: Konieczny) -> int:
 
@@ -657,7 +674,8 @@ computation of most of the frame for *self*, if it is not already known.
 :rtype: bool
       )pbdoc");
       thing2.def("is_regular_D_class",
-                 &Konieczny_::DClass::is_regular_D_class,
+                 py::overload_cast<>(&Konieczny_::DClass::is_regular_D_class,
+                                     py::const_),
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> bool:
 
@@ -669,7 +687,8 @@ Test regularity of a :math:`\mathscr{D}`-class.
    bool
 )pbdoc");
       thing2.def("number_of_idempotents",
-                 &Konieczny_::DClass::number_of_idempotents,
+                 py::overload_cast<>(&Konieczny_::DClass::number_of_idempotents,
+                                     py::const_),
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> int:
 
@@ -680,7 +699,8 @@ of most of the frame for *self*, if it is not already known.
 :rtype: int
 )pbdoc");
       thing2.def("number_of_L_classes",
-                 &Konieczny_::DClass::number_of_L_classes,
+                 py::overload_cast<>(&Konieczny_::DClass::number_of_L_classes,
+                                     py::const_),
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> int:
 
@@ -694,7 +714,8 @@ not already known.
    int
 )pbdoc");
       thing2.def("number_of_R_classes",
-                 &Konieczny_::DClass::number_of_R_classes,
+                 py::overload_cast<>(&Konieczny_::DClass::number_of_R_classes,
+                                     py::const_),
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> int:
 
@@ -708,7 +729,7 @@ not already known.
    int
 )pbdoc");
       thing2.def("rep",
-                 &Konieczny_::DClass::rep,
+                 py::overload_cast<>(&Konieczny_::DClass::rep, py::const_),
                  py::return_value_policy::reference_internal,
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> Element:
@@ -725,7 +746,7 @@ used to construct the instance, but is guaranteed to not change.
    Element
 )pbdoc");
       thing2.def("size",
-                 &Konieczny_::DClass::size,
+                 py::overload_cast<>(&Konieczny_::DClass::size, py::const_),
                  R"pbdoc(
 :sig=(self: Konieczny.DClass) -> int:
 
@@ -738,9 +759,10 @@ known.
 :rtype:
    int
 )pbdoc");
-      thing2.def("size_H_class",
-                 &Konieczny_::DClass::size_H_class,
-                 R"pbdoc(
+      thing2.def(
+          "size_H_class",
+          py::overload_cast<>(&Konieczny_::DClass::size_H_class, py::const_),
+          R"pbdoc(
 :sig=(self: Konieczny.DClass) -> int:
 
 Returns the size of the :math:`\mathscr{H}`-classes. This function

@@ -1171,7 +1171,8 @@ specifies whether or not to do this. The default value of this setting is
     ////////////////////////////////////////////////////////////////////////
 
     thing.def("current_spanning_tree",
-              &ToddCoxeterImpl_::current_spanning_tree,
+              py::overload_cast<>(&ToddCoxeterImpl_::current_spanning_tree,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> Forest:
 
@@ -1277,11 +1278,12 @@ standardized with respect to the order *val*, and ``False`` if not.
 
     // Not exposed in the doc
     thing.def("internal_presentation",
-              &ToddCoxeterImpl_::internal_presentation,
+              py::overload_cast<>(&ToddCoxeterImpl_::internal_presentation,
+                                  py::const_),
               py::return_value_policy::reference_internal);
 
     thing.def("spanning_tree",
-              &ToddCoxeterImpl_::spanning_tree,
+              py::overload_cast<>(&ToddCoxeterImpl_::spanning_tree),
               py::return_value_policy::reference_internal,
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> Forest:
@@ -1298,7 +1300,8 @@ congruence enumeration.
    Forest
 )pbdoc");
     thing.def("standardization_order",
-              &ToddCoxeterImpl_::standardization_order,
+              py::overload_cast<>(&ToddCoxeterImpl_::standardization_order,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> Order:
 
@@ -1414,7 +1417,7 @@ settings are ignored.
 )pbdoc");
 
     thing.def("shrink_to_fit",
-              &ToddCoxeterImpl_::shrink_to_fit,
+              py::overload_cast<>(&ToddCoxeterImpl_::shrink_to_fit),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> None:
 
@@ -1425,7 +1428,7 @@ then this function does nothing.
 )pbdoc");
 
     thing.def("standardize",
-              &ToddCoxeterImpl_::standardize,
+              py::overload_cast<Order>(&ToddCoxeterImpl_::standardize),
               py::arg("val"),
               R"pbdoc(
 :sig=(self: ToddCoxeter, val: Order) -> bool:
@@ -1489,7 +1492,8 @@ multiplied by :any:`WordGraph.out_degree` applied to :any:`current_word_graph`.
 )pbdoc");
 
     thing.def("number_of_edges_active",
-              &ToddCoxeterImpl_::number_of_edges_active,
+              py::overload_cast<>(&ToddCoxeterImpl_::number_of_edges_active,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> int:
 
@@ -1530,7 +1534,8 @@ enumerate; and the "inactive" nodes are only there to be "recycled" into
 )pbdoc");
 
     thing.def("number_of_nodes_active",
-              &ToddCoxeterImpl_::number_of_nodes_active,
+              py::overload_cast<>(&ToddCoxeterImpl_::number_of_nodes_active,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> int:
 
@@ -1571,7 +1576,8 @@ enumerate; and the "inactive" nodes are only there to be "recycled" into
    )pbdoc");
 
     thing.def("number_of_large_collapses",
-              &ToddCoxeterImpl_::number_of_large_collapses,
+              py::overload_cast<>(&ToddCoxeterImpl_::number_of_large_collapses,
+                                  py::const_),
               R"pbdoc(
 :sig=(self: ToddCoxeter) -> int:
 

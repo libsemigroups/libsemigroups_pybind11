@@ -1587,7 +1587,7 @@ input word.
                             std::string_view              name,
                             doc                           extra_doc) {
     thing.def("generating_pairs",
-              &Thing::generating_pairs,
+              py::overload_cast<>(&Thing::generating_pairs, py::const_),
               make_doc(
                   R"pbdoc(
 :sig=(self: {name}) -> list[list[int] | str]:
@@ -1722,7 +1722,7 @@ This function returns the generating pairs of the congruence as added via
                         std::string_view              name,
                         doc                           extra_doc) {
     thing.def("presentation",
-              &Thing::presentation,
+              py::overload_cast<>(&Thing::presentation, py::const_),
               make_doc(R"pbdoc(
 :sig=(self: {name}) -> Presentation:
 {only_document_once}
@@ -2208,12 +2208,16 @@ This function returns the kind of the congruence represented by *self*. See
 )pbdoc");
 
     // The following does not appear in the doc, this is intentional.
-    thing.def("internal_generating_pairs",
-              &detail::CongruenceCommon::internal_generating_pairs);
+    thing.def(
+        "internal_generating_pairs",
+        py::overload_cast<>(
+            &detail::CongruenceCommon::internal_generating_pairs, py::const_));
 
-    thing.def("number_of_generating_pairs",
-              &detail::CongruenceCommon::number_of_generating_pairs,
-              R"pbdoc(
+    thing.def(
+        "number_of_generating_pairs",
+        py::overload_cast<>(
+            &detail::CongruenceCommon::number_of_generating_pairs, py::const_),
+        R"pbdoc(
 :sig=(self: Congruence | Kambites | KnuthBendix | ToddCoxeter) -> int:
 
 Returns the number of generating pairs.

@@ -134,9 +134,10 @@ Get the current maximum number of threads.
 :rtype: int
     )pbdoc");
 
-      thing.def("number_of_runners",
-                &Congruence<Word>::number_of_runners,
-                R"pbdoc(
+      thing.def(
+          "number_of_runners",
+          py::overload_cast<>(&Congruence<Word>::number_of_runners, py::const_),
+          R"pbdoc(
 :sig=(self: Congruence) -> int:
 
 Get the number of runners. This function returns the number of distinct

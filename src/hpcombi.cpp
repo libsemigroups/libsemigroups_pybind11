@@ -175,10 +175,9 @@ is padded with ``0`` values at the end.
       // Other methods
       ////////////////////////////////////////////////////////////////////////
 
-      // NOTE: the following doesn't compile, so skipping
-
+      // The original binding of as_array failed to compile.
       // thing.def("as_array",
-      //           &Vect16::as_array,
+      //           py::overload_cast<>(&Vect16::as_array, py::const_),
       // R"pbdoc()pbdoc");
 
       thing.def(
@@ -203,7 +202,8 @@ Copy a :any:`Vect16`.
 )pbdoc");
 
       thing.def("first_diff",
-                &Vect16::first_diff,
+                py::overload_cast<Vect16 const&, size_t>(&Vect16::first_diff,
+                                                         py::const_),
                 py::arg("other"),
                 py::arg("bound") = 16,
                 R"pbdoc(
@@ -233,7 +233,8 @@ agree up to position ``bound - 1``, then ``16`` is returned.
 )pbdoc");
 
       thing.def("last_diff",
-                &Vect16::last_diff,
+                py::overload_cast<Vect16 const&, size_t>(&Vect16::last_diff,
+                                                         py::const_),
                 py::arg("other"),
                 py::arg("bound") = 16,
                 R"pbdoc(
@@ -263,7 +264,7 @@ agree up to position ``bound - 1``, then ``16`` is returned.
 )pbdoc");
 
       thing.def("first_zero",
-                &Vect16::first_zero,
+                py::overload_cast<size_t>(&Vect16::first_zero, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Vect16, bound: int = 16) -> int:
@@ -293,7 +294,7 @@ returned.
 )pbdoc");
 
       thing.def("last_zero",
-                &Vect16::last_zero,
+                py::overload_cast<size_t>(&Vect16::last_zero, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Vect16, bound: int = 16) -> int:
@@ -323,7 +324,7 @@ returned.
 )pbdoc");
 
       thing.def("first_non_zero",
-                &Vect16::first_non_zero,
+                py::overload_cast<size_t>(&Vect16::first_non_zero, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Vect16, bound: int = 16) -> int:
@@ -351,7 +352,7 @@ returned.
 )pbdoc");
 
       thing.def("last_non_zero",
-                &Vect16::last_non_zero,
+                py::overload_cast<size_t>(&Vect16::last_non_zero, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Vect16, bound: int = 16) -> int:
@@ -394,7 +395,8 @@ returned.
       // )pbdoc");
 
       thing.def("less_partial",
-                &Vect16::less_partial,
+                py::overload_cast<Vect16 const&, int>(&Vect16::less_partial,
+                                                      py::const_),
                 py::arg("other"),
                 py::arg("bound") = 16,
                 R"pbdoc(
@@ -436,13 +438,14 @@ This function returns the first non-zero difference (if any) between in
       // 15, so omitting for now.
 
       // thing.def("permuted",
-      //           &Vect16::permuted,
+      //           py::overload_cast<Vect16 const&>(&Vect16::permuted,
+      //                                          py::const_),
       //           py::arg("other"),
       //           R"pbdoc(
       // )pbdoc");
 
       thing.def("sum",
-                &Vect16::sum,
+                py::overload_cast<>(&Vect16::sum, py::const_),
                 R"pbdoc(
 :sig=(self: Vect16) -> int:
 
@@ -465,7 +468,7 @@ This function returns the sum of the items in *self* mod ``256``.
 )pbdoc");
 
       thing.def("partial_sums",
-                &Vect16::partial_sums,
+                py::overload_cast<>(&Vect16::partial_sums, py::const_),
                 R"pbdoc(
 :sig=(self: Vect16) -> Vect16:
 
@@ -487,7 +490,7 @@ mod ``256``.
 )pbdoc");
 
       thing.def("eval16",
-                &Vect16::eval16,
+                py::overload_cast<>(&Vect16::eval16, py::const_),
                 R"pbdoc(
 :sig=(self: Vect16) -> Vect16:
 
@@ -657,7 +660,7 @@ this context) on every other value in the range :math:`[0, 16)`.
       ////////////////////////////////////////////////////////////////////////
 
       thing.def_static("one",
-                       &PTransf16::one,
+                       py::overload_cast<>(&PTransf16::one),
                        R"pbdoc(
 :sig=one() -> PTransf16:
 
@@ -703,7 +706,7 @@ Copy a :any:`PTransf16`.
 )pbdoc");
 
       thing.def("validate",
-                &PTransf16::validate,
+                py::overload_cast<size_t>(&PTransf16::validate, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: PTransf16, bound: int = 16) -> bool:
@@ -735,7 +738,8 @@ transformation (i.e. no image value is larger than ``15``) on the values
       // NOTE: the following doesn't compile and so is omitted.
 
       //       thing.def("image_mask_cmpestrm",
-      //                 &PTransf16::image_mask_cmpestrm,
+      //                 py::overload_cast<bool>(&PTransf16::image_mask_cmpestrm,
+      //                                         py::const_),
       //                 py::arg("complement"),
       //                 R"pbdoc(
       // Returns a mask for the image of *this.
@@ -810,7 +814,7 @@ of *self* and ``255`` otherwise.
 )pbdoc");
 
       thing.def("image_bitset",
-                &PTransf16::image_bitset,
+                py::overload_cast<bool>(&PTransf16::image_bitset, py::const_),
                 py::arg("complement") = false,
                 R"pbdoc(
 :sig=(self: PTransf16, complement: bool = False) -> int:
@@ -879,7 +883,7 @@ of *self* and ``255`` otherwise.
 )pbdoc");
 
       thing.def("domain_bitset",
-                &PTransf16::domain_bitset,
+                py::overload_cast<bool>(&PTransf16::domain_bitset, py::const_),
                 py::arg("complement") = false,
                 R"pbdoc(
 :sig=(self: PTransf16, complement: bool = False) -> int:
@@ -916,7 +920,7 @@ returned mask has ``1`` in bit ``i`` if and only if ``i`` is not in the domain o
 
       thing.def("right_one",
                 // This is not a typo, everything is reversed in HPCombi
-                &PTransf16::left_one,
+                py::overload_cast<>(&PTransf16::left_one, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> PTransf16:
 Returns the right one of a partial transformation.
@@ -939,7 +943,7 @@ This function returns a newly constructed :any:`PTransf16` with the same image a
 
       thing.def("left_one",
                 // This is not a typo, everything is reversed in HPCombi
-                &PTransf16::right_one,
+                py::overload_cast<>(&PTransf16::right_one, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> PTransf16:
 
@@ -962,7 +966,7 @@ This function returns a newly constructed :any:`PTransf16` with the same image a
 )pbdoc");
 
       thing.def("rank_ref",
-                &PTransf16::rank_ref,
+                py::overload_cast<>(&PTransf16::rank_ref, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 Returns the size of the image set of a partial transformation.
@@ -981,7 +985,7 @@ This function returns the size of the image set of *self*.
 )pbdoc");
 
       thing.def("rank",
-                &PTransf16::rank,
+                py::overload_cast<>(&PTransf16::rank, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 Returns the size of the image set of a partial transformation.
@@ -1000,7 +1004,7 @@ This function returns the size of the image set of *self*.
 )pbdoc");
 
       thing.def("rank_cmpestrm",
-                &PTransf16::rank_cmpestrm,
+                py::overload_cast<>(&PTransf16::rank_cmpestrm, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
@@ -1056,10 +1060,11 @@ are switched in the output.
    Vect16([ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 )pbdoc");
 
-      thing.def("fix_points_bitset",
-                &PTransf16::fix_points_bitset,
-                py::arg("complement") = false,
-                R"pbdoc(
+      thing.def(
+          "fix_points_bitset",
+          py::overload_cast<bool>(&PTransf16::fix_points_bitset, py::const_),
+          py::arg("complement") = false,
+          R"pbdoc(
 :sig=(self: PTransf16, complement: bool = False) -> int:
 
 Returns a bit mask (as an ``int``) for the fixed, or non-fixed, points of *self*.
@@ -1093,7 +1098,7 @@ returned mask has ``1`` in bit ``i`` if and only if ``i`` is fixed by *self*.
 )pbdoc");
 
       thing.def("smallest_fix_point",
-                &PTransf16::smallest_fix_point,
+                py::overload_cast<>(&PTransf16::smallest_fix_point, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
@@ -1112,9 +1117,10 @@ This function returns the smallest integer ``i`` such that
    2
 )pbdoc");
 
-      thing.def("smallest_moved_point",
-                &PTransf16::smallest_moved_point,
-                R"pbdoc(
+      thing.def(
+          "smallest_moved_point",
+          py::overload_cast<>(&PTransf16::smallest_moved_point, py::const_),
+          R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
 Returns the smallest moved point.
@@ -1135,7 +1141,7 @@ This function returns the smallest integer ``i`` such that
 )pbdoc");
 
       thing.def("largest_fix_point",
-                &PTransf16::largest_fix_point,
+                py::overload_cast<>(&PTransf16::largest_fix_point, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
@@ -1156,9 +1162,10 @@ This function returns the largest integer ``i`` such that
    15
 )pbdoc");
 
-      thing.def("largest_moved_point",
-                &PTransf16::largest_moved_point,
-                R"pbdoc(
+      thing.def(
+          "largest_moved_point",
+          py::overload_cast<>(&PTransf16::largest_moved_point, py::const_),
+          R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
 Returns the largest moved point.
@@ -1179,7 +1186,7 @@ This function returns the largest integer ``i`` such that
 )pbdoc");
 
       thing.def("nb_fix_points",
-                &PTransf16::nb_fix_points,
+                py::overload_cast<>(&PTransf16::nb_fix_points, py::const_),
                 R"pbdoc(
 :sig=(self: PTransf16) -> int:
 
@@ -1337,7 +1344,7 @@ Copy a :any:`Transf16`.
 )pbdoc");
 
       thing.def("validate",
-                &Transf16::validate,
+                py::overload_cast<size_t>(&Transf16::validate, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Transf16, bound: int = 16) -> bool:
@@ -1371,7 +1378,7 @@ transformation (i.e. no image value is larger than ``15``) on the values
       ////////////////////////////////////////////////////////////////////////
 
       thing.def_static("one",
-                       &Transf16::one,
+                       py::overload_cast<>(&Transf16::one),
                        R"pbdoc(
 :sig=one() -> Transf16:
 
@@ -1451,7 +1458,7 @@ The functionality described on this page is only available if
       ////////////////////////////////////////////////////////////////////////
 
       thing.def_static("one",
-                       &Perm16::one,
+                       py::overload_cast<>(&Perm16::one),
                        R"pbdoc(
 :sig=one() -> Perm16:
 
@@ -1539,7 +1546,7 @@ Steinhaus–Johnson–Trotter order.
       // https://github.com/libsemigroups/HPCombi/issues/60
       // is resolved.
       //      thing.def_static("random",
-      //                       &Perm16::random,
+      //                       py::overload_cast<uint64_t>(&Perm16::random),
       //                       py::arg("bound") = 16,
       //                       R"pbdoc(
       // A random permutation on ``0`` up to .
@@ -1640,7 +1647,7 @@ Copy a :any:`Perm16`.
 )pbdoc");
 
       thing.def("validate",
-                &Perm16::validate,
+                py::overload_cast<size_t>(&Perm16::validate, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: Perm16, bound: int = 16) -> bool:
@@ -1669,7 +1676,7 @@ no repeated image value) on the values ``0`` up to *bound*.
 )pbdoc");
 
       thing.def("inverse",
-                &Perm16::inverse,
+                py::overload_cast<>(&Perm16::inverse, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1691,7 +1698,7 @@ This function returns the inverse of *self*.
 )pbdoc");
 
       thing.def("inverse_ref",
-                &Perm16::inverse_ref,
+                py::overload_cast<>(&Perm16::inverse_ref, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1713,7 +1720,7 @@ access).
 )pbdoc");
 
       thing.def("inverse_arr",
-                &Perm16::inverse_arr,
+                py::overload_cast<>(&Perm16::inverse_arr, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1734,7 +1741,7 @@ This function returns the inverse of *self*. This function is the same as
 )pbdoc");
 
       thing.def("inverse_sort",
-                &Perm16::inverse_sort,
+                py::overload_cast<>(&Perm16::inverse_sort, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1756,7 +1763,7 @@ significant bits and sort using a sorting network.
 )pbdoc");
 
       thing.def("inverse_find",
-                &Perm16::inverse_find,
+                py::overload_cast<>(&Perm16::inverse_find, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1778,7 +1785,7 @@ dichotomic search).
 )pbdoc");
 
       thing.def("inverse_pow",
-                &Perm16::inverse_pow,
+                py::overload_cast<>(&Perm16::inverse_pow, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1800,7 +1807,7 @@ This function returns the inverse of *self*. This function is the same as
 )pbdoc");
 
       thing.def("inverse_cycl",
-                &Perm16::inverse_cycl,
+                py::overload_cast<>(&Perm16::inverse_cycl, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> Perm16:
 
@@ -1886,7 +1893,7 @@ using array, loop, and indexed access.
 )pbdoc");
 
       thing.def("length",
-                &Perm16::length,
+                py::overload_cast<>(&Perm16::length, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -1906,7 +1913,7 @@ permutation *self* (using vector Lehmer and fast horizontal sum).
 )pbdoc");
 
       thing.def("length_ref",
-                &Perm16::length_ref,
+                py::overload_cast<>(&Perm16::length_ref, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -1926,7 +1933,7 @@ permutation *self* (using loop and indexed access).
 )pbdoc");
 
       thing.def("length_arr",
-                &Perm16::length_arr,
+                py::overload_cast<>(&Perm16::length_arr, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -1947,7 +1954,7 @@ permutation *self* (using loop and indexed access after a cast to
 )pbdoc");
 
       thing.def("nb_descents",
-                &Perm16::nb_descents,
+                py::overload_cast<>(&Perm16::nb_descents, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -1967,7 +1974,7 @@ This function returns the the number of descent of a permutation.
 )pbdoc");
 
       thing.def("nb_descents_ref",
-                &Perm16::nb_descents_ref,
+                py::overload_cast<>(&Perm16::nb_descents_ref, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -2010,7 +2017,7 @@ element in the cycle of :math:`v` in *self*.
 )pbdoc");
 
       thing.def("nb_cycles",
-                &Perm16::nb_cycles,
+                py::overload_cast<>(&Perm16::nb_cycles, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -2030,7 +2037,7 @@ This function returns the number of cycles of a permutation.
 )pbdoc");
 
       thing.def("nb_cycles_ref",
-                &Perm16::nb_cycles_ref,
+                py::overload_cast<>(&Perm16::nb_cycles_ref, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -2051,7 +2058,7 @@ algorithm using a boolean vector).
 )pbdoc");
 
       thing.def("nb_cycles_unroll",
-                &Perm16::nb_cycles_unroll,
+                py::overload_cast<>(&Perm16::nb_cycles_unroll, py::const_),
                 R"pbdoc(
 :sig=(self: Perm16) -> int:
 
@@ -2072,7 +2079,7 @@ algorithm using :any:`cycles_partition`).
 )pbdoc");
 
       thing.def("left_weak_leq",
-                &Perm16::left_weak_leq,
+                py::overload_cast<Perm16>(&Perm16::left_weak_leq, py::const_),
                 py::arg("other"),
                 R"pbdoc(
 :sig=(self: Perm16, other: Perm16) -> bool:
@@ -2096,10 +2103,11 @@ the left weak order. This function uses :any:`length`.
   True
 )pbdoc");
 
-      thing.def("left_weak_leq_ref",
-                &Perm16::left_weak_leq_ref,
-                py::arg("other"),
-                R"pbdoc(
+      thing.def(
+          "left_weak_leq_ref",
+          py::overload_cast<Perm16>(&Perm16::left_weak_leq_ref, py::const_),
+          py::arg("other"),
+          R"pbdoc(
 :sig=(self: Perm16, other: Perm16) -> bool:
 
 Compare two permutations using the left weak order.
@@ -2122,10 +2130,11 @@ one by one.
   True
 )pbdoc");
 
-      thing.def("left_weak_leq_length",
-                &Perm16::left_weak_leq_length,
-                py::arg("other"),
-                R"pbdoc(
+      thing.def(
+          "left_weak_leq_length",
+          py::overload_cast<Perm16>(&Perm16::left_weak_leq_length, py::const_),
+          py::arg("other"),
+          R"pbdoc(
 :sig=(self: Perm16, other: Perm16) -> bool:
 
 Compare two permutations using the left weak order.
@@ -2205,7 +2214,7 @@ The functionality described on this page is only available if
       ////////////////////////////////////////////////////////////////////////
 
       thing.def_static("one",
-                       &PPerm16::one,
+                       py::overload_cast<>(&PPerm16::one),
                        R"pbdoc(
 :sig=one() -> PPerm16:
 
@@ -2326,7 +2335,7 @@ Copy a :any:`PPerm16`.
 )pbdoc");
 
       thing.def("validate",
-                &PPerm16::validate,
+                py::overload_cast<size_t>(&PPerm16::validate, py::const_),
                 py::arg("bound") = 16,
                 R"pbdoc(
 :sig=(self: PPerm16, bound: int = 16) -> bool:
@@ -2355,7 +2364,7 @@ on the values ``0`` up to *bound*.
 )pbdoc");
 
       thing.def("inverse_ref",
-                &PPerm16::inverse_ref,
+                py::overload_cast<>(&PPerm16::inverse_ref, py::const_),
                 R"pbdoc(
 :sig=(self: PPerm16) -> PPerm16:
 
@@ -2378,7 +2387,7 @@ and :math:`yxy = y`.
 
       thing.def("right_one",
                 // This is not a typo, everything is reversed in HPCombi
-                &PPerm16::left_one,
+                py::overload_cast<>(&PPerm16::left_one, py::const_),
                 R"pbdoc(
 :sig=(self: PPerm16) -> PPerm16:
 Returns the right one of a partial transformation.
@@ -2399,7 +2408,7 @@ This function returns a newly constructed :any:`PPerm16` with the same image as
 
       thing.def("left_one",
                 // This is not a typo, everything is reversed in HPCombi
-                &PPerm16::right_one,
+                py::overload_cast<>(&PPerm16::right_one, py::const_),
                 R"pbdoc(
 :sig=(self: PPerm16) -> PPerm16:
 

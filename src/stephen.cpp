@@ -108,7 +108,7 @@ This function returns a copy of a :any:`Stephen` object.
 :rtype: Stephen
 )pbdoc");
       thing.def("accept_state",
-                &Stephen_::accept_state,
+                py::overload_cast<>(&Stephen_::accept_state),
                 R"pbdoc(
 :sig=(self: Stephen) -> int:
 
@@ -163,7 +163,7 @@ had been newly constructed from the presentation *p*.
 :rtype: Stephen
 )pbdoc");
       thing.def("is_word_set",
-                &Stephen_::is_word_set,
+                py::overload_cast<>(&Stephen_::is_word_set, py::const_),
                 R"pbdoc(
 :sig=(self: Stephen) -> bool:
 Check if the initial word is set.
@@ -211,7 +211,7 @@ scratch.
           [](Stephen_& self, Stephen_& other) { return self == other; },
           py::arg("other"));
       thing.def("presentation",
-                &Stephen_::presentation,
+                py::overload_cast<>(&Stephen_::presentation, py::const_),
                 R"pbdoc(
 :sig=(self: Stephen) -> Presentation | InversePresentation:
 Get the input presentation.
@@ -243,7 +243,7 @@ This function sets the word whose left factors, or equivalent words, are sought.
   the alphabet of :any:`Stephen.presentation`.
 )pbdoc");
       thing.def("word",
-                &Stephen_::word,
+                py::overload_cast<>(&Stephen_::word, py::const_),
                 R"pbdoc(
 :sig=(self: Stephen) -> list[int]:
 
@@ -260,7 +260,7 @@ Returns the word set by :py:meth:`~Stephen.set_word`.
   :py:meth:`~Stephen.set_word`.
 )pbdoc");
       thing.def("word_graph",
-                &Stephen_::word_graph,
+                py::overload_cast<>(&Stephen_::word_graph, py::const_),
                 py::return_value_policy::reference_internal,
                 R"pbdoc(
 :sig=(self: Stephen) -> WordGraph:
@@ -280,7 +280,7 @@ implemented in this class is not triggered by calls to this function.
 )pbdoc");
 
       thing.def_static("initial_state",
-                       &Stephen_::initial_state,
+                       py::overload_cast<>(&Stephen_::initial_state),
                        R"pbdoc(
 :sig=() -> int:
 
@@ -292,7 +292,8 @@ Get the initial state of the word graph.
 
       // Helpers
       m.def("stephen_accepts",
-            &stephen::accepts<PresentationType>,
+            py::overload_cast<Stephen_&, native_word_type const&>(
+                &stephen::accepts<PresentationType>),
             py::arg("s"),
             py::arg("w"),
             R"pbdoc(
@@ -517,7 +518,8 @@ letters in *alphabet* are included.
       }
 
       m.def("stephen_is_left_factor",
-            &stephen::is_left_factor<PresentationType>,
+            py::overload_cast<Stephen_&, native_word_type const&>(
+                &stephen::is_left_factor<PresentationType>),
             py::arg("s"),
             py::arg("w"),
             R"pbdoc(

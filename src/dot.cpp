@@ -135,7 +135,8 @@ This nested class represents a node in the represented graph.
 The name of the node.
 )pbdoc");
     n.def("add_attr",
-          &Dot::Node::add_attr<std::string const&, std::string const&>,
+          py::overload_cast<std::string const&, std::string const&, Dot::Attr>(
+              &Dot::Node::add_attr<std::string const&, std::string const&>),
           py::arg("key"),
           py::arg("val"),
           py::arg("kind") = Dot::Attr::string,
@@ -188,7 +189,8 @@ The name (read-only `str`) of the head of the edge.
 The name (read-only `str`) of the tail of the edge.
 )pbdoc");
     e.def("add_attr",
-          &Dot::Edge::add_attr<std::string const&, std::string const&>,
+          py::overload_cast<std::string const&, std::string const&, Dot::Attr>(
+              &Dot::Edge::add_attr<std::string const&, std::string const&>),
           py::arg("key"),
           py::arg("val"),
           py::arg("kind") = Dot::Attr::string,
@@ -243,7 +245,8 @@ Copy a :any:`Dot` object.
 )pbdoc");
 
     dot.def("add_node",
-            &Dot::add_node<std::string const&>,
+            py::overload_cast<std::string const&>(
+                &Dot::add_node<std::string const&>),
             py::return_value_policy::reference_internal,
             // The return_value_policy ensures that the value is returned by
             // reference and that the Dot instance is kept alive until the
@@ -263,7 +266,8 @@ This function adds a node with name *name*.
 :raises LibsemigroupsError: if there is already a node with name *name*.
 )pbdoc");
     dot.def("add_edge",
-            &Dot::add_edge<std::string const&, std::string const&>,
+            py::overload_cast<std::string const&, std::string const&>(
+                &Dot::add_edge<std::string const&, std::string const&>),
             py::return_value_policy::reference_internal,
             // The return_value_policy ensures that the value is returned by
             // reference and that the Dot instance is kept alive until the
@@ -344,7 +348,7 @@ represented graph.
 )pbdoc");
 
     dot.def("attrs",
-            &Dot::attrs,
+            py::overload_cast<>(&Dot::attrs, py::const_),
             R"pbdoc(
 Returns a read-only dictionary of the current attributes of the
 represented graph.
@@ -529,9 +533,9 @@ Returns the edge object with head named *head* and tail named *tail*.
 :raises LibsemigroupsError: if there is no edge from *head* to *tail*.
 )pbdoc");
 
-    dot.def("__str__", &Dot::to_string);
+    dot.def("__str__", py::overload_cast<>(&Dot::to_string, py::const_));
     dot.def("to_string",
-            &Dot::to_string,
+            py::overload_cast<>(&Dot::to_string, py::const_),
             R"pbdoc(
 Convert a :any:`Dot` object to a string. This function returns the string
 representation of the :any:`Dot` object. This string contains a
@@ -543,12 +547,14 @@ representation of the graph in the DOT_ language for Graphviz_.
    str
 )pbdoc");
 
-    dot.def("add_attr",
-            &Dot::add_attr<std::string const&, std::string const&>,
-            py::arg("key"),
-            py::arg("val"),
-            py::arg("kind") = Dot::Attr::string,
-            R"pbdoc(
+    dot.def(
+        "add_attr",
+        py::overload_cast<std::string const&, std::string const&, Dot::Attr>(
+            &Dot::add_attr<std::string const&, std::string const&>),
+        py::arg("key"),
+        py::arg("val"),
+        py::arg("kind") = Dot::Attr::string,
+        R"pbdoc(
 :sig=(self: Dot, key: str, val: str, kind: Dot.Attr = Dot.Attr.string) -> Dot:
 
 Add an attribute to a :any:`Dot` object.
@@ -566,10 +572,11 @@ attribute of an :any:`Dot`.
 :returns: *self*
 :rtype: Dot
 )pbdoc",
-            py::return_value_policy::reference);
+        py::return_value_policy::reference);
 
     dot.def("add_attr",
-            &Dot::add_attr<std::string const&>,
+            py::overload_cast<std::string const&>(
+                &Dot::add_attr<std::string const&>),
             py::arg("key"),
             R"pbdoc(
 :sig=(self: Dot, key: str) -> Dot:

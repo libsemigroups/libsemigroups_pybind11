@@ -631,7 +631,7 @@ Sets the alphabet to be the letters in *lphbt*.
 
 )pbdoc");
       thing.def("alphabet_from_rules",
-                &Presentation_::alphabet_from_rules,
+                py::overload_cast<>(&Presentation_::alphabet_from_rules),
                 R"pbdoc(
 :sig=(self: Presentation) -> Presentation:
 
@@ -696,7 +696,8 @@ monoid, but is not given as a quotient of a free monoid.
 :complexity: Constant.
 )pbdoc");
       thing.def("in_alphabet",
-                &Presentation_::in_alphabet,
+                py::overload_cast<typename Presentation_::native_letter_type>(
+                    &Presentation_::in_alphabet, py::const_),
                 py::arg("val"),
                 R"pbdoc(
 :sig=(self: Presentation, val: Letter) -> bool:
@@ -713,7 +714,8 @@ Check if a letter belongs to the alphabet or not.
   alphabet.
 )pbdoc");
       thing.def("index",
-                &Presentation_::index,
+                py::overload_cast<typename Presentation_::native_letter_type>(
+                    &Presentation_::index, py::const_),
                 py::arg("val"),
                 R"pbdoc(
 :sig=(self: Presentation, val: Letter) -> int:
@@ -747,10 +749,11 @@ putting it back into the state it would be in if it was newly constructed.
 :returns: *self*.
 :rtype: Presentation
 )pbdoc");
-      thing.def("letter",
-                &Presentation_::letter,
-                py::arg("i"),
-                R"pbdoc(
+      thing.def(
+          "letter",
+          py::overload_cast<size_type>(&Presentation_::letter, py::const_),
+          py::arg("i"),
+          R"pbdoc(
 :sig=(self: Presentation, i: int) -> Letter:
 Get a letter in the alphabet by index.
 
@@ -766,7 +769,8 @@ position *i*.
 
 :raises LibsemigroupsError:  if *i* is not in the range :math:`[0, n)`.)pbdoc");
       thing.def("throw_if_bad_alphabet_or_rules",
-                &Presentation_::throw_if_bad_alphabet_or_rules,
+                py::overload_cast<>(
+                    &Presentation_::throw_if_bad_alphabet_or_rules, py::const_),
                 R"pbdoc(
 :sig=(self: Presentation) -> None:
 
@@ -827,9 +831,10 @@ Check if every letter in a word belongs to the alphabet or not.
 
 :raises LibsemigroupsError:  if any letter in *w* does not belong to the alphabet.
 )pbdoc");
-      thing.def("throw_if_bad_rules",
-                &Presentation_::throw_if_bad_rules,
-                R"pbdoc(
+      thing.def(
+          "throw_if_bad_rules",
+          py::overload_cast<>(&Presentation_::throw_if_bad_rules, py::const_),
+          R"pbdoc(
 :sig=(self: Presentation) -> None:
 
 Check if every rule consists of letters belonging to the alphabet.
@@ -896,7 +901,9 @@ Remove the letter *x* as a generator.
       ////////////////////////////////////////////////////////////////////////
 
       m.def("presentation_add_identity_rules",
-            &presentation::add_identity_rules<Word>,
+            py::overload_cast<Presentation_&,
+                              typename Presentation_::native_letter_type>(
+                &presentation::add_identity_rules<Word>),
             py::arg("p"),
             py::arg("e"),
             R"pbdoc(
@@ -960,7 +967,8 @@ the alphabet is :math:`\{a_1, \ldots, a_n\}`; the 2nd parameter *vals* is
 
 :complexity:  :math:`O(n)` where :math:`n` is ``p.alphabet().size()``.)pbdoc");
       m.def("presentation_add_involution_rules",
-            &presentation::add_involution_rules<Word>,
+            py::overload_cast<Presentation_&, Word const&>(
+                &presentation::add_involution_rules<Word>),
             py::arg("p"),
             py::arg("letters"),
             R"pbdoc(
@@ -1035,7 +1043,9 @@ first :math:`n-1` rules will still be added to *p*.
   if any rule contains any letters not belonging to
   ``p.alphabet()``.)pbdoc");
       m.def("presentation_add_zero_rules",
-            &presentation::add_zero_rules<Word>,
+            py::overload_cast<Presentation_&,
+                              typename Presentation_::native_letter_type>(
+                &presentation::add_zero_rules<Word>),
             py::arg("p"),
             py::arg("z"),
             R"pbdoc(
@@ -1454,7 +1464,8 @@ and re-writes the rules in the presentation using the new alphabet.
 :raises LibsemigroupsError:  if the size of ``p.alphabet()`` and
   ``new_alphabet`` do not agree.)pbdoc");
       m.def("presentation_contains_rule",
-            &presentation::contains_rule<Word>,
+            py::overload_cast<Presentation_ const&, Word const&, Word const&>(
+                &presentation::contains_rule<Word>),
             py::arg("p"),
             py::arg("lhs"),
             py::arg("rhs"),
@@ -1481,7 +1492,8 @@ contained in *p*.
 :complexity: Linear in the number of rules.
 )pbdoc");
       m.def("presentation_first_unused_letter",
-            &presentation::first_unused_letter<Word>,
+            py::overload_cast<Presentation_ const&>(
+                &presentation::first_unused_letter<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> Letter:
@@ -1548,7 +1560,8 @@ was in after the previous iteration.
   if :any:`longest_subword_reducing_length` or :any:`replace_subword` does.
 )pbdoc");
       m.def("presentation_is_strongly_compressible",
-            &presentation::is_strongly_compressible<Word>,
+            py::overload_cast<Presentation_ const&>(
+                &presentation::is_strongly_compressible<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> bool:
@@ -1640,7 +1653,8 @@ is defined to be the sum of the lengths of its left-hand and right-hand sides.
 :raises LibsemigroupsError:  if the length of ``p.rules`` is odd.
 )pbdoc");
       m.def("presentation_longest_subword_reducing_length",
-            &presentation::longest_subword_reducing_length<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::longest_subword_reducing_length<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> Word:
@@ -1688,7 +1702,8 @@ identity, then this generator is returned.
   :any:`add_identity_rules` does.
 )pbdoc");
       m.def("presentation_inverse_alphabet",
-            &presentation::inverse_alphabet<Word>,
+            py::overload_cast<InversePresentation<Word> const&>(
+                &presentation::inverse_alphabet<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: InversePresentation) -> Word:
@@ -1749,7 +1764,8 @@ already normalized, then no changes are made to the presentation.
    ('\x00\x01\x02\x03', ['\x00\x02\x01', '\x03\x00'], '\x01\x00\x03\x02')
 )pbdoc");
       m.def("presentation_reduce_complements",
-            &presentation::reduce_complements<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::reduce_complements<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
@@ -1771,7 +1787,8 @@ found.
 :raises LibsemigroupsError:  if ``p.rules.size()`` is odd.)pbdoc");
 
       m.def("presentation_reduce_to_2_generators",
-            &presentation::reduce_to_2_generators<Word>,
+            py::overload_cast<Presentation_&, size_t>(
+                &presentation::reduce_to_2_generators<Word>),
             py::arg("p"),
             py::arg("index") = 0,
             R"pbdoc(
@@ -1805,7 +1822,8 @@ solvable.
 :raises LibsemigroupsError:  if *index* is not ``0`` or ``1``.
 )pbdoc");
       m.def("presentation_remove_duplicate_rules",
-            &presentation::remove_duplicate_rules<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::remove_duplicate_rules<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
@@ -1844,7 +1862,8 @@ rule are letters, then the greater letter is replaced by the lesser one.
 
 :raises LibsemigroupsError:  if ``p.rules.size()`` is odd.)pbdoc");
       m.def("presentation_remove_trivial_rules",
-            &presentation::remove_trivial_rules<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::remove_trivial_rules<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> None:
@@ -1888,7 +1907,8 @@ presentation *p* is changed in-place.
 
 :raises LibsemigroupsError:  if *existing* is empty.)pbdoc");
       m.def("presentation_replace_word",
-            &presentation::replace_word<Word>,
+            py::overload_cast<Presentation_&, Word const&, Word const&>(
+                &presentation::replace_word<Word>),
             py::arg("p"),
             py::arg("existing"),
             py::arg("replacement"),
@@ -2039,7 +2059,8 @@ Sort the rules :math:`u_1 = v_1, \ldots, u_n = v_n` so that :math:`u_1v_1 <
 
 :raises LibsemigroupsError: if ``len(p.rules)`` is odd.)pbdoc");
       m.def("presentation_strongly_compress",
-            &presentation::strongly_compress<Word>,
+            py::overload_cast<Presentation_&>(
+                &presentation::strongly_compress<Word>),
             py::arg("p"),
             R"pbdoc(
 :sig=(p: Presentation) -> bool:
@@ -2304,7 +2325,8 @@ empty word to the presentation *p*, for every cyclic permutation ``w`` of
 
 :raises LibsemigroupsError:  if *p* does not contain the empty word.)pbdoc");
       m.def("presentation_add_idempotent_rules",
-            &presentation::add_idempotent_rules<Word>,
+            py::overload_cast<Presentation_&, Word const&>(
+                &presentation::add_idempotent_rules<Word>),
             py::arg("p"),
             py::arg("letters"),
             R"pbdoc(
@@ -2381,7 +2403,8 @@ This function returns ``True`` if the :any:`Presentation.alphabet` of *p* is
 )pbdoc");
 
       m.def("presentation_is_rule",
-            &presentation::is_rule<Word>,
+            py::overload_cast<Presentation_ const&, Word const&, Word const&>(
+                &presentation::is_rule<Word>),
             py::arg("p"),
             py::arg("lhs"),
             py::arg("rhs"),
@@ -2636,10 +2659,12 @@ Copy a :any:`InversePresentation` object.
         return std::make_unique<InversePresentation_>(that);
       });
 
-      thing.def("inverse",
-                &InversePresentation_::inverse,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "inverse",
+          py::overload_cast<typename InversePresentation_::native_letter_type>(
+              &InversePresentation_::inverse, py::const_),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: InversePresentation, x: Letter) -> Letter:
 Return the inverse of a letter in the alphabet.
 
@@ -2699,9 +2724,12 @@ Set the inverse of each letter in the alphabet.
       * :any:`Presentation.throw_if_alphabet_has_duplicates`
       * :any:`presentation.throw_if_bad_inverses`
 )pbdoc");
-      thing.def("throw_if_bad_alphabet_rules_or_inverses",
-                &InversePresentation_::throw_if_bad_alphabet_rules_or_inverses,
-                R"pbdoc(
+      thing.def(
+          "throw_if_bad_alphabet_rules_or_inverses",
+          py::overload_cast<>(
+              &InversePresentation_::throw_if_bad_alphabet_rules_or_inverses,
+              py::const_),
+          R"pbdoc(
 :sig=(self: InversePresentation) -> None:
 
 Check if the :any:`InversePresentation` is valid.

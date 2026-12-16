@@ -180,7 +180,7 @@ at least :math:`n`.
 )pbdoc");
 
       thing.def("ukkonen",
-                &Kambites_::ukkonen,
+                py::overload_cast<>(&Kambites_::ukkonen),
                 py::return_value_policy::reference_internal,
                 R"pbdoc(
 :sig=(self: Kambites) -> Ukkonen:

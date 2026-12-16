@@ -96,10 +96,11 @@ This function constructs a :any:`Gabow` object from a :any:`WordGraph` *wg*.
 :type wg: WordGraph
 )pbdoc");
 
-    thing.def("component",
-              &Gabow_::component,
-              py::arg("i"),
-              R"pbdoc(
+    thing.def(
+        "component",
+        py::overload_cast<Gabow_::size_type>(&Gabow_::component, py::const_),
+        py::arg("i"),
+        R"pbdoc(
 :sig=(self: Gabow, i: int) -> list[int]:
 
 Returns a list containing the strongly connected component with given index.
@@ -126,7 +127,7 @@ to construct the :any:`Gabow` instance.
 )pbdoc");
 
     thing.def("component_of",
-              &Gabow_::component_of,
+              py::overload_cast<node_type>(&Gabow_::component_of, py::const_),
               py::arg("n"),
               R"pbdoc(
 :sig=(self: Gabow, n: int) -> list[int]:
@@ -152,7 +153,7 @@ construct the :any:`Gabow` instance.
 )pbdoc");
 
     thing.def("components",
-              &Gabow_::components,
+              py::overload_cast<>(&Gabow_::components, py::const_),
               R"pbdoc(
 This function returns a list of lists containing all of the strongly connected
 components of the :any:`WordGraph` (returned by :any:`Gabow.word_graph`) used to
@@ -169,7 +170,7 @@ construct the :any:`Gabow` instance.
 )pbdoc");
 
     thing.def("has_components",
-              &Gabow_::has_components,
+              py::overload_cast<>(&Gabow_::has_components, py::const_),
               R"pbdoc(
 Check whether the strongly connected components have been found. This
 function returns ``True`` if the strongly connected components of a
@@ -182,7 +183,7 @@ function returns ``True`` if the strongly connected components of a
 )pbdoc");
 
     thing.def("id",
-              &Gabow_::id,
+              py::overload_cast<node_type>(&Gabow_::id, py::const_),
               py::arg("n"),
               R"pbdoc(
 :sig=(self: Gabow, n: int) -> int:
@@ -206,7 +207,7 @@ underlying graph of a :any:`Gabow` instance.
 )pbdoc");
 
     thing.def("init",
-              &Gabow_::init,
+              py::overload_cast<WordGraph<node_type> const&>(&Gabow_::init),
               py::arg("wg"),
               R"pbdoc(
 This function re-initializes a :any:`Gabow` object so that it is in the same
@@ -220,7 +221,7 @@ state as if it had just been constructed from *wg*.
 )pbdoc");
 
     thing.def("number_of_components",
-              &Gabow_::number_of_components,
+              py::overload_cast<>(&Gabow_::number_of_components, py::const_),
               R"pbdoc(
 This function returns the number of strongly connected components of the
 underlying :any:`WordGraph` (returned by :any:`Gabow.word_graph`).
@@ -236,7 +237,7 @@ underlying :any:`WordGraph` (returned by :any:`Gabow.word_graph`).
 )pbdoc");
 
     thing.def("reverse_spanning_forest",
-              &Gabow_::reverse_spanning_forest,
+              py::overload_cast<>(&Gabow_::reverse_spanning_forest, py::const_),
               py::return_value_policy::reference_internal,
               R"pbdoc(
 This function returns a :any:`Forest` comprised of spanning trees for
@@ -255,7 +256,7 @@ root.
 )pbdoc");
 
     thing.def("root_of",
-              &Gabow_::root_of,
+              py::overload_cast<node_type>(&Gabow_::root_of, py::const_),
               py::arg("n"),
               R"pbdoc(
 :sig=(self: Gabow, n: int) -> int:
@@ -307,7 +308,7 @@ components of the underlying word graph.
 )pbdoc");
 
     thing.def("spanning_forest",
-              &Gabow_::spanning_forest,
+              py::overload_cast<>(&Gabow_::spanning_forest, py::const_),
               py::return_value_policy::reference_internal,
               R"pbdoc(
 Returns a spanning forest of the strongly connected components. This
@@ -326,7 +327,7 @@ minimum node of that component, with edges oriented away from the root.
 )pbdoc");
 
     thing.def("word_graph",
-              &Gabow_::word_graph,
+              py::overload_cast<>(&Gabow_::word_graph, py::const_),
               py::return_value_policy::reference_internal,
               R"pbdoc(
 This function returns the underlying word graph.

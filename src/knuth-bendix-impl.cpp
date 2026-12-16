@@ -142,9 +142,11 @@ The valid values are:
       def_number_of_classes(thing, "KnuthBendix");
 
       // Not exposed in the doc
-      thing.def("internal_presentation",
-                &KnuthBendixImpl<Rewriter>::internal_presentation,
-                py::return_value_policy::reference_internal);
+      thing.def(
+          "internal_presentation",
+          py::overload_cast<>(&KnuthBendixImpl<Rewriter>::internal_presentation,
+                              py::const_),
+          py::return_value_policy::reference_internal);
 
       //////////////////////////////////////////////////////////////////////////
       // Setters and getters for optional parameters
@@ -382,9 +384,11 @@ two words in the system is measured.
       // Member functions for rules and rewriting
       //////////////////////////////////////////////////////////////////////////
 
-      thing.def("number_of_active_rules",
-                &KnuthBendixImpl<Rewriter>::number_of_active_rules,
-                R"pbdoc(
+      thing.def(
+          "number_of_active_rules",
+          py::overload_cast<>(
+              &KnuthBendixImpl<Rewriter>::number_of_active_rules, py::const_),
+          R"pbdoc(
 :sig=(self: KnuthBendix) -> int:
 
 Return the current number of active rules.
@@ -393,9 +397,11 @@ Return the current number of active rules.
 :rtype: int
 )pbdoc");
 
-      thing.def("number_of_inactive_rules",
-                &KnuthBendixImpl<Rewriter>::number_of_inactive_rules,
-                R"pbdoc(
+      thing.def(
+          "number_of_inactive_rules",
+          py::overload_cast<>(
+              &KnuthBendixImpl<Rewriter>::number_of_inactive_rules, py::const_),
+          R"pbdoc(
 :sig=(self: KnuthBendix) -> int:
 
 Return the current number of inactive rules.
@@ -405,7 +411,8 @@ Return the current number of inactive rules.
 )pbdoc");
 
       thing.def("total_rules",
-                &KnuthBendixImpl<Rewriter>::total_rules,
+                py::overload_cast<>(&KnuthBendixImpl<Rewriter>::total_rules,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: KnuthBendix) -> int:
 
@@ -425,7 +432,7 @@ to the re-initialisation of rules where possible.
       //////////////////////////////////////////////////////////////////////////
 
       thing.def("confluent",
-                &KnuthBendixImpl<Rewriter>::confluent,
+                py::overload_cast<>(&KnuthBendixImpl<Rewriter>::confluent),
                 R"pbdoc(
 :sig=(self: KnuthBendix) -> bool:
 
@@ -437,7 +444,8 @@ Check `confluence <https://w.wiki/9DA>`_ of the current rules.
 )pbdoc");
 
       thing.def("confluent_known",
-                &KnuthBendixImpl<Rewriter>::confluent_known,
+                py::overload_cast<>(&KnuthBendixImpl<Rewriter>::confluent_known,
+                                    py::const_),
                 R"pbdoc(
 :sig=(self: KnuthBendix) -> bool:
 

@@ -95,7 +95,7 @@ Copy a :any:`SchreierSims`.
 :rtype: SchreierSims
 )pbdoc");
       thing.def("add_base_point",
-                &SchreierSims_::add_base_point,
+                py::overload_cast<Point>(&SchreierSims_::add_base_point),
                 py::arg("pt"),
                 R"pbdoc(
 :sig=(self: SchreierSims, pt: int) -> SchreierSims:
@@ -117,10 +117,12 @@ Add a base point to the stabiliser chain.
 :complexity: Linear in the current number of base points.
 )pbdoc");
 
-      thing.def("add_generator",
-                &SchreierSims_::add_generator,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "add_generator",
+          py::overload_cast<typename SchreierSims_::const_element_reference>(
+              &SchreierSims_::add_generator),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: SchreierSims, x: Element) -> bool:
 
 Add a generator.
@@ -141,7 +143,8 @@ not already an element of the group represented by the Schreier-Sims object.
 :complexity: Constant.
 )pbdoc");
       thing.def("base",
-                &SchreierSims_::base,
+                py::overload_cast<typename SchreierSims_::index_type>(
+                    &SchreierSims_::base, py::const_),
                 py::arg("index"),
                 R"pbdoc(
 :sig=(self: SchreierSims, index: int) -> int:
@@ -162,7 +165,7 @@ This function gets the base point with a given index.
 
 )pbdoc");
       thing.def("base_size",
-                &SchreierSims_::base_size,
+                py::overload_cast<>(&SchreierSims_::base_size, py::const_),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> int:
 
@@ -173,10 +176,12 @@ Get the size of the current base.
 
 :complexity: Constant.
 )pbdoc");
-      thing.def("contains",
-                &SchreierSims_::contains,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "contains",
+          py::overload_cast<typename SchreierSims_::const_element_reference>(
+              &SchreierSims_::contains),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: SchreierSims, x: Element) -> bool:
 
 Test membership of an element.
@@ -188,10 +193,12 @@ Test membership of an element.
       instance, and ``False`` otherwise.
 :rtype: bool
 )pbdoc");
-      thing.def("currently_contains",
-                &SchreierSims_::currently_contains,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "currently_contains",
+          py::overload_cast<typename SchreierSims_::const_element_reference>(
+              &SchreierSims_::currently_contains, py::const_),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: SchreierSims, x: Element) -> bool:
 
 Test membership of an element without running.
@@ -206,7 +213,7 @@ This function tests the membership of an element without running the algorithm.
 :rtype: bool
 )pbdoc");
       thing.def("empty",
-                &SchreierSims_::empty,
+                py::overload_cast<>(&SchreierSims_::empty, py::const_),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> bool:
 
@@ -218,7 +225,7 @@ Check if any generators have been added so far.
 :complexity: Constant.
 )pbdoc");
       thing.def("finished",
-                &SchreierSims_::finished,
+                py::overload_cast<>(&SchreierSims_::finished, py::const_),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> bool:
 
@@ -230,7 +237,8 @@ Check if the stabiliser chain is fully enumerated.
 :complexity: Constant.
 )pbdoc");
       thing.def("generator",
-                &SchreierSims_::generator,
+                py::overload_cast<typename SchreierSims_::index_type>(
+                    &SchreierSims_::generator, py::const_),
                 py::return_value_policy::reference_internal,
                 py::arg("index"),
                 R"pbdoc(
@@ -251,7 +259,7 @@ This function returns the generator with a given index.
 :complexity: Constant.
 )pbdoc");
       thing.def("init",
-                &SchreierSims_::init,
+                py::overload_cast<>(&SchreierSims_::init),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> SchreierSims:
 
@@ -266,7 +274,8 @@ represents the trivial group, as if *self* had been newly constructed.
 :complexity: Constant.
 )pbdoc");
       thing.def("inverse_transversal_element",
-                &SchreierSims_::inverse_transversal_element,
+                py::overload_cast<typename SchreierSims_::index_type, Point>(
+                    &SchreierSims_::inverse_transversal_element, py::const_),
                 py::return_value_policy::reference_internal,
                 py::arg("depth"),
                 py::arg("pt"),
@@ -294,9 +303,10 @@ sends *pt* to the base point.
 
 :complexity: Constant.
 )pbdoc");
-      thing.def("number_of_generators",
-                &SchreierSims_::number_of_generators,
-                R"pbdoc(
+      thing.def(
+          "number_of_generators",
+          py::overload_cast<>(&SchreierSims_::number_of_generators, py::const_),
+          R"pbdoc(
 :sig=(self: SchreierSims) -> int:
 
 The number of generators.
@@ -309,7 +319,8 @@ This function returns the number of generators.
 :complexity: Constant.
 )pbdoc");
       thing.def("number_of_strong_generators",
-                &SchreierSims_::number_of_strong_generators,
+                py::overload_cast<typename SchreierSims_::index_type>(
+                    &SchreierSims_::number_of_strong_generators, py::const_),
                 py::arg("depth"),
                 R"pbdoc(
 :sig=(self: SchreierSims, depth: int) -> int:
@@ -330,7 +341,7 @@ a given depth.
 :complexity: Constant.
 )pbdoc");
       thing.def("one",
-                &SchreierSims_::one,
+                py::overload_cast<>(&SchreierSims_::one, py::const_),
                 py::return_value_policy::reference_internal,
                 R"pbdoc(
 :sig=(self: SchreierSims) -> Element:
@@ -343,7 +354,8 @@ permutations belonging to a :any:`SchreierSims` object.
 :rtype: Element
 )pbdoc");
       thing.def("orbit_lookup",
-                &SchreierSims_::orbit_lookup,
+                py::overload_cast<typename SchreierSims_::index_type, Point>(
+                    &SchreierSims_::orbit_lookup, py::const_),
                 py::arg("depth"),
                 py::arg("pt"),
                 R"pbdoc(
@@ -368,7 +380,7 @@ Check if a point is in the orbit of a base point.
 :complexity: Constant.
 )pbdoc");
       thing.def("run",
-                &SchreierSims_::run,
+                py::overload_cast<>(&SchreierSims_::run),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> None:
 Run the Schreier-Sims algorithm.
@@ -379,10 +391,12 @@ Run the Schreier-Sims algorithm.
       generators, :math:`|G|` is the size of the group and :math:`|T|` is the
       number of generators of the group.
 )pbdoc");
-      thing.def("sift",
-                &SchreierSims_::sift,
-                py::arg("x"),
-                R"pbdoc(
+      thing.def(
+          "sift",
+          py::overload_cast<typename SchreierSims_::const_element_reference>(
+              &SchreierSims_::sift, py::const_),
+          py::arg("x"),
+          R"pbdoc(
 :sig=(self: SchreierSims, x: Element) -> Element:
 Sift an element through the stabiliser chain.
 
@@ -396,7 +410,8 @@ Sift an element through the stabiliser chain.
       the generators.
 )pbdoc");
       thing.def("sift_inplace",
-                &SchreierSims_::sift_inplace,
+                py::overload_cast<typename SchreierSims_::element_reference>(
+                    &SchreierSims_::sift_inplace, py::const_),
                 py::arg("x"),
                 R"pbdoc(
 :sig=(self: SchreierSims, x: Element) -> None:
@@ -410,7 +425,7 @@ Sift an element through the stabiliser chain in-place.
       the generators.
 )pbdoc");
       thing.def("size",
-                &SchreierSims_::size,
+                py::overload_cast<>(&SchreierSims_::size),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> int:
 
@@ -420,7 +435,7 @@ Returns the size of the group represented by *self*.
 :rtype: int
 )pbdoc");
       thing.def("current_size",
-                &SchreierSims_::current_size,
+                py::overload_cast<>(&SchreierSims_::current_size, py::const_),
                 R"pbdoc(
 :sig=(self: SchreierSims) -> int:
 
@@ -431,7 +446,9 @@ algorithm.
 :rtype: int
 )pbdoc");
       thing.def("strong_generator",
-                &SchreierSims_::strong_generator,
+                py::overload_cast<typename SchreierSims_::index_type,
+                                  typename SchreierSims_::index_type>(
+                    &SchreierSims_::strong_generator, py::const_),
                 py::return_value_policy::reference_internal,
                 py::arg("depth"),
                 py::arg("index"),
@@ -458,7 +475,8 @@ This function returns the generator with a given depth and index.
 :complexity: Constant.
 )pbdoc");
       thing.def("transversal_element",
-                &SchreierSims_::transversal_element,
+                py::overload_cast<typename SchreierSims_::index_type, Point>(
+                    &SchreierSims_::transversal_element, py::const_),
                 py::return_value_policy::reference_internal,
                 py::arg("depth"),
                 py::arg("pt"),
