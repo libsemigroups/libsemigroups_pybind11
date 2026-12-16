@@ -1003,6 +1003,10 @@ def test_to_knuth_bendix_order_arguments():
     tc = ToddCoxeter(congruence_kind.twosided, sample_pres(str))
     kb = to(congruence_kind.twosided, tc, rtype=(KnuthBendix, "Trie", RevLenLexCmp()))
     assert kb.reduce("ab") == "ba"
+    # KnuthBendix also has presentation(), but this conversion requires ToddCoxeter.
+    with pytest.raises(TypeError, match="possible values of rtype for KnuthBendix") as exc:
+        to(congruence_kind.twosided, kb, rtype=(KnuthBendix, "Trie", RevLenLexCmp()))
+    assert isinstance(exc.value.__cause__, TypeError)
     for order in (RevLenLexCmp, WrCmp, [1, 2], (1, 2), None):
         with pytest.raises(TypeError, match="comparison object"):
             to(congruence_kind.twosided, tc, rtype=(KnuthBendix, "Set", order))
