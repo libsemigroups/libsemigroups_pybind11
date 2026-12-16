@@ -56,7 +56,8 @@ namespace libsemigroups {
   void init_inverse_present(py::module&);
   void init_kambites(py::module&);
   void init_kbe(py::module&);
-  void init_knuth_bendix(py::module&);
+  void init_knuth_bendix_1(py::module&);
+  void init_knuth_bendix_2(py::module&);
   void init_knuth_bendix_iterator(py::module&);
   void init_konieczny(py::module&);
   void init_matrix(py::module&);

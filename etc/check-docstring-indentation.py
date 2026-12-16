@@ -13,7 +13,7 @@ def all_cpp_files(start):
     def dive(path):
         for entry in listdir(path):
             candidate = os.path.join(path, entry)
-            if isfile(candidate) and splitext(entry)[1] == ".cpp":
+            if isfile(candidate) and splitext(entry)[1] in (".cpp", ".hpp"):
                 files.add(candidate)
             elif not isfile(candidate):
                 dive(candidate)
@@ -34,7 +34,7 @@ files = all_cpp_files(src_path)
 bad_doc = re.compile(r"(?:\s+:(param))|(?:\s+:(return))|(?:\s+:(r?type))")
 check_doc = True
 
-print("Checking docstring indentation in .cpp files . . .")
+print("Checking docstring indentation in .cpp and .hpp files . . .")
 for file in files:
     with open(file) as f:
         for line_no, line in enumerate(f):

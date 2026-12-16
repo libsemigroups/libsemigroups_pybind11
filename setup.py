@@ -23,18 +23,37 @@ from pybind11.setup_helpers import (
     Pybind11Extension,
     build_ext,
     has_flag,
-    naive_recompile,
     tmp_chdir,
 )
 from setuptools import setup
-
-ParallelCompile("NPY_NUM_BUILD_JOBS", needs_recompile=naive_recompile).install()
 
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
 from build_tools.packaging_helpers import (  # pylint: disable=wrong-import-position
     validate_libsemigroups,
 )
+
+# Setuptools checks the extension as a whole, while ParallelCompile checks
+# individual object files. Both need to know about the shared templates.
+_BINDING_HEADERS = {
+    "src/froidure-pin.cpp": "src/froidure-pin.hpp",
+    "src/froidure-pin-kbe-1.cpp": "src/froidure-pin.hpp",
+    "src/froidure-pin-kbe-2.cpp": "src/froidure-pin.hpp",
+    "src/knuth-bendix-1.cpp": "src/knuth-bendix.hpp",
+    "src/knuth-bendix-2.cpp": "src/knuth-bendix.hpp",
+}
+
+
+def needs_recompile(obj: str, src: str) -> bool:
+    """Rebuild if the source or its shared binding template has changed."""
+    modified = os.path.getmtime(obj)
+    header = _BINDING_HEADERS.get(src)
+    return os.path.getmtime(src) > modified or (
+        header is not None and os.path.getmtime(header) > modified
+    )
+
+
+ParallelCompile("NPY_NUM_BUILD_JOBS", needs_recompile=needs_recompile).install()
 
 validate_libsemigroups()
 
@@ -127,6 +146,7 @@ ext_modules = [
     Pybind11Extension(
         "_libsemigroups_pybind11",
         glob.glob("src/*.cpp"),
+        depends=sorted(set(_BINDING_HEADERS.values())),
         include_dirs=include_dirs,
         library_dirs=libsemigroups_info["library_dirs"],
         language="c++",
