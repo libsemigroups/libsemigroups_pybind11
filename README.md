@@ -21,10 +21,9 @@ presented, semigroups and monoids. The main algorithms implemented in
   and the algorithm from
   [An explicit algorithm for normal forms in small overlap monoids][];
 - the [Knuth-Bendix algorithm][] for finitely presented semigroups and monoids;
-  a version of Sims' low index subgroup algorithm for computing congruences of a
+- a version of Sims' low index subgroup algorithm for computing congruences of a
   semigroup or monoid from
-  [Computing finite index congruences of finitely presented semigroups and monoids][]
-  in the classes;
+  [Computing finite index congruences of finitely presented semigroups and monoids][];
 - a generalized version of the algorithms described in
   [Green's equivalences in finite semigroups of binary relations][] by
   Konieczny, and
