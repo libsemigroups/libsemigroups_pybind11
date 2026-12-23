@@ -134,7 +134,41 @@ nested class :any:`KnuthBendix.options`.
         py::arg("order") = LenLexCmp<Default, true>(),
         R"pbdoc(
 :sig=(self: KnuthBendix, knd: congruence_kind, p: Presentation, *, rewriting_system: str = 'Trie', order = LenLexCmp()) -> None:
-:only-document-once:
+
+Construct a :any:`KnuthBendix` object for a congruence of kind *knd* on the semigroup
+or monoid defined by *p*.
+
+Each rule rewrites the larger word to the smaller word according to the
+:ref:`reduction order <knuth-bendix-reduction-orders>` specified by *order*.
+
+:param knd: either ``congruence_kind.onesided`` or ``congruence_kind.twosided``.
+:type knd: congruence_kind
+:param p: the presentation.
+:type p: Presentation
+
+:Keyword Arguments:
+    * **rewriting_system** (*str*) -- use a trie (``"Trie"``, the default)
+      or a set (``"Set"``) to store the rules.
+    * **order** -- a comparison object without an explicit alphabet.
+      The default is len-lex order (:any:`LenLexCmp`). The alphabet comes
+      from *p*.
+
+:raises TypeError: if *order* is not a comparison object or has an explicit
+    alphabet.
+:raises KeyError: if *rewriting_system* is neither ``"Trie"`` nor ``"Set"``.
+:raises LibsemigroupsError: if *p* is invalid or its alphabet is too large.
+
+.. doctest::
+
+    >>> from libsemigroups_pybind11 import (
+    ...     KnuthBendix, Presentation, RevLenLexCmp, congruence_kind, presentation)
+    >>> p = Presentation("ab")
+    >>> presentation.add_rule(p, "ab", "ba")
+    >>> kind = congruence_kind.twosided
+    >>> KnuthBendix(kind, p).reduce("ab")
+    'ab'
+    >>> KnuthBendix(kind, p, order=RevLenLexCmp()).reduce("ab")
+    'ba'
 )pbdoc");
 
     thing.def(
