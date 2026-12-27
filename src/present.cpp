@@ -2750,11 +2750,22 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
       * :any:`Presentation.throw_if_bad_alphabet_or_rules`
       * :any:`presentation.throw_if_bad_inverses`
 )pbdoc");
+
       m.def("presentation_normalize_alphabet",
             py::overload_cast<InversePresentation_&>(
                 &presentation::normalize_alphabet<Word>),
             py::arg("p"),
             py::prepend());
+
+      m.def(
+          "presentation_change_alphabet",
+          [](InversePresentation_& p, Word const& new_alphabet) {
+            presentation::change_alphabet(p, new_alphabet);
+          },
+          py::arg("p"),
+          py::arg("new_alphabet"),
+          py::prepend());
+
     }  // bind_inverse_present
   }    // namespace
 
