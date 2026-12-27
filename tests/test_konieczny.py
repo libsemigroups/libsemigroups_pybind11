@@ -456,17 +456,76 @@ def test_froidure_pin_max_plus_trunc():
     assert not K.D_class_of_element(K.generator(0)).is_regular_D_class()
 
 
+@pytest.mark.quick
+@pytest.mark.parametrize(
+    "generator",
+    [
+        Transf([1, 0]),
+        PPerm([0, 1], [1, 0], 2),
+        BMat8(),
+        BMat([[1, 0], [1, 1]]),
+        Matrix(MatrixKind.MaxPlusTrunc, 11, [[1, 0], [0, 1]]),
+    ]
+    + ([hpcombi.Transf16([1, 0])] if LIBSEMIGROUPS_HPCOMBI_ENABLED else []),
+)
+def test_konieczny_regular_d_class(generator):
+    k = Konieczny([generator])
+    assert not list(k.current_regular_D_classes())
+    assert not k.started()
+
+    it = k.regular_D_classes()
+    assert k.finished()
+    (d,) = it
+    assert isinstance(d, Konieczny.RegularDClass)
+    assert isinstance(d, Konieczny.DClass)
+    assert d.is_regular_D_class()
+    assert d.number_of_idempotents() == 1
+    assert d.rep() in d
+    assert d.contains(d.rep())
+    assert isinstance(k.D_class_of_element(d.rep()), Konieczny.RegularDClass)
+
+    (current,) = k.current_regular_D_classes()
+    assert isinstance(current, Konieczny.RegularDClass)
+    assert current.rep() == d.rep()
+
+
+@pytest.mark.quick
+def test_konieczny_regular_d_class_filter():
+    x = Transf([1, 2, 2])
+    k = Konieczny([x])
+    (d,) = k.regular_D_classes()
+    assert d.rep() == Transf([2, 2, 2])
+    assert x not in d
+    assert k.number_of_D_classes() == 2
+    for other in k.D_classes():
+        assert isinstance(other, Konieczny.DClass)
+        assert isinstance(other, Konieczny.RegularDClass) == other.is_regular_D_class()
+
+
+@pytest.mark.quick
+def test_konieczny_regular_d_class_constructor():
+    with pytest.raises(TypeError):
+        Konieczny.RegularDClass(Transf([1, 0]))
+
+
+@pytest.mark.quick
+def test_konieczny_regular_d_class_return_policy():
+    d = next(Konieczny([Transf([1, 0])]).regular_D_classes())
+    assert d.size() == 2
+    assert d.rep() in d
+
+
 @pytest.mark.parametrize(
     "func",
     [
         Konieczny.D_classes,
         Konieczny.current_D_classes,
-        # TODO uncomment Konieczny.current_regular_D_classes,
+        Konieczny.regular_D_classes,
+        Konieczny.current_regular_D_classes,
     ],
     ids=lambda fn: fn.__name__,
 )
 def test_konieczy_iterator_return_policy(func):
-
     k = Konieczny([Transf([1, 0, 2, 3, 4]), Transf([1, 2, 3, 4, 0]), Transf([0, 0, 2, 3, 4])])
     k.run()
 
@@ -482,7 +541,6 @@ def test_konieczy_iterator_return_policy(func):
 
 
 def test_konieczy_generators_return_policy():
-
     k = Konieczny([Transf([1, 0, 2, 3, 4]), Transf([1, 2, 3, 4, 0]), Transf([0, 0, 2, 3, 4])])
     it = k.generators()
     k = 1  # essential to ensure that "it" outlives "k"

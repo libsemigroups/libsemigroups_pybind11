@@ -19,22 +19,13 @@ from _libsemigroups_pybind11 import (
     BMat8 as _BMat8,
     KoniecznyBMat as _KoniecznyBMat,
     KoniecznyBMat8 as _KoniecznyBMat8,
-    KoniecznyBMat8DClass as _KoniecznyBMat8DClass,
-    KoniecznyBMatDClass as _KoniecznyBMatDClass,
     KoniecznyMaxPlusTruncMat as _KoniecznyMaxPlusTruncMat,
-    KoniecznyMaxPlusTruncMatDClass as _KoniecznyMaxPlusTruncMatDClass,
     KoniecznyPPerm1 as _KoniecznyPPerm1,
-    KoniecznyPPerm1DClass as _KoniecznyPPerm1DClass,
     KoniecznyPPerm2 as _KoniecznyPPerm2,
-    KoniecznyPPerm2DClass as _KoniecznyPPerm2DClass,
     KoniecznyPPerm4 as _KoniecznyPPerm4,
-    KoniecznyPPerm4DClass as _KoniecznyPPerm4DClass,
     KoniecznyTransf1 as _KoniecznyTransf1,
-    KoniecznyTransf1DClass as _KoniecznyTransf1DClass,
     KoniecznyTransf2 as _KoniecznyTransf2,
-    KoniecznyTransf2DClass as _KoniecznyTransf2DClass,
     KoniecznyTransf4 as _KoniecznyTransf4,
-    KoniecznyTransf4DClass as _KoniecznyTransf4DClass,
     MaxPlusTruncMat as _MaxPlusTruncMat,
     PPerm1 as _PPerm1,
     PPerm2 as _PPerm2,
@@ -58,11 +49,8 @@ if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
     # pylint: disable=no-name-in-module
     from _libsemigroups_pybind11 import (
         KoniecznyHPCombiPPerm16 as _KoniecznyHPCombiPPerm16,
-        KoniecznyHPCombiPPerm16DClass as _KoniecznyHPCombiPPerm16DClass,
         KoniecznyHPCombiPTransf16 as _KoniecznyHPCombiPTransf16,
-        KoniecznyHPCombiPTransf16DClass as _KoniecznyHPCombiPTransf16DClass,
         KoniecznyHPCombiTransf16 as _KoniecznyHPCombiTransf16,
-        KoniecznyHPCombiTransf16DClass as _KoniecznyHPCombiTransf16DClass,
         hpcombi_PPerm16 as _HPCombiPPerm16,
         hpcombi_PTransf16 as _HPCombiPTransf16,
         hpcombi_Transf16 as _HPCombiTransf16,
@@ -112,48 +100,25 @@ class Konieczny(_CxxWrapper):
     ########################################################################
 
     class DClass(_CxxWrapper):
-        __doc__ = _KoniecznyBMat8DClass.__doc__
+        __doc__ = _KoniecznyBMat8.DClass.__doc__
 
         Element = _TypeVar("Element")
-
-        _py_template_params_to_cxx_type = (
-            {
-                (_BMat,): _KoniecznyBMatDClass,
-                (_BMat8,): _KoniecznyBMat8DClass,
-                (_MaxPlusTruncMat,): _KoniecznyMaxPlusTruncMatDClass,
-                (_PPerm1,): _KoniecznyPPerm1DClass,
-                (_PPerm2,): _KoniecznyPPerm2DClass,
-                (_PPerm4,): _KoniecznyPPerm4DClass,
-                (_Transf1,): _KoniecznyTransf1DClass,
-                (_Transf2,): _KoniecznyTransf2DClass,
-                (_Transf4,): _KoniecznyTransf4DClass,
-            }
-            | {
-                (_HPCombiPPerm16,): _KoniecznyHPCombiPPerm16DClass,
-                (_HPCombiPTransf16,): _KoniecznyHPCombiPTransf16DClass,
-                (_HPCombiTransf16,): _KoniecznyHPCombiTransf16DClass,
-            }
-            if _LIBSEMIGROUPS_HPCOMBI_ENABLED
-            else {}
-        )
-
-        _cxx_type_to_py_template_params = dict(
-            zip(
-                _py_template_params_to_cxx_type.values(),
-                _py_template_params_to_cxx_type.keys(),
-                strict=True,
-            )
-        )
-
-        _all_wrapped_cxx_types = {*_py_template_params_to_cxx_type.values()}
 
         def __contains__(self: _Self, x: Element) -> bool:
             return _to_cxx(self).contains(_to_cxx(x))
 
-        @_copydoc(_KoniecznyBMat8DClass.__init__)
+        @_copydoc(_KoniecznyBMat8.DClass.__init__)
         def __init__(self: _Self, *args) -> None:
             super().__init__(*args)
             assert _to_cxx(self) is not None
+
+    class RegularDClass(DClass):
+        __doc__ = _KoniecznyBMat8.RegularDClass.__doc__
+
+        def __init__(self: _Self, obj) -> None:
+            if type(obj) not in self._all_wrapped_cxx_types:
+                raise TypeError("obtain a RegularDClass from a Konieczny object")
+            super().__init__(obj)
 
     ########################################################################
     # Konieczny special methods
@@ -200,22 +165,46 @@ class Konieczny(_CxxWrapper):
         # pylint: disable=missing-function-docstring,invalid-name
         return (_to_py(x) for x in _to_cxx(self).D_classes())
 
+    @_copydoc(_KoniecznyBMat.current_regular_D_classes)
+    def current_regular_D_classes(self: _Self) -> _Iterator[RegularDClass]:
+        # pylint: disable=missing-function-docstring,invalid-name
+        return (_to_py(x) for x in _to_cxx(self).current_regular_D_classes())
+
+    @_copydoc(_KoniecznyBMat.regular_D_classes)
+    def regular_D_classes(self: _Self) -> _Iterator[RegularDClass]:
+        # pylint: disable=missing-function-docstring,invalid-name
+        return (_to_py(x) for x in _to_cxx(self).regular_D_classes())
+
 
 ########################################################################
 # Copy mem fns from sample C++ type and register types
 ########################################################################
 
 _copy_cxx_mem_fns(_KoniecznyBMat8, Konieczny)
-_copy_cxx_mem_fns(_KoniecznyBMat8DClass, Konieczny.DClass)
+_copy_cxx_mem_fns(_KoniecznyBMat8.DClass, Konieczny.DClass)
 
 for _type in (
     Konieczny._py_template_params_to_cxx_type.values()  # pylint: disable=protected-access
 ):
     _register_cxx_wrapped_type(_type, Konieczny)
 
-for _type in (
-    Konieczny.DClass._py_template_params_to_cxx_type.values()  # pylint: disable=protected-access
-):
-    _register_cxx_wrapped_type(_type, Konieczny.DClass)
+
+def _register_d_class(cls):
+    # Both nested classes have the same element specializations as Konieczny.
+    # pylint: disable=protected-access
+    cls._py_template_params_to_cxx_type = {
+        params: getattr(cxx_type, cls.__name__)
+        for params, cxx_type in Konieczny._py_template_params_to_cxx_type.items()
+    }
+    cls._cxx_type_to_py_template_params = {
+        cxx_type: params for params, cxx_type in cls._py_template_params_to_cxx_type.items()
+    }
+    cls._all_wrapped_cxx_types = set(cls._cxx_type_to_py_template_params)
+    for cxx_type in cls._all_wrapped_cxx_types:
+        _register_cxx_wrapped_type(cxx_type, cls)
+
+
+_register_d_class(Konieczny.DClass)
+_register_d_class(Konieczny.RegularDClass)
 
 __all__ = ["Konieczny"]
