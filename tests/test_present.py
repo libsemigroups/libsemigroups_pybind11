@@ -1981,3 +1981,15 @@ def test_to_ace_string():
 def test_to_gap_string():
     check_to_gap_string(to_word)
     check_to_gap_string(to_string)
+
+
+def test_change_alphabet_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    presentation.change_alphabet(p, "xy")
+    assert p.inverses() == "yx"
+
+    p = InversePresentation([0, 1])
+    p.inverses([1, 0])
+    presentation.change_alphabet(p, [2, 3])
+    assert p.inverses() == [3, 2]  # Returns [1, 0].
