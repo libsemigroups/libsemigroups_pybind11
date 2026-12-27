@@ -1657,3 +1657,11 @@ def test_stephen_return_policy():
     assert S.init(p) is S
     assert S.set_word("ab") is S
     assert S.word_graph() is S.word_graph()
+
+
+@pytest.mark.quick
+def test_stephen_copy_return_type():
+    s = Stephen(Presentation("ab"))
+    assert isinstance(s.copy(), Stephen)
+    s = Stephen(Presentation([0, 1]))
+    assert isinstance(s.copy(), Stephen)
