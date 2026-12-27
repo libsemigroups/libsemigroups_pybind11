@@ -2025,3 +2025,11 @@ def test_greedy_reduce_length_inverse_presentation():
     p.rules = ["a" * 20, "b" * 20]
     presentation.greedy_reduce_length(p)
     assert p.inverses() == "badcfe"
+
+
+def test_greedy_reduce_length_and_number_of_gens_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    p.rules = ["a" * 20, "b" * 20]
+    presentation.greedy_reduce_length_and_number_of_gens(p)
+    assert p.inverses() == "badcfe"
