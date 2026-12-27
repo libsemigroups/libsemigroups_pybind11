@@ -101,6 +101,8 @@ _copy_cxx_mem_fns(_SchreierSimsPerm1, SchreierSims)
 
 _register_cxx_wrapped_type(_SchreierSimsPerm1, SchreierSims)
 _register_cxx_wrapped_type(_SchreierSimsPerm2, SchreierSims)
+if _LIBSEMIGROUPS_HPCOMBI_ENABLED:
+    _register_cxx_wrapped_type(_SchreierSimsHPCombiPerm16, SchreierSims)
 
 ########################################################################
 # Helpers -- from schreier-sims.cpp
