@@ -1992,7 +1992,7 @@ def test_change_alphabet_inverse_presentation():
     p = InversePresentation([0, 1])
     p.inverses([1, 0])
     presentation.change_alphabet(p, [2, 3])
-    assert p.inverses() == [3, 2]  # Returns [1, 0].
+    assert p.inverses() == [3, 2]
 
 
 def test_make_semigroup_inverse_presentation():
@@ -2000,14 +2000,14 @@ def test_make_semigroup_inverse_presentation():
     p.inverses("ba")
     p.contains_empty_word(True)
     presentation.make_semigroup(p)
-    assert p.inverses() == "bac"  # Returns "ba".
+    assert p.inverses() == "bac"
 
 
 def test_replace_word_with_new_generator_inverse_presentation():
     p = InversePresentation("ab")
     p.inverses("ba")
     pair = presentation.replace_word_with_new_generator(p, "aa")
-    assert pair == ("c", "d")  # Returns only "c".
+    assert pair == ("c", "d")
     assert p.inverses() == "badc"
 
 
@@ -2016,4 +2016,12 @@ def test_helpers_remove_redundant_generators_inverse_presentation():
     p.inverses("ba")
     p.rules = ["a", "bb"]
     presentation.remove_redundant_generators(p)
-    assert (p.alphabet(), p.inverses()) == ("", "")  # Returns ("b", "ba").
+    assert (p.alphabet(), p.inverses()) == ("", "")
+
+
+def test_greedy_reduce_length_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    p.rules = ["a" * 20, "b" * 20]
+    presentation.greedy_reduce_length(p)
+    assert p.inverses() == "badcfe"
