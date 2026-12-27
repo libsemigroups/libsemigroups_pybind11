@@ -181,7 +181,7 @@ Each rule rewrites the larger word to the smaller word according to the
         },
         py::arg("knd"),
         py::arg("p"),
-        py::arg("order") = LenLexCmp<Default, true>(),
+        py::arg("order") = Order(),
         py::return_value_policy::reference_internal,
         R"pbdoc(
 :sig=(self: KnuthBendix, knd: congruence_kind, p: Presentation, order) -> KnuthBendix:
