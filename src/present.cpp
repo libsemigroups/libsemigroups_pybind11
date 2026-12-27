@@ -2751,6 +2751,9 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
       * :any:`presentation.throw_if_bad_inverses`
 )pbdoc");
 
+      // NOTE: we add py::prepend() so that the overloads below occur before the
+      // overloads above, and hence are selected.
+
       m.def("presentation_normalize_alphabet",
             py::overload_cast<InversePresentation_&>(
                 &presentation::normalize_alphabet<Word>),
@@ -2773,6 +2776,7 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
           },
           py::arg("p"),
           py::prepend());
+
       m.def(
           "presentation_replace_word_with_new_generator",
           [](InversePresentation_& p, Word const& w) {
@@ -2781,6 +2785,12 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
           py::arg("p"),
           py::arg("w"),
           py::prepend());
+
+      m.def("presentation_remove_redundant_generators",
+            py::overload_cast<InversePresentation_&>(
+                &presentation::remove_redundant_generators<Word>),
+            py::arg("p"),
+            py::prepend());
 
     }  // bind_inverse_present
   }    // namespace

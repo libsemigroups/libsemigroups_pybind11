@@ -2009,3 +2009,11 @@ def test_replace_word_with_new_generator_inverse_presentation():
     pair = presentation.replace_word_with_new_generator(p, "aa")
     assert pair == ("c", "d")  # Returns only "c".
     assert p.inverses() == "badc"
+
+
+def test_helpers_remove_redundant_generators_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    p.rules = ["a", "bb"]
+    presentation.remove_redundant_generators(p)
+    assert (p.alphabet(), p.inverses()) == ("", "")  # Returns ("b", "ba").
