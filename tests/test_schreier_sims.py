@@ -16,8 +16,16 @@ from copy import copy
 
 import pytest
 
-from libsemigroups_pybind11 import LibsemigroupsError, Perm, SchreierSims
+from libsemigroups_pybind11 import (
+    LIBSEMIGROUPS_HPCOMBI_ENABLED,
+    LibsemigroupsError,
+    Perm,
+    SchreierSims,
+)
 from libsemigroups_pybind11.schreier_sims import intersection
+
+if LIBSEMIGROUPS_HPCOMBI_ENABLED:
+    from libsemigroups_pybind11 import hpcombi
 
 
 def check_constructors(gens):
@@ -521,3 +529,10 @@ def test_SchreierSims_return_policy():
     assert gens[0] == S.one()
 
     assert S.init() is S
+
+
+if LIBSEMIGROUPS_HPCOMBI_ENABLED:
+
+    def test_SchreierSims_type_registration():
+        group = SchreierSims(hpcombi.Perm16())
+        assert isinstance(group.copy(), SchreierSims)
