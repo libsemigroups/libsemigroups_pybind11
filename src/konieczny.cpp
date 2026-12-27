@@ -67,7 +67,7 @@ Currently :any:`Konieczny` supports the following element types:
 * :any:`PPerm`
 * max-plus truncated matrices (:any:`MatrixKind.MaxPlusTrunc`)
 
-.. seealso:: :any:`Konieczny.DClass` and :any:`Runner`.
+.. seealso:: :any:`Konieczny.DClass`, :any:`Konieczny.RegularDClass` and :any:`Runner`.
 
 .. |name| replace:: :any:`Konieczny`
 
@@ -255,16 +255,37 @@ invalidated by any call to a non-const member function of the
                                      self.cend_current_regular_D_classes());
           },
           R"pbdoc(
-:sig=(self: Konieczny) -> collections.abc.Iterator[Konieczny.DClass]:
+:sig=(self: Konieczny) -> collections.abc.Iterator[Konieczny.RegularDClass]:
 
-Returns an iterator yielding the so-far enumerated regular
-:math:`\mathscr{D}`-classes of a :any:`Konieczny` object. This function
-does not trigger any enumeration; the iterator returned may be invalidated by
-any call to a non-const member function of the :any:`Konieczny` class.
+Return the regular :math:`\mathscr{D}`-classes found so far.
 
-:returns:
-   An iterator yielding regular :math:`\mathscr{D}`-classes.
-:rtype: collections.abc.Iterator[Konieczny.DClass]
+This method does not start or resume enumeration. Changing *self* can
+invalidate the iterator.
+
+:returns: An iterator over the regular classes in enumeration order.
+:rtype: collections.abc.Iterator[Konieczny.RegularDClass]
+
+.. seealso:: :any:`Konieczny.regular_D_classes`.
+)pbdoc",
+          py::keep_alive<0, 1>());
+
+      thing.def(
+          "regular_D_classes",
+          [](Konieczny_& self) {
+            return py::make_iterator(self.cbegin_regular_D_classes(),
+                                     self.cend_regular_D_classes());
+          },
+          R"pbdoc(
+:sig=(self: Konieczny) -> collections.abc.Iterator[Konieczny.RegularDClass]:
+
+Return all regular :math:`\mathscr{D}`-classes.
+
+This method completes the enumeration before it returns the iterator.
+
+:returns: An iterator over the regular classes in enumeration order.
+:rtype: collections.abc.Iterator[Konieczny.RegularDClass]
+
+.. seealso:: :any:`Konieczny.current_regular_D_classes`.
 )pbdoc",
           py::keep_alive<0, 1>());
 
@@ -782,6 +803,37 @@ not already known.
    :math:`\mathscr{D}`-class.
 :rtype:
    int
+)pbdoc");
+
+      // The nested class name is private, but the public iterator exposes it.
+      using RegularDClass =
+          typename Konieczny_::const_regular_d_class_iterator::value_type;
+      thing.attr("DClass") = thing2;
+      thing.attr("RegularDClass")
+          = py::class_<RegularDClass, typename Konieczny_::DClass>(
+              m,
+              (actual_name + "RegularDClass").c_str(),
+              R"pbdoc(
+A regular :math:`\mathscr{D}`-class of a semigroup.
+
+A regular :math:`\mathscr{D}`-class contains at least one idempotent.
+This class inherits the methods of :any:`Konieczny.DClass`. Use
+:any:`Konieczny.regular_D_classes` or
+:any:`Konieczny.current_regular_D_classes` to obtain instances.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import Konieczny, Transf
+   >>> k = Konieczny([Transf([1, 0])])
+   >>> list(k.current_regular_D_classes())
+   []
+   >>> d = next(k.regular_D_classes())
+   >>> isinstance(d, Konieczny.RegularDClass)
+   True
+   >>> d.size(), d.number_of_idempotents()
+   (2, 1)
+   >>> d.rep() in d
+   True
 )pbdoc");
     }  // bind_konieczny
   }    // namespace

@@ -7,10 +7,16 @@
 
 .. currentmodule:: libsemigroups_pybind11
 
-The Konieczny.DClass class
-==========================
+Konieczny D-classes
+===================
 
-This page contains documentation for the nested class :any:`Konieczny.DClass`.
+Use :any:`Konieczny.D_classes` to iterate over all :math:`\mathscr{D}`-classes
+or :any:`Konieczny.regular_D_classes` to iterate over only the regular classes.
+
+.. warning::
+
+    Calling :any:`Konieczny.init` deletes the classes that the object has found.
+    Do not use those classes or their iterators after this call.
 
 Contents
 --------
@@ -27,6 +33,7 @@ Contents
     Konieczny.DClass.rep
     Konieczny.DClass.size
     Konieczny.DClass.size_H_class
+    ~Konieczny.RegularDClass
 
 Full API
 --------
@@ -34,3 +41,6 @@ Full API
 .. autoclass:: libsemigroups_pybind11::Konieczny.DClass
     :members:
     :exclude-members: name
+
+.. autoclass:: libsemigroups_pybind11::Konieczny.RegularDClass
+    :show-inheritance:
