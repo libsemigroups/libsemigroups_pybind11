@@ -204,7 +204,9 @@ invalidated by any call to a non-const member function of the
 
 :rtype:
    collections.abc.Iterator[Konieczny.DClass]
-)pbdoc");
+)pbdoc",
+          py::keep_alive<0, 1>());
+
       thing.def(
           "D_classes",
           [](Konieczny_& self) {
@@ -223,7 +225,9 @@ Returns an iterator yielding the :math:`\mathscr{D}`-classes of a
 
 :rtype:
    collections.abc.Iterator[Konieczny.DClass]
-)pbdoc");
+)pbdoc",
+          py::keep_alive<0, 1>());
+
       thing.def(
           "generators",
           [](Konieczny_ const& self) {
@@ -241,7 +245,9 @@ invalidated by any call to a non-const member function of the
 :returns:
    An iterator yielding the generators.
 :rtype: collections.abc.Iterator[Konieczny.DClass]
-)pbdoc");
+)pbdoc",
+          py::keep_alive<0, 1>());
+
       thing.def(
           "current_regular_D_classes",
           [](Konieczny_ const& self) {
@@ -259,7 +265,9 @@ any call to a non-const member function of the :any:`Konieczny` class.
 :returns:
    An iterator yielding regular :math:`\mathscr{D}`-classes.
 :rtype: collections.abc.Iterator[Konieczny.DClass]
-)pbdoc");
+)pbdoc",
+          py::keep_alive<0, 1>());
+
       thing.def("contains",
                 py::overload_cast<typename Konieczny_::const_reference>(
                     &Konieczny_::contains),
