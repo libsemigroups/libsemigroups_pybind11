@@ -6,7 +6,6 @@
 
 """This module contains some tests for the Konieczny class."""
 
-
 # pylint: disable=missing-function-docstring, invalid-name
 
 from datetime import timedelta
@@ -455,3 +454,41 @@ def test_froidure_pin_max_plus_trunc():
     assert K.D_class_of_element(K.generator(0)).size() == 1
     assert K.D_class_of_element(K.generator(0)).number_of_idempotents() == 0
     assert not K.D_class_of_element(K.generator(0)).is_regular_D_class()
+
+
+@pytest.mark.parametrize(
+    "func",
+    [
+        Konieczny.D_classes,
+        Konieczny.current_D_classes,
+        # TODO uncomment Konieczny.current_regular_D_classes,
+    ],
+    ids=lambda fn: fn.__name__,
+)
+def test_konieczy_iterator_return_policy(func):
+
+    k = Konieczny([Transf([1, 0, 2, 3, 4]), Transf([1, 2, 3, 4, 0]), Transf([0, 0, 2, 3, 4])])
+    k.run()
+
+    it = func(k)
+
+    k = 1  # essential to ensure that "it" outlives "k"
+
+    for _ in range(5):
+        next(it)
+
+    with pytest.raises(StopIteration):
+        next(it)
+
+
+def test_konieczy_generators_return_policy():
+
+    k = Konieczny([Transf([1, 0, 2, 3, 4]), Transf([1, 2, 3, 4, 0]), Transf([0, 0, 2, 3, 4])])
+    it = k.generators()
+    k = 1  # essential to ensure that "it" outlives "k"
+
+    for _ in range(3):
+        next(it)
+
+    with pytest.raises(StopIteration):
+        next(it)
