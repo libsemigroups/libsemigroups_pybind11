@@ -2773,6 +2773,14 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
           },
           py::arg("p"),
           py::prepend());
+      m.def(
+          "presentation_replace_word_with_new_generator",
+          [](InversePresentation_& p, Word const& w) {
+            return presentation::replace_word_with_new_generator(p, w);
+          },
+          py::arg("p"),
+          py::arg("w"),
+          py::prepend());
 
     }  // bind_inverse_present
   }    // namespace
