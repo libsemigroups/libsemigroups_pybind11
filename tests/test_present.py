@@ -2002,3 +2002,10 @@ def test_make_semigroup_inverse_presentation():
     presentation.make_semigroup(p)
     assert p.inverses() == "bac"  # Returns "ba".
 
+
+def test_replace_word_with_new_generator_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    pair = presentation.replace_word_with_new_generator(p, "aa")
+    assert pair == ("c", "d")  # Returns only "c".
+    assert p.inverses() == "badc"
