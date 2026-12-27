@@ -32,6 +32,7 @@ from _libsemigroups_pybind11 import (
 from .detail.cxx_wrapper import (
     CxxWrapper as _CxxWrapper,
     copy_cxx_mem_fns as _copy_cxx_mem_fns,
+    register_cxx_wrapped_type as _register_cxx_wrapped_type,
     to_cxx as _to_cxx,
     wrap_cxx_free_fn as _wrap_cxx_free_fn,
 )
@@ -128,15 +129,17 @@ class Matrix(_CxxWrapper):
 
     # TODO(1) could update to use kwargs for threshold and period
     @_copydoc(_BMat.__init__, _MaxPlusTruncMat.__init__, _NTPMat.__init__)
-    def __init__(self: _Self, kind: MatrixKind, *args) -> None:
+    def __init__(self: _Self, *args) -> None:
         super().__init__(*args, required_kwargs=())
         if _to_cxx(self) is not None:
             return
-        # TODO(1) arg checks?
+        if len(args) == 0:
+            raise TypeError("expected at least 1 argument, got 0")
+        kind = args[0]
         if not isinstance(kind, MatrixKind):
             raise TypeError("the 1st argument must be a MatrixKind")
         self.py_template_params = (kind,)
-        self.init_cxx_obj(*args)
+        self.init_cxx_obj(*args[1:])
 
     def __getitem__(self: _Self, *args) -> int | _Self | _PositiveInfinity | _NegativeInfinity:
         return _to_cxx(self).__getitem__(*args)
@@ -145,16 +148,25 @@ class Matrix(_CxxWrapper):
         return _to_cxx(self).__setitem__(*args)
 
     def __imul__(self: _Self, that: _Self | int | _PositiveInfinity | _NegativeInfinity) -> _Self:
-        return _to_cxx(self).__imul__(that)
+        if _to_cxx(self).__imul__(_to_cxx(that)) is NotImplemented:
+            return NotImplemented
+        return self
 
     def __mul__(self: _Self, that: _Self | int | _PositiveInfinity | _NegativeInfinity) -> _Self:
-        return _to_cxx(self).__mul__(that)
+        return Matrix(_to_cxx(self).__mul__(that))
+
+    def __rmul__(self: _Self, that: int) -> _Self:
+        return Matrix(that * _to_cxx(self))
 
     def __iadd__(self: _Self, that: _Self | int | _PositiveInfinity | _NegativeInfinity) -> _Self:
-        return _to_cxx(self).__iadd__(that)
+        _to_cxx(self).__iadd__(that)
+        return self
 
     def __add__(self: _Self, that: _Self | int | _PositiveInfinity | _NegativeInfinity) -> _Self:
-        return _to_cxx(self).__add__(that)
+        return Matrix(_to_cxx(self).__add__(that))
+
+    def __radd__(self: _Self, that: int) -> _Self:
+        return Matrix(that + _to_cxx(self))
 
     def __gt__(self: _Self, that: _Self | int) -> bool:
         return _to_cxx(self).__gt__(that)
@@ -178,10 +190,16 @@ class Matrix(_CxxWrapper):
         return _to_cxx(self).__len__()
 
     def __pow__(self: _Self, e: int) -> _Self:
-        return _to_cxx(self).__pow__(e)
+        return Matrix(_to_cxx(self).__pow__(e))
 
     def __hash__(self: _Self) -> int:
         return _to_cxx(self).__hash__()
+
+    # The following is required so that the type of the inner objects
+    # (rows) are correct
+    @_copydoc(_BMat.rows)
+    def rows(self: _Self) -> list[_Self]:  # pylint: disable=missing-function-docstring
+        return [Matrix(x) for x in _to_cxx(self).rows()]
 
 
 # The following fools sphinx into thinking that MatrixKind + Matrix are not
@@ -192,6 +210,14 @@ MatrixKind.__module__ = __name__
 MatrixKind.__name__ = "MatrixKind"
 
 _copy_cxx_mem_fns(_NTPMat, Matrix)
+_register_cxx_wrapped_type(_BMat, Matrix)
+_register_cxx_wrapped_type(_IntMat, Matrix)
+_register_cxx_wrapped_type(_MaxPlusMat, Matrix)
+_register_cxx_wrapped_type(_MaxPlusTruncMat, Matrix)
+_register_cxx_wrapped_type(_MinPlusMat, Matrix)
+_register_cxx_wrapped_type(_MinPlusTruncMat, Matrix)
+_register_cxx_wrapped_type(_NTPMat, Matrix)
+_register_cxx_wrapped_type(_ProjMaxPlusMat, Matrix)
 
 ########################################################################
 # Helper functions
