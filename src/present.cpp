@@ -2798,6 +2798,11 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
             py::arg("p"),
             py::prepend());
 
+      m.def("presentation_greedy_reduce_length_and_number_of_gens",
+            py::overload_cast<InversePresentation_&>(
+                &presentation::greedy_reduce_length_and_number_of_gens<Word>),
+            py::arg("p"),
+            py::prepend());
     }  // bind_inverse_present
   }    // namespace
 
