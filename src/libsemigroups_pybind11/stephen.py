@@ -95,9 +95,12 @@ class Stephen(_CxxWrapper):
 ########################################################################
 
 _copy_cxx_mem_fns(_StephenPresentationWord, Stephen)
+
+_register_cxx_wrapped_type(_StephenPresentationString, Stephen)
+_register_cxx_wrapped_type(_StephenInversePresentationString, Stephen)
+
 _register_cxx_wrapped_type(_StephenPresentationWord, Stephen)
 _register_cxx_wrapped_type(_StephenInversePresentationWord, Stephen)
-
 ########################################################################
 # Helpers
 ########################################################################
