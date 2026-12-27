@@ -449,6 +449,13 @@ def test_rpo():
     assert list(kb.active_rules()) == [("bbb", ""), ("aa", ""), ("bba", "abab"), ("baba", "abb")]
 
 
+def test_init_2_args():
+    kind = congruence_kind.twosided
+    p = Presentation("ab")
+    kb = KnuthBendix(kind, p, order=RPOCmp())
+    kb.init(kind, p)
+
+
 # TODO(0) Does the alphabet bug persist? YES: the test fails
 # def test_alphabet_bug():
 #     p = Presentation("".join(chr(i) for i in range(-126, 128)))
