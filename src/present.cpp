@@ -2766,6 +2766,14 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
           py::arg("new_alphabet"),
           py::prepend());
 
+      m.def(
+          "presentation_make_semigroup",
+          [](InversePresentation_& p) {
+            return from_int(presentation::make_semigroup<Word>(p));
+          },
+          py::arg("p"),
+          py::prepend());
+
     }  // bind_inverse_present
   }    // namespace
 

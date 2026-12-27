@@ -1993,3 +1993,12 @@ def test_change_alphabet_inverse_presentation():
     p.inverses([1, 0])
     presentation.change_alphabet(p, [2, 3])
     assert p.inverses() == [3, 2]  # Returns [1, 0].
+
+
+def test_make_semigroup_inverse_presentation():
+    p = InversePresentation("ab")
+    p.inverses("ba")
+    p.contains_empty_word(True)
+    presentation.make_semigroup(p)
+    assert p.inverses() == "bac"  # Returns "ba".
+
