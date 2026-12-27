@@ -12,7 +12,7 @@ import copy
 
 import pytest
 
-from libsemigroups_pybind11 import Matrix, MatrixKind
+from libsemigroups_pybind11 import FroidurePin, Konieczny, Matrix, MatrixKind, froidure_pin
 
 
 @pytest.fixture(name="matrix_kinds")
@@ -171,3 +171,74 @@ def test_matrix_return_policy(matrix_kinds):
         assert x.transpose() is not x
         assert x.row(0) is not x.row(0)
         assert x.rows() is not x.rows()
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("kind", list(MatrixKind))
+def test_matrix_return_types(kind):
+    x = make_mat(kind, [[0, 1], [1, 0]])
+    y = make_mat(kind, [[1, 1], [0, 0]])
+
+    assert isinstance(x.copy(), Matrix)
+    assert isinstance(copy.copy(x), Matrix)
+    assert isinstance(x.one(2), Matrix)
+    assert isinstance(x + y, Matrix)
+    assert isinstance(x * y, Matrix)
+    assert isinstance(x + 1, Matrix)
+    assert isinstance(1 + x, Matrix)
+    assert isinstance(x * 1, Matrix)
+    assert isinstance(1 * x, Matrix)
+    assert isinstance(x**2, Matrix)
+
+    assert isinstance(x[0, 0], int)
+    assert isinstance(x[0], list)
+    assert isinstance(x.row(0), Matrix)
+    rows = x.rows()
+    assert isinstance(rows, list)
+    assert len(rows) == x.number_of_rows()
+    assert all(isinstance(row, Matrix) for row in rows)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("kind", list(MatrixKind))
+def test_matrix_inplace_return_types(kind):
+    x = make_mat(kind, [[0, 1], [1, 0]])
+    y = make_mat(kind, [[1, 1], [0, 0]])
+    for operand in (1, y):
+        result = x.copy()
+        result += operand
+        assert isinstance(result, Matrix)
+        assert result == x + operand
+
+        result = x.copy()
+        result *= operand
+        assert isinstance(result, Matrix)
+        assert result == x * operand
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("kind", list(MatrixKind))
+def test_froidure_pin_matrix_return_types(kind):
+    fp = FroidurePin([make_mat(kind, [[0]])])
+    fp.run()
+    assert isinstance(fp.generator(0), Matrix)
+    assert isinstance(fp[0], Matrix)
+    assert isinstance(fp.sorted_at(0), Matrix)
+    assert isinstance(next(iter(fp)), Matrix)
+    assert isinstance(next(fp.current_elements()), Matrix)
+    assert isinstance(next(fp.sorted_elements()), Matrix)
+    assert isinstance(next(fp.idempotents()), Matrix)
+    assert isinstance(froidure_pin.to_element(fp, [0]), Matrix)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("kind", [MatrixKind.Boolean, MatrixKind.MaxPlusTrunc])
+def test_konieczny_matrix_return_types(kind):
+    x = make_mat(kind, [[0]])
+    k = Konieczny([x])
+    k.run()
+    assert isinstance(k.generator(0), Matrix)
+    assert isinstance(next(k.generators()), Matrix)
+    assert isinstance(k.D_class_of_element(x).rep(), Matrix)
+    assert isinstance(next(k.D_classes()).rep(), Matrix)
+    assert isinstance(next(k.current_D_classes()).rep(), Matrix)
