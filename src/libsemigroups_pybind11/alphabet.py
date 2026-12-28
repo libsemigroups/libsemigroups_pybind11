@@ -16,6 +16,7 @@ from _libsemigroups_pybind11 import (
     AlphabetString as _AlphabetString,
     AlphabetWord as _AlphabetWord,
     alphabet_first_unused_letter as _alphabet_first_unused_letter,
+    alphabet_is_normalized as _alphabet_is_normalized,
     validate as _validate,
 )
 
@@ -134,6 +135,7 @@ _register_cxx_wrapped_type(_AlphabetString, Alphabet)
 _register_cxx_wrapped_type(_AlphabetWord, Alphabet)
 
 first_unused_letter = _wrap_cxx_free_fn(_alphabet_first_unused_letter)
+is_normalized = _wrap_cxx_free_fn(_alphabet_is_normalized)
 validate = _wrap_cxx_free_fn(_validate)
 
-__all__ = ["Alphabet", "first_unused_letter", "validate"]
+__all__ = ["Alphabet", "first_unused_letter", "validate", "is_normalized"]
