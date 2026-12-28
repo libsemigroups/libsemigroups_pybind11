@@ -540,11 +540,16 @@ The presentation can be checked for validity using
    ['a', 'a']
 )pbdoc");
 
+      // TODO is the doc string used ? If not, delete it
       thing.def(py::init<>(), R"pbdoc(
 :sig=(self: Presentation) -> None:
 Default constructor.
 
 Constructs an empty presentation with no rules and no alphabet.)pbdoc");
+
+      thing.def(py::init<Alphabet<Word> const&>());
+      thing.def(py::init<Word const&>());
+      thing.def(py::init<size_t>());
 
       thing.def(
           "copy",
@@ -2626,6 +2631,12 @@ This class inherits from :any:`Presentation`.)pbdoc");
       thing.def("__repr__", [](InversePresentation_ const& p) -> std::string {
         return to_human_readable_repr(p);
       });
+      thing.def(py::init<Alphabet<Word> const&>());
+      thing.def(py::init<Word const&>());
+      thing.def(py::init<Alphabet<Word> const&, Alphabet<Word> const&>());
+      thing.def(py::init<Word const&, Word const&>());
+      thing.def(py::init<size_t>());
+      // TODO(v2): not sure why the next one exists
       thing.def(py::init<Presentation<Word> const&>(), R"pbdoc(
 :sig=(self: InversePresentation, p: Presentation) -> None:
 Construct an InversePresentation from a Presentation.
