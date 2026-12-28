@@ -440,6 +440,37 @@ This function returns the letters of the alphabet.
   [0, 2]
 )pbdoc");
 
+      // The next function is static in C++ but can't be here because the python
+      // Alphabet class doesn't know the C++ type it wraps until the instance of
+      // that C++ type exists.
+      thing.def("number_of_letter_values",
+                &Alphabet_::number_of_letter_values,
+                R"pbdoc(
+Returns the number of distinct values the letters of the alphabet can have.
+
+This function returns: the number of distinct values that the letters in an
+alphabet can have if that value can be represented by the C++ integer type
+``size_t``; or the maximum value of a ``size_t`` if not. For example, for
+64-bit ``size_t`` the value returned by this function is :math:`2 ^{64} - 1`.
+
+:returns: The number of distinct values supported by the alphabet.
+:rtype: int
+
+:complexity: Constant.
+
+.. note::
+  The value returned by this function is system dependent, and may not match
+  the values in the example below.
+
+.. code-block:: pycon
+
+  >>> from libsemigroups_pybind11 import Alphabet
+  >>> Alphabet("abc").number_of_letter_values()
+  256
+  >>> Alphabet([0, 2]).number_of_letter_values()
+  2305843009213693951
+)pbdoc");
+
       thing.def(
           "max_size",
           [](Alphabet_ const& alphabet) { return alphabet.max_size(); },
@@ -457,7 +488,8 @@ letters as *self*..
 :complexity: Constant.
 
 .. note::
-  The value returned by this function is system dependent.
+  The value returned by this function is system dependent, and may not match
+  the values in the example below.
 
 .. code-block:: pycon
 
@@ -750,7 +782,6 @@ is modified.
     >>> alphabet.add_letter(Alphabet([1, 2, 3]))
     0
 )pbdoc");
-
     }  // bind_alphabet
 
     template <typename InputWord, typename OutputWord>
