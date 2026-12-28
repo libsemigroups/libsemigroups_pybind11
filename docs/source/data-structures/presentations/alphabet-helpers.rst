@@ -13,6 +13,7 @@ helper functions for the :any:`Alphabet` class.
     :signatures: short
 
     first_unused_letter
+    is_normalized
     validate
 
 .. automodule:: libsemigroups_pybind11.alphabet

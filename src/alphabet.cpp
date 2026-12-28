@@ -618,6 +618,40 @@ least possible value such that the returned letter does not belong to
   >>> alphabet.first_unused_letter(Alphabet("abc"))
   'd'
 )pbdoc");
+
+      m.def(
+          "alphabet_is_normalized",
+          [](Alphabet<Word> const& alphabet) {
+            return alphabet::is_normalized(alphabet);
+          },
+          py::arg("alphabet"),
+          R"pbdoc(
+:sig=(alphabet: Alphabet) -> bool:
+::only-document-once:
+
+Check if an alphabet is normalized.
+
+This function returns ``True`` if *alphabet* is ``0`` to
+``alphabet.size() - 1`` and ``False`` otherwise.
+
+:param alphabet: the alphabet to check.
+:type alphabet: Alphabet
+
+:returns: Whether or not ``alphabet`` is normalized.
+:rtype: bool
+
+.. doctest:: python
+
+    >>> from libsemigroups_pybind11 import Alphabet, alphabet
+    >>> alphabet.is_normalized(Alphabet("\0\1\2"))
+    True
+    >>> alphabet.is_normalized(Alphabet("abc"))
+    False
+    >>> alphabet.is_normalized(Alphabet([0, 1, 2]))
+    True
+    >>> alphabet.is_normalized(Alphabet([2, 0, 1]))
+    False
+)pbdoc");
     }  // bind_alphabet
 
     template <typename InputWord, typename OutputWord>

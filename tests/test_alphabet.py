@@ -317,3 +317,10 @@ def test_to_alphabet():
     assert c.letters() == [0, 1, 2]
 
     assert to(c, rtype=(Alphabet, str)) == a
+
+
+def test_is_normalized():
+    assert alphabet.is_normalized(Alphabet("\0\1\2"))
+    assert not alphabet.is_normalized(Alphabet("abc"))
+    assert alphabet.is_normalized(Alphabet([0, 1, 2]))
+    assert not alphabet.is_normalized(Alphabet([2, 0, 1]))
