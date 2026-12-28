@@ -44,6 +44,7 @@ clean: clean-doc
 	rm -rf libsemigroups_pybind11.egg-info
 	rm -f *.whl
 	rm -rf build/
+	rm src/_libsemigroups_pybind11*.so
 
 superclean: clean
 	git clean -xdf --exclude *.swp --exclude *.swo
