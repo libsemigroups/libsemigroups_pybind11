@@ -689,6 +689,40 @@ the maximum value that its letter type supports.
     False
 )pbdoc");
 
+      m.def(
+          "alphabet_add_letter",
+          [](Alphabet<Word>& alphabet) {
+            return alphabet::add_letter(alphabet);
+          },
+          py::arg("alphabet"),
+          R"pbdoc(
+:sig=(alphabet: Alphabet) -> str | list[int]:
+:only-document-once:
+
+Add a letter.
+
+Adds the first letter not in *alphabet* and returns the added letter. The added
+letter is the value returned by :any:`first_unused_letter` before the alphabet
+is modified.
+
+:param alphabet: the alphabet.
+:type alphabet: Alphabet
+
+:returns: The letter added.
+:rtype: str | list[int]
+
+:raises LibsemigroupsError:
+  if *alphabet* already has size :any:`Alphabet.max_size`.
+
+.. doctest:: python
+
+    >>> from libsemigroups_pybind11 import Alphabet, alphabet
+    >>> alphabet.add_letter(Alphabet("abc"))
+    'd'
+    >>> alphabet.add_letter(Alphabet([1, 2, 3]))
+    0
+)pbdoc");
+
     }  // bind_alphabet
 
     template <typename InputWord, typename OutputWord>
