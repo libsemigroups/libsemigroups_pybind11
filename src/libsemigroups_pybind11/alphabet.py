@@ -148,5 +148,5 @@ __all__ = [
     "can_be_normalized",
     "first_unused_letter",
     "is_normalized",
-    "validate",
+    "validate",  # TODO shouldn't really be here
 ]
