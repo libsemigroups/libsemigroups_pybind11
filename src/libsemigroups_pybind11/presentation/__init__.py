@@ -62,6 +62,7 @@ from _libsemigroups_pybind11 import (
     presentation_try_detect_inverses as _try_detect_inverses,
 )
 
+from ..alphabet import Alphabet as _Alphabet
 from ..detail.cxx_wrapper import (
     CxxWrapper as _CxxWrapper,
     copy_cxx_mem_fns as _copy_cxx_mem_fns,
@@ -94,6 +95,26 @@ class Presentation(_CxxWrapper):
 
     def __eq__(self: _Self, other: _Self):
         return _to_cxx(self) == _to_cxx(other)
+
+    def _init_from_word_type(self: _Self, word_type: type[str] | type[list[int]]) -> None:
+        self.py_template_params = (word_type,)
+        self.init_cxx_obj()
+
+    def _init_from_word_type_and_alphabet_size(
+        self: _Self, n: int, word_type: type[str] | type[list[int]]
+    ) -> None:
+        self.py_template_params = (word_type,)
+        self.init_cxx_obj(n)
+
+    def _init_from_alphabet_obj(self: _Self, alphabet: _Alphabet) -> None:
+        self.py_template_params = alphabet.py_template_params
+        self.init_cxx_obj(alphabet)
+
+    def _init_from_letters(self: _Self, letters: str | list[int]) -> None:
+        if isinstance(letters, list) and not all(isinstance(i, int) for i in letters):
+            raise TypeError("expected the argument to consist of int values")
+        self.py_template_params = (str if isinstance(letters, str) else list[int],)
+        self.init_cxx_obj(letters)
 
     def __init__(self: _Self, *args, **kwargs) -> None:
         """__init__(*args, **kwargs)
@@ -129,43 +150,17 @@ class Presentation(_CxxWrapper):
         if _to_cxx(self) is not None:
             return
 
-        if (
-            (len(args) == 0 and "word" not in kwargs)
-            or (len(args) == 1 and len(kwargs) > 0)
-            or len(args) > 1
-        ):
-            raise TypeError(
-                'expected 1 positional argument or the keyword argument "word"'
-                f" but found {len(args)} positional arguments, and keywords arguments "
-                f"{tuple(kwargs.keys())}"
-            )
-        if len(args) == 0:
-            self.py_template_params = (kwargs["word"],)
-        if len(args) == 1:
-            if not (
-                isinstance(args[0], (str, list))
-                or (isinstance(self, InversePresentation) and isinstance(self, Presentation))
-            ):
-                extra = ""
-                if isinstance(self, InversePresentation):
-                    extra = ", Presentation"
-                raise TypeError(
-                    f"expected the argument to have type one of (str, list{extra}) "
-                    f"but found {type(args[0])}"
-                )
-            if isinstance(args[0], list) and not all(isinstance(x, int) for x in args[0]):
-                raise TypeError("expected the argument to consist of int values")
-            if isinstance(args[0], str):
-                self.py_template_params = (str,)
-            if isinstance(args[0], list):
-                self.py_template_params = (list[int],)
-
-        if len(args) == 0 or not isinstance(args[0], Presentation):
-            assert self.py_template_params is not None
-            # For InversePresentation __init__
-            self.init_cxx_obj()
-            if len(args) == 1:
-                self.alphabet(args[0])
+        match args:
+            case () if "word" in kwargs:
+                self._init_from_word_type(kwargs["word"])
+            case (int() as n,) if "word" in kwargs:
+                self._init_from_word_type_and_alphabet_size(n, kwargs["word"])
+            case (_Alphabet() as a,) if not kwargs:
+                self._init_from_alphabet_obj(a)
+            case (str() | list() as letters,) if not kwargs:
+                self._init_from_letters(letters)
+            case _:
+                raise TypeError("invalid arguments for Presentation")
 
     @_copydoc(_PresentationWord.rules)
     @property
@@ -206,6 +201,35 @@ class InversePresentation(Presentation):
 
     _all_wrapped_cxx_types = {*_py_template_params_to_cxx_type.values()}
 
+    # TODO(v2) not really sure why this exists
+    def _init_from_presentation(self: _Self, p: Presentation) -> None:
+        self.py_template_params = p.py_template_params
+        self.init_cxx_obj(p)
+
+    def _init_from_alphabet_and_inverses(
+        self: _Self, alphabet: _Alphabet, inverses: _Alphabet
+    ) -> None:
+        if alphabet.py_template_params != inverses.py_template_params:
+            raise TypeError(
+                "the arguments must be Alphabet objects of the same type "
+                "(i.e. both str or list[int])"
+            )
+        self.py_template_params = alphabet.py_template_params
+        self.init_cxx_obj(alphabet, inverses)
+
+    def _init_from_letters_and_inverses(
+        self: _Self, letters: str | list[int], inverses: str | list[int]
+    ) -> None:
+        if type(letters) is not type(inverses):
+            raise TypeError("the arguments must either both be str or both list[int]")
+        if isinstance(letters, list) and (
+            not all(isinstance(i, int) for i in letters)
+            or not all(isinstance(i, int) for i in inverses)
+        ):
+            raise TypeError("expected the argument to consist of int values")
+        self.py_template_params = (str if isinstance(letters, str) else list[int],)
+        self.init_cxx_obj(letters, inverses)
+
     @_copydoc(Presentation.__init__)
     def __init__(self: _Self, *args, **kwargs) -> None:
         """__init__(self: InversePresentation, p: Presentation) -> None
@@ -216,13 +240,15 @@ class InversePresentation(Presentation):
         :param p: the :any:`Presentation` to construct from.
         :type p: Presentation
         """
-        super().__init__(*args, **kwargs)
-        if _to_cxx(self) is not None:
-            return
-        assert isinstance(args[0], Presentation)
-
-        self.py_template_params = args[0].py_template_params
-        self.init_cxx_obj(args[0])
+        match args:
+            case (Presentation() as p,) if not kwargs:
+                self._init_from_presentation(p)
+            case (_Alphabet() as alphabet, _Alphabet() as inverses) if not kwargs:
+                self._init_from_alphabet_and_inverses(alphabet, inverses)
+            case (str() | list() as letters, str() | list() as invs) if not kwargs:
+                self._init_from_letters_and_inverses(letters, invs)
+            case _:
+                super().__init__(*args, **kwargs)
 
 
 _copy_cxx_mem_fns(_InversePresentationWord, InversePresentation)

@@ -858,14 +858,14 @@ def test_constructors_000():
 @pytest.mark.parametrize("word", [str, list[int]])
 @pytest.mark.parametrize("keyword", ["typo", "w", "or"])
 def test_presentation_constructor_rejects_unexpected_keyword(presentation_type, word, keyword):
-    with pytest.raises(TypeError):
+    with pytest.raises(TypeError, match="^expected between 0 and 1 keyword arguments, found 2$"):
         presentation_type(word=word, **{keyword: True})
 
 
 @pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
 @pytest.mark.parametrize("keyword", ["typo", "w", "or"])
 def test_presentation_constructor_rejects_unknown_keyword_name(presentation_type, keyword):
-    with pytest.raises(TypeError, match="unexpected keyword argument"):
+    with pytest.raises(TypeError, match=f'^unexpected keyword argument "{keyword}",'):
         presentation_type(**{keyword: str})
 
 
@@ -875,6 +875,71 @@ def test_presentation_constructor_accepts_word_keyword(presentation_type, word, 
     p = presentation_type(word=word)
     assert p.alphabet() == empty
     assert p.py_template_params == (word,)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+@pytest.mark.parametrize("word, letters", [(str, "abc"), (list[int], [0, 1, 2])])
+@pytest.mark.parametrize("size", [0, 3])
+def test_presentation_constructor_from_size(presentation_type, word, letters, size):
+    p = presentation_type(size, word=word)
+    assert p.alphabet() == letters[:size]
+    assert p.rules == []
+    if isinstance(p, InversePresentation):
+        assert p.inverses() == letters[:0]
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+@pytest.mark.parametrize("letters", ["cab", [4, 9, 0]])
+def test_presentation_constructor_from_alphabet(presentation_type, letters):
+    a = Alphabet(letters)
+    p = presentation_type(a)
+    a.init()
+    assert p.alphabet() == letters
+    assert p.rules == []
+    if isinstance(p, InversePresentation):
+        assert p.inverses() == letters[:0]
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+@pytest.mark.parametrize(
+    "args, kwargs",
+    [
+        ((), {}),
+        ((3,), {}),
+        (("abc",), {"word": str}),
+        ((Alphabet([0, 1]),), {"word": list[int]}),
+        (("ab", "ba", "ab"), {}),
+    ],
+)
+def test_presentation_constructor_invalid_arguments(presentation_type, args, kwargs):
+    with pytest.raises(TypeError, match="^invalid arguments for Presentation$"):
+        presentation_type(*args, **kwargs)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+def test_presentation_constructor_invalid_letters(presentation_type):
+    with pytest.raises(TypeError, match="^expected the argument to consist of int values$"):
+        presentation_type([0, "a"])
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+@pytest.mark.parametrize("letters", ["aba", [1, 2, 1]])
+def test_presentation_constructor_duplicate_letters(presentation_type, letters):
+    with pytest.raises(LibsemigroupsError, match="duplicate letter .* found in position 2"):
+        presentation_type(letters)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("presentation_type", [Presentation, InversePresentation])
+def test_presentation_constructor_alphabet_too_large(presentation_type):
+    size = Alphabet(word=str).max_size() + 1
+    with pytest.raises(LibsemigroupsError, match="the size of the alphabet is too large"):
+        presentation_type(size, word=str)
 
 
 def test_strings_001():
@@ -1555,6 +1620,53 @@ def test_inverse_presentation_keyword_constructor(word, empty):
     assert p.inverses() == empty
     assert p.rules == []
     assert p.py_template_params == (word,)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses", [("abc", "bac"), ([4, 9, 0], [9, 4, 0])])
+@pytest.mark.parametrize("as_alphabets", [False, True])
+def test_inverse_presentation_constructor_with_inverses(letters, inverses, as_alphabets):
+    if as_alphabets:
+        p = InversePresentation(Alphabet(letters), Alphabet(inverses))
+    else:
+        p = InversePresentation(letters, inverses)
+    assert p.alphabet() == letters
+    assert p.inverses() == inverses
+    assert p.inverse(letters[0]) == inverses[0]
+    assert p.rules == []
+    p.throw_if_bad_alphabet_rules_or_inverses()
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses", [("ab", [1, 0]), ([0, 1], "ba")])
+def test_inverse_presentation_constructor_mixed_types(letters, inverses):
+    with pytest.raises(TypeError) as exc:
+        InversePresentation(letters, inverses)
+    assert str(exc.value) == "the arguments must either both be str or both list[int]"
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses", [("ab", [1, 0]), ([0, 1], "ba")])
+def test_inverse_presentation_constructor_mixed_alphabets(letters, inverses):
+    with pytest.raises(TypeError) as exc:
+        InversePresentation(Alphabet(letters), Alphabet(inverses))
+    assert str(exc.value) == (
+        "the arguments must be Alphabet objects of the same type (i.e. both str or list[int])"
+    )
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses", [([0, "a"], [1, 0]), ([0, 1], ["a", 0])])
+def test_inverse_presentation_constructor_invalid_letters(letters, inverses):
+    with pytest.raises(TypeError, match="^expected the argument to consist of int values$"):
+        InversePresentation(letters, inverses)
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses", [("abc", "baa"), ([0, 1, 2], [1, 0, 0])])
+def test_inverse_presentation_constructor_duplicate_inverses(letters, inverses):
+    with pytest.raises(LibsemigroupsError, match="duplicate letter .* found in position 2"):
+        InversePresentation(letters, inverses)
 
 
 def test_inverse_constructors_038():
