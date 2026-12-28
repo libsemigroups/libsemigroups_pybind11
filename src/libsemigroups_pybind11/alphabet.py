@@ -15,6 +15,7 @@ from typing_extensions import Self as _Self
 from _libsemigroups_pybind11 import (
     AlphabetString as _AlphabetString,
     AlphabetWord as _AlphabetWord,
+    alphabet_add_letter as _alphabet_add_letter,
     alphabet_can_be_normalized as _alphabet_can_be_normalized,
     alphabet_first_unused_letter as _alphabet_first_unused_letter,
     alphabet_is_normalized as _alphabet_is_normalized,
@@ -135,9 +136,17 @@ _copy_cxx_mem_fns(_AlphabetString, Alphabet)
 _register_cxx_wrapped_type(_AlphabetString, Alphabet)
 _register_cxx_wrapped_type(_AlphabetWord, Alphabet)
 
+add_letter = _wrap_cxx_free_fn(_alphabet_add_letter)
 can_be_normalized = _wrap_cxx_free_fn(_alphabet_can_be_normalized)
 first_unused_letter = _wrap_cxx_free_fn(_alphabet_first_unused_letter)
 is_normalized = _wrap_cxx_free_fn(_alphabet_is_normalized)
 validate = _wrap_cxx_free_fn(_validate)
 
-__all__ = ["Alphabet", "can_be_normalized", "first_unused_letter", "is_normalized", "validate"]
+__all__ = [
+    "Alphabet",
+    "add_letter",
+    "can_be_normalized",
+    "first_unused_letter",
+    "is_normalized",
+    "validate",
+]

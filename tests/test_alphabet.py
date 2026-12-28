@@ -329,3 +329,8 @@ def test_is_normalized():
 def test_can_be_normalized():
     assert alphabet.can_be_normalized(Alphabet("\0\1\2"))
     assert not alphabet.can_be_normalized(Alphabet(129, word=str))
+
+
+def test_add_letter_helper():
+    assert alphabet.add_letter(Alphabet("abc")) == "d"
+    assert alphabet.add_letter(Alphabet([1, 2, 3])) == 0
