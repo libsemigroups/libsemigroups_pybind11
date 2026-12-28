@@ -16,7 +16,7 @@ requires = [
 
 [project]
 authors = [
-    { name = "Reinis Cirpons", email = "rc234@st-andrews.ac.uk" },
+    { name = "Reinis Cirpons", email = "reinis.cirpons@inria.fr" },
     { name = "Joseph Edwards", email = "jde1@st-andrews.ac.uk" },
     { name = "James Mitchell", email = "jdm3@st-andrews.ac.uk" },
     { name = "Maria Tsalakou", email = "mt200@st-andrews.ac.uk" },
