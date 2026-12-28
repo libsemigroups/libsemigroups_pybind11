@@ -627,7 +627,7 @@ least possible value such that the returned letter does not belong to
           py::arg("alphabet"),
           R"pbdoc(
 :sig=(alphabet: Alphabet) -> bool:
-::only-document-once:
+:only-document-once:
 
 Check if an alphabet is normalized.
 
@@ -639,6 +639,8 @@ This function returns ``True`` if *alphabet* is ``0`` to
 
 :returns: Whether or not ``alphabet`` is normalized.
 :rtype: bool
+
+.. seealso::  :any:`can_be_normalized`.
 
 .. doctest:: python
 
@@ -652,6 +654,41 @@ This function returns ``True`` if *alphabet* is ``0`` to
     >>> alphabet.is_normalized(Alphabet([2, 0, 1]))
     False
 )pbdoc");
+
+      m.def(
+          "alphabet_can_be_normalized",
+          [](Alphabet<Word> const& alphabet) {
+            return alphabet::can_be_normalized(alphabet);
+          },
+          py::arg("alphabet"),
+          R"pbdoc(
+:sig=(alphabet: Alphabet) -> bool:
+:only-document-once:
+
+Check if an alphabet can be normalized.
+
+This function returns ``True`` if *alphabet* can be normalized (i.e. that
+it's alphabet can be converted to ``0`` to ``alphabet.size() - 1`` ) and
+``False`` otherwise. An alphabet fails to be normalizable if its size exceeds
+the maximum value that its letter type supports.
+
+:param alphabet: the alphabet to check.
+:type alphabet: Alphabet
+
+:returns: Whether or not ``alphabet`` can be normalized.
+:rtype: bool
+
+.. seealso::  :any:`is_normalized`.
+
+.. doctest:: python
+
+    >>> from libsemigroups_pybind11 import Alphabet, alphabet
+    >>> alphabet.can_be_normalized(Alphabet("\0\1\2"))
+    True
+    >>> alphabet.can_be_normalized(Alphabet(129, word=str))
+    False
+)pbdoc");
+
     }  // bind_alphabet
 
     template <typename InputWord, typename OutputWord>

@@ -12,6 +12,7 @@ helper functions for the :any:`Alphabet` class.
 .. autosummary::
     :signatures: short
 
+    can_be_normalized 
     first_unused_letter
     is_normalized
     validate
