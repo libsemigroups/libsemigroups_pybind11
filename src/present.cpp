@@ -2612,6 +2612,35 @@ stay in their original order.
    >>> presentation.are_rules_sorted(p, LexCmp())
    True
 )pbdoc");
+
+      m.def(
+          "presentation_validate",
+          [](Presentation<Word> const& p) { return validate(p); },
+          py::arg("p"),
+          R"pbdoc(
+:sig=(p: Presentation) -> None:
+:only-document-once:
+
+Check if a :any:`Presentation` is valid.
+
+This function checks whether if the :any:`Presentation` object *p* is valid,
+meaning that the alphabet is valid, there are an even number of rules in
+``p.rules``, and no rule contains a letter that doesn't belong to the
+alphabet.
+
+:param p: the presentation to validate.
+:type p: Presentation
+
+:raises LibsemigroupsError:
+  validating the alphabet of the presentation throws;
+:raises LibsemigroupsError:
+  ``p.rules.size()`` is odd;
+:raises LibsemigroupsError:
+  any rule in ``p.rules`` contains a letter not in ``p.alphabet()`` ; or
+:raises LibsemigroupsError:
+  any rule is empty and ``p.contains_empty_word()`` is ``False``.);
+)pbdoc");
+
     }  // bind_present
 
     template <typename Word>
@@ -2814,6 +2843,37 @@ defined in the alphabet, and that the inverses act as semigroup inverses.
                 &presentation::greedy_reduce_length_and_number_of_gens<Word>),
             py::arg("p"),
             py::prepend());
+
+      m.def(
+          "presentation_validate",
+          [](InversePresentation<Word> const& p) { return validate(p); },
+          py::arg("p"),
+          R"pbdoc(
+:sig=(p: InversePresentation) -> None:
+:only-document-once:
+
+Check if an :any:`InversePresentation` is valid.
+
+This function checks whether if the :any:`InversePresentation` object *p* is
+valid, meaning that the alphabet is valid, the inverses are valid, there are an
+even number of rules in ``p.rules`` , no rule contains a letter that doesn't
+belong to the alphabet.
+
+:param p: the presentation to validate.
+:type p: InversePresentation
+
+:raises LibsemigroupsError:
+  validating the alphabet of the presentation throws;
+:raises LibsemigroupsError:
+  the inverses are invalid;
+:raises LibsemigroupsError:
+  ``p.rules.size()`` is odd;
+:raises LibsemigroupsError:
+  any rule in ``p.rules`` contains a letter not in ``p.alphabet()`` ; or
+:raises LibsemigroupsError:
+  any rule is empty and ``p.contains_empty_word()`` is ``False``.);
+)pbdoc",
+          py::prepend());
     }  // bind_inverse_present
   }    // namespace
 

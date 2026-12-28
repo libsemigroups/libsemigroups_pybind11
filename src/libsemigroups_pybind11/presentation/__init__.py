@@ -60,6 +60,7 @@ from _libsemigroups_pybind11 import (
     presentation_to_ace_string as _to_ace_string,
     presentation_to_gap_string as _to_gap_string,
     presentation_try_detect_inverses as _try_detect_inverses,
+    presentation_validate as _validate,
 )
 
 from ..alphabet import Alphabet as _Alphabet
@@ -307,6 +308,7 @@ index_rule = _wrap_cxx_free_fn(_index_rule)
 is_normalized = _wrap_cxx_free_fn(_is_normalized)
 is_rule = _wrap_cxx_free_fn(_is_rule)
 try_detect_inverses = _wrap_cxx_free_fn(_try_detect_inverses)
+validate = _wrap_cxx_free_fn(_validate)
 
 __all__ = [
     "Presentation",
@@ -359,4 +361,5 @@ __all__ = [
     "is_rule",
     "try_detect_inverses",
     "examples",
+    "validate",  # TODO(v2) this shouldn't be here
 ]

@@ -81,6 +81,10 @@ Contents
     to_ace_string
     to_gap_string
     try_detect_inverses
+    validate 
+
+.. TODO  "validate" is really in libsemigroups namespace and as such should be
+   on its own page probably, like "to"
 
 Full API
 --------
