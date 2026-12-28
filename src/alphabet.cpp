@@ -441,6 +441,34 @@ This function returns the letters of the alphabet.
 )pbdoc");
 
       thing.def(
+          "max_size",
+          [](Alphabet_ const& alphabet) { return alphabet.max_size(); },
+          R"pbdoc(
+:sig=(self: Alphabet) -> int:
+Returns the maximum size that an alphabet of the same type as *alphabet* can
+have.
+
+This function returns the maximum size of an alphabet with the same type of
+letters as *self*..
+
+:returns: The maximum size of an alphabet with the same type of letters as *self*.
+:rtype: int
+
+:complexity: Constant.
+
+.. note::
+  The value returned by this function is system dependent.
+
+.. code-block:: pycon
+
+  >>> from libsemigroups_pybind11 import Alphabet
+  >>> Alphabet("abc").max_size()
+  256
+  >>> Alphabet([0, 2]).max_size()
+  2305843009213693951
+)pbdoc");
+
+      thing.def(
           "remove_letter",
           py::overload_cast<native_letter_type>(&Alphabet_::remove_letter),
           py::arg("x"),
