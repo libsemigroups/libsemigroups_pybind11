@@ -40,6 +40,7 @@ Contents
     Alphabet.init
     Alphabet.letter
     Alphabet.letters
+    Alphabet.max_size
     Alphabet.remove_letter
     Alphabet.throw_if_duplicate_letters
     Alphabet.throw_if_letter_not_in_alphabet
