@@ -1679,6 +1679,48 @@ def test_inverses_039():
     check_inverses(to_word)
 
 
+@pytest.mark.quick
+@pytest.mark.parametrize(
+    "letters, inverses, word, expected",
+    [("abc", "bac", "abac", "cbab"), ([4, 9, 0], [9, 4, 0], [4, 9, 4, 0], [0, 9, 4, 9])],
+)
+def test_presentation_invert(letters, inverses, word, expected):
+    p = InversePresentation(letters, inverses)
+    original = word[:]
+    result = presentation.invert(p, word)
+    assert isinstance(result, type(word))
+    assert result == expected
+    assert word == original
+    assert presentation.invert(p, result) == original
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize("letters, inverses, empty", [("ab", "ba", ""), ([0, 1], [1, 0], [])])
+def test_presentation_invert_empty_word(letters, inverses, empty):
+    p = InversePresentation(letters, inverses)
+    with pytest.raises(LibsemigroupsError, match="does not contain the empty word"):
+        presentation.invert(p, empty)
+
+    p.contains_empty_word(True)
+    assert presentation.invert(p, empty) == empty
+
+
+@pytest.mark.quick
+@pytest.mark.parametrize(
+    "letters, inverses, word, message",
+    [
+        ("abc", "bac", "abx", "invalid letter"),
+        ([4, 9, 0], [9, 4, 0], [4, 9, 3], "invalid letter"),
+        ("abc", "bca", "abc", "invalid inverses"),
+        ([4, 9, 0], [9, 0, 4], [4, 9, 0], "invalid inverses"),
+    ],
+)
+def test_presentation_invert_invalid_input(letters, inverses, word, message):
+    p = InversePresentation(letters, inverses)
+    with pytest.raises(LibsemigroupsError, match=message):
+        presentation.invert(p, word)
+
+
 def test_inverse_alphabet_040():
     p = InversePresentation([0, 1, 2, 3])
     p.inverses([2, 3, 0, 1])
@@ -2145,3 +2187,12 @@ def test_greedy_reduce_length_and_number_of_gens_inverse_presentation():
     p.rules = ["a" * 20, "b" * 20]
     presentation.greedy_reduce_length_and_number_of_gens(p)
     assert p.inverses() == "badcfe"
+
+
+@pytest.mark.quick
+def test_invert():
+    p = InversePresentation("aA", "Aa")
+    assert presentation.invert(p, "aaA") == "aAA"
+
+    p = InversePresentation([0, 1], [1, 0])
+    assert presentation.invert(p, [0, 0, 1]) == [0, 1, 1]

@@ -2640,7 +2640,6 @@ alphabet.
 :raises LibsemigroupsError:
   any rule is empty and ``p.contains_empty_word()`` is ``False``.);
 )pbdoc");
-
     }  // bind_present
 
     template <typename Word>
@@ -2874,6 +2873,77 @@ belong to the alphabet.
   any rule is empty and ``p.contains_empty_word()`` is ``False``.);
 )pbdoc",
           py::prepend());
+
+      m.def(
+          "presentation_invert",
+          [](InversePresentation<Word> const& p, Word const& w) {
+            return presentation::invert(p, w);
+          },
+          py::arg("p"),
+          py::arg("word"),
+          R"pbdoc(
+:sig=(p: InversePresentation, word: str | list[int]) -> str | list[int]:
+:only-document-once:
+
+Invert a word.
+
+Returns the inverse of *word* according to the inverses specified by *p*.
+More precisely, if *word* is :math:`x_1 \cdots x_n`, then the return value
+is :math:`x_n^{-1} \cdots x_1^{-1}`.
+
+:param p: the inverse presentation specifying the inverse of every letter.
+:type p: InversePresentation
+
+:param word: the word to invert.
+:type word: str | list[int]
+
+:returns: The inverse of *word*.
+:rtype: str | list[int]
+
+:raises LibsemigroupsError:
+  if *p* is not valid, or if *word* contains a letter that does not belong to
+  the alphabet of *p*.
+
+.. doctest::
+
+   >>> from libsemigroups_pybind11 import InversePresentation, presentation
+   >>> p = InversePresentation("aAbB", "AaBb")
+   >>> presentation.invert(p, "abA")
+   'aBA'
+)pbdoc");
+
+      // NOTE: we cannot at present meaningfully expose the function below since
+      // pybind11 will copy any list[int] passed to it, and so the inplace
+      // inversion doesn't do anything. We could implement a pure python version
+      // that did change its argument, but that'd defeat the purpose since it'd
+      // need to copy everything.
+      //       m.def(
+      //           "presentation_invert_inplace",
+      //           [](InversePresentation<Word> const& p, Word& w) {
+      //             presentation::invert_inplace(p, w);
+      //           },
+      //           py::arg("p"),
+      //           py::arg("word"),
+      //           R"pbdoc(
+      // :sig=(p: InversePresentation, w: str | list[int]) -> None:
+      // :only-document-once:
+      //
+      // Invert a word in-place.
+      //
+      // Replaces *word* with its inverse according to the inverses specified by
+      // *p*. More precisely, if *word* is :math:`x_1 \cdots x_n` , then it is
+      // replaced by :math:`x_n^{-1} \cdots x_1^{-1}`.
+      //
+      // :param p: the inverse presentation specifying the inverse of every
+      // letter. :type p: InversePresentation
+      //
+      // :param word: the word to invert.
+      // :type word: Word
+      //
+      // :raises LibsemigroupsError:
+      //   if *p* is not valid, or if *word* contains a letter that does not
+      //   belong to the alphabet of *p*.
+      // )pbdoc");
     }  // bind_inverse_present
   }    // namespace
 
