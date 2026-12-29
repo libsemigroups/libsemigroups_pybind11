@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orders &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Orders &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -24,7 +24,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Presentations" href="../presentations/index.html" />
+    <link rel="next" title="The LexCmp class" href="lex-cmp.html" />
     <link rel="prev" title="The Vect16 class" href="../hpcombi/vect16.html" /> 
 </head>
 
@@ -64,7 +64,24 @@
 <li class="toctree-l1"><a class="reference internal" href="../elements/index.html">Elements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../enums/index.html">Enums</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hpcombi/index.html">HPCombi</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Orders</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Orders</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="lex-cmp.html">The LexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-lex-cmp.html">The RevLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lenlex-cmp.html">The LenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-lenlex-cmp.html">The RevLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpo-cmp.html">The RPOCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-rpo-cmp.html">The RevRPOCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wr-cmp.html">The WrCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wr-cmp.html">The RevWrCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wt-lenlex-cmp.html">The WtLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wt-lenlex-cmp.html">The RevWtLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wt-lex-cmp.html">The WtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wt-lex-cmp.html">The RevWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="len-wt-lex-cmp.html">The LenWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-len-wt-lex-cmp.html">The RevLenWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions for orders</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../presentations/index.html">Presentations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../suffix-trees/index.html">Suffix Trees</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../to-function.html">The <code class="docutils literal notranslate"><span class="pre">to</span></code> function</a></li>
@@ -78,6 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -115,79 +133,62 @@
              
   <section id="orders">
 <h1>Orders<a class="headerlink" href="#orders" title="Link to this heading"></a></h1>
-<p>This page contains the documentation for several functions for comparing words
-or strings with respect to certain reduction orderings.</p>
+<p>This page contains the documentation for classes and several functions for
+comparing words (i.e. lists of integers <code class="docutils literal notranslate"><span class="pre">list[int]</span></code> or strings <code class="docutils literal notranslate"><span class="pre">str</span></code>) with
+respect to certain reduction orderings.</p>
+<p>Some of the orders are generalisations of others. In particular,
+when the weight of every generator is the same:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.len_wt_lex_cmp" title="libsemigroups_pybind11.len_wt_lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">len_wt_lex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.lenlex_cmp" title="libsemigroups_pybind11.lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">lenlex_cmp</span></code></a>;</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_len_wt_lex_cmp" title="libsemigroups_pybind11.rev_len_wt_lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_len_wt_lex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_lenlex_cmp" title="libsemigroups_pybind11.rev_lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_lenlex_cmp</span></code></a>;</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.wt_lenlex_cmp" title="libsemigroups_pybind11.wt_lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">wt_lenlex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.lenlex_cmp" title="libsemigroups_pybind11.lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">lenlex_cmp</span></code></a>; and</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_wt_lenlex_cmp" title="libsemigroups_pybind11.rev_wt_lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_wt_lenlex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_lenlex_cmp" title="libsemigroups_pybind11.rev_lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_lenlex_cmp</span></code></a>;</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.wt_lex_cmp" title="libsemigroups_pybind11.wt_lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">wt_lex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.lex_cmp" title="libsemigroups_pybind11.lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">lex_cmp</span></code></a>; and</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_wt_lex_cmp" title="libsemigroups_pybind11.rev_wt_lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_wt_lex_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_lex_cmp" title="libsemigroups_pybind11.rev_lex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_lex_cmp</span></code></a>.</p></li>
+</ul>
+</div></blockquote>
+<p>Additionally:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.wr_cmp" title="libsemigroups_pybind11.wr_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">wr_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.lenlex_cmp" title="libsemigroups_pybind11.lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">lenlex_cmp</span></code></a> when all
+of the generators have the same level;</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_wr_cmp" title="libsemigroups_pybind11.rev_wr_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_wr_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_lenlex_cmp" title="libsemigroups_pybind11.rev_lenlex_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_lenlex_cmp</span></code></a> when all
+of the generators have the same level;</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.wr_cmp" title="libsemigroups_pybind11.wr_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">wr_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_rpo_cmp" title="libsemigroups_pybind11.rev_rpo_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_rpo_cmp</span></code></a> when all
+of the generators have a different level; and</p></li>
+<li><p><a class="reference internal" href="functions.html#libsemigroups_pybind11.rev_wr_cmp" title="libsemigroups_pybind11.rev_wr_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rev_wr_cmp</span></code></a> is a generalisation of <a class="reference internal" href="functions.html#libsemigroups_pybind11.rpo_cmp" title="libsemigroups_pybind11.rpo_cmp"><code class="xref any py py-func docutils literal notranslate"><span class="pre">rpo_cmp</span></code></a> when all
+of the generators have a different level.</p></li>
+</ul>
+</div></blockquote>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="../enums/order.html#libsemigroups_pybind11.Order" title="libsemigroups_pybind11.Order"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Order</span></code></a>.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../enums/order.html#libsemigroups_pybind11.Order" title="libsemigroups_pybind11.Order"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Order</span></code></a></p></li>
+<li><p><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a></p></li>
+</ul>
 </div>
-<section id="contents">
-<h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
-<table class="autosummary longtable docutils align-default">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.lexicographical_compare" title="libsemigroups_pybind11.lexicographical_compare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lexicographical_compare</span></code></a>(…)</p></td>
-<td><p>Overloaded function.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.recursive_path_compare" title="libsemigroups_pybind11.recursive_path_compare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">recursive_path_compare</span></code></a>(…)</p></td>
-<td><p>Overloaded function.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.shortlex_compare" title="libsemigroups_pybind11.shortlex_compare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shortlex_compare</span></code></a>(…)</p></td>
-<td><p>Overloaded function.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="full-api">
-<h2>Full API<a class="headerlink" href="#full-api" title="Link to this heading"></a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="libsemigroups_pybind11.lexicographical_compare">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">lexicographical_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.lexicographical_compare" title="Link to this definition"></a></dt>
-<dd><p>Overloaded function.</p>
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">lexicographical_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">lexicographical_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="libsemigroups_pybind11.recursive_path_compare">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">recursive_path_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.recursive_path_compare" title="Link to this definition"></a></dt>
-<dd><p>Overloaded function.</p>
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">recursive_path_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">recursive_path_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="libsemigroups_pybind11.shortlex_compare">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">shortlex_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.shortlex_compare" title="Link to this definition"></a></dt>
-<dd><p>Overloaded function.</p>
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">shortlex_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">shortlex_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">collections.abc.Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsInt" title="(in Python v3.15)"><span class="pre">SupportsInt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.SupportsIndex" title="(in Python v3.15)"><span class="pre">SupportsIndex</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-</section>
+<p>The classes and functions in <a class="reference internal" href="../../index.html"><span class="doc">libsemigroups_pybind11</span></a> for comparing words
+are described on the following pages:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="lex-cmp.html">The LexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-lex-cmp.html">The RevLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lenlex-cmp.html">The LenLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-lenlex-cmp.html">The RevLenLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpo-cmp.html">The RPOCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-rpo-cmp.html">The RevRPOCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wr-cmp.html">The WrCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-wr-cmp.html">The RevWrCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wt-lenlex-cmp.html">The WtLenLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-wt-lenlex-cmp.html">The RevWtLenLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wt-lex-cmp.html">The WtLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-wt-lex-cmp.html">The RevWtLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="len-wt-lex-cmp.html">The LenWtLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rev-len-wt-lex-cmp.html">The RevLenWtLexCmp class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="functions.html">Functions for orders</a></li>
+</ul>
+</div>
 </section>
 
 
@@ -195,7 +196,7 @@ or strings with respect to certain reduction orderings.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../hpcombi/vect16.html" class="btn btn-neutral float-left" title="The Vect16 class" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../presentations/index.html" class="btn btn-neutral float-right" title="Presentations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="lex-cmp.html" class="btn btn-neutral float-right" title="The LexCmp class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

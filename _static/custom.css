@@ -5,3 +5,12 @@
 .wy-side-nav-search > a img.logo {
     max-width: 75%;
 }
+
+.rst-content dt.sig.py > dl {
+    margin-bottom: 0;
+}
+
+.rst-content dt.sig.py > dl > dd {
+    margin-bottom: 0;
+    line-height: 1.4;
+}

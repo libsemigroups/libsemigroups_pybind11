@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Converting to a Presentation &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Converting to a Presentation &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -26,7 +26,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Converting to an InversePresentation" href="to-inverse-present.html" />
-    <link rel="prev" title="Presentations for standard examples" href="examples.html" /> 
+    <link rel="prev" title="Converting to an Alphabet" href="to-alphabet.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -67,10 +67,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../hpcombi/index.html">HPCombi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../order/index.html">Orders</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Presentations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alphabet.html">The Alphabet class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="present.html">The Presentation class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inverse-present.html">The InversePresentation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alphabet-helpers.html">Alphabet Helpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="present-helpers.html">Presentation helpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples.html">Presentations for standard examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="to-alphabet.html">Converting to an Alphabet</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Converting to a Presentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="to-inverse-present.html">Converting to an InversePresentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="obvinf.html">Obviously infinite</a></li>
@@ -88,6 +91,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -127,12 +131,12 @@
   <section id="converting-to-a-presentation">
 <h1>Converting to a Presentation<a class="headerlink" href="#converting-to-a-presentation" title="Link to this heading"></a></h1>
 <p>This page contains documentation relating to converting
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> objects into <a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.Presentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Presentation</span></code></a> instances using the
+<a class="reference internal" href="../../index.html"><span class="doc">libsemigroups_pybind11</span></a> objects into <a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.Presentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Presentation</span></code></a> instances using the
 <a class="reference internal" href="../to-function.html#libsemigroups_pybind11.to" title="libsemigroups_pybind11.to"><code class="xref any py py-func docutils literal notranslate"><span class="pre">to</span></code></a> function.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="../to-function.html"><span class="doc">The to function</span></a> for an overview of possible conversions
-between <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> types.</p>
+between <a class="reference internal" href="../../index.html"><span class="doc">libsemigroups_pybind11</span></a> types.</p>
 </div>
 <section id="various-uses">
 <h2>Various uses<a class="headerlink" href="#various-uses" title="Link to this heading"></a></h2>
@@ -170,7 +174,7 @@ of type <code class="docutils literal notranslate"><span class="pre">str</span><
 words of type <code class="docutils literal notranslate"><span class="pre">list[int]</span></code>.</p></li>
 </ul>
 </div></blockquote>
-<p>This function behaves in one of two ways, depending on type of words in <em>p</em>, and
+<p>This function behaves in one of two ways, depending on the type of words in <em>p</em>, and
 the type of words specified in <em>rtype</em>:</p>
 <blockquote>
 <div><ol class="arabic simple">
@@ -646,7 +650,7 @@ presentation that was used to define the <a class="reference internal" href="../
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="examples.html" class="btn btn-neutral float-left" title="Presentations for standard examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="to-alphabet.html" class="btn btn-neutral float-left" title="Converting to an Alphabet" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="to-inverse-present.html" class="btn btn-neutral float-right" title="Converting to an InversePresentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

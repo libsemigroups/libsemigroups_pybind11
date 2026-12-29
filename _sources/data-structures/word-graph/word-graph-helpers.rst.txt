@@ -21,6 +21,7 @@ Contents
 
     add_cycle
     adjacency_matrix
+    ancestors_of
     dot
     equal_to
     follow_path
@@ -29,6 +30,7 @@ Contents
     is_complete
     is_connected
     is_reachable
+    is_standardized
     is_strictly_cyclic
     last_node_on_path
     nodes_reachable_from

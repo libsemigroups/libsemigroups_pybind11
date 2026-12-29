@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Installation &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="_static/libsemigroups_pybind11_logo.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -117,7 +118,7 @@
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
 <section id="installing-with-pip">
 <h2>Installing with pip<a class="headerlink" href="#installing-with-pip" title="Link to this heading"></a></h2>
-<p>It’s possible to install <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> using <code class="docutils literal notranslate"><span class="pre">pip</span></code> by doing one
+<p>It’s possible to install <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> using <a class="reference external" href="https://pip.pypa.io/en/stable/">pip</a> by doing one
 of the following (depending on your system and setup):</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>libsemigroups_pybind11
 </pre></div>
@@ -131,10 +132,11 @@ of the following (depending on your system and setup):</p>
 </section>
 <section id="installing-with-mamba">
 <h2>Installing with mamba<a class="headerlink" href="#installing-with-mamba" title="Link to this heading"></a></h2>
-<p>This installation method assumes that you have anaconda or miniconda installed.
-See the <a class="reference external" href="http://bit.ly/33B0Vfs">getting started</a> and <a class="reference external" href="https://conda.io/miniconda.html">miniconda download page</a> on the <a class="reference external" href="https://conda.io/">conda</a> website.</p>
-<p>It might be a good idea to create and activate a conda/mamba environment to contain
-the installation of the <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>:</p>
+<p>This installation method assumes that you have <a class="reference external" href="https://mamba.readthedocs.io/en/latest/">Mamba</a>, <a class="reference external" href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html">Micromamba</a>, <a class="reference external" href="https://www.anaconda.com/docs/main">Anaconda</a>,
+or <a class="reference external" href="https://continuumio-docs.readthedocs-hosted.com/miniconda/">Miniconda</a> installed. See the <a class="reference external" href="https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html">getting started</a> and <a class="reference external" href="https://www.anaconda.com/docs/getting-started/miniconda/install/">miniconda download
+page</a> on the <a class="reference external" href="https://conda.io/">conda</a> website.</p>
+<p>It might be a good idea to create and activate a <a class="reference external" href="https://conda.io/">conda</a> or <a class="reference external" href="https://mamba.readthedocs.io/en/latest/">mamba</a> environment to
+contain the installation of the <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mamba<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>myenv_name<span class="w"> </span>libsemigroups_pybind11
 <span class="gp">$ </span>mamba<span class="w"> </span>activate<span class="w"> </span>myenv_name
 </pre></div>
@@ -151,17 +153,17 @@ dependency as follows:</p>
 </section>
 <section id="from-the-sources">
 <h2>From the sources<a class="headerlink" href="#from-the-sources" title="Link to this heading"></a></h2>
-<p>Before installing <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> from its sources, you should first
-perform a system install of the C++ library <code class="docutils literal notranslate"><span class="pre">libsemigroups</span></code>. For information
+<p>Before installing <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> from its sources, you should first
+perform a system install of the C++ library <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>. For information
 about how to do this, see the <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/md_install.html">libsemigroups installation guide</a>.</p>
-<p>Assuming that you have <code class="docutils literal notranslate"><span class="pre">libsemigroups</span></code> installed, you can install
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> with <code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
+<p>Assuming that you have <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> installed, you can install
+<a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> with <a class="reference external" href="https://pip.pypa.io/en/stable/">pip</a>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/libsemigroups/libsemigroups_pybind11
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>libsemigroups_pybind11
 <span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
-<p>or with the <code class="docutils literal notranslate"><span class="pre">uv</span></code> pip-compatible interface</p>
+<p>or with the <a class="reference external" href="https://docs.astral.sh/uv">uv</a> pip-compatible interface</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/libsemigroups/libsemigroups_pybind11
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>libsemigroups_pybind11
 <span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
@@ -169,11 +171,11 @@ about how to do this, see the <a class="reference external" href="https://libsem
 </div>
 <section id="from-a-release-archive">
 <h3>From a release archive<a class="headerlink" href="#from-a-release-archive" title="Link to this heading"></a></h3>
-<p>To build <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> from a release archive:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>curl<span class="w"> </span>-L<span class="w"> </span>-O<span class="w"> </span>https://github.com/libsemigroups/libsemigroups_pybind11/releases/latest/download/libsemigroups_pybind11-1.4.5.tar.gz
-<span class="gp">$ </span>tar<span class="w"> </span>-xf<span class="w"> </span>libsemigroups_pybind11-1.4.5.tar.gz
-<span class="gp">$ </span>rm<span class="w"> </span>-f<span class="w"> </span>libsemigroups_pybind11-1.4.5.tar.gz
-<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>libsemigroups_pybind11-1.4.5
+<p>To build <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> from a release archive:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>curl<span class="w"> </span>-L<span class="w"> </span>-O<span class="w"> </span>https://github.com/libsemigroups/libsemigroups_pybind11/releases/latest/download/libsemigroups_pybind11-1.5.0.tar.gz
+<span class="gp">$ </span>tar<span class="w"> </span>-xf<span class="w"> </span>libsemigroups_pybind11-1.5.0.tar.gz
+<span class="gp">$ </span>rm<span class="w"> </span>-f<span class="w"> </span>libsemigroups_pybind11-1.5.0.tar.gz
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>libsemigroups_pybind11-1.5.0
 <span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
@@ -192,7 +194,7 @@ instead of running <code class="docutils literal notranslate"><span class="pre">
 </section>
 <section id="issues">
 <h2>Issues<a class="headerlink" href="#issues" title="Link to this heading"></a></h2>
-<p>If you find any problems with <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>, or have any
+<p>If you find any problems with <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>, or have any
 suggestions for features that you’d like to see, please use the
 <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/issues">issue tracker</a>.</p>
 </section>

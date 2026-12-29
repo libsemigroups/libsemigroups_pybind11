@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Gabow class &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>The Gabow class &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -79,6 +79,7 @@
 <li class="toctree-l2"><a class="reference internal" href="meeter.html">The Meeter class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">The Paths class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="word-graph.html">The WordGraph class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="to-word-graph.html">Converting to a WordGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths-helpers.html">Paths helpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="word-graph-helpers.html">WordGraph helpers</a></li>
 </ul>
@@ -90,6 +91,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -128,7 +130,7 @@
              
   <section id="the-gabow-class">
 <h1>The Gabow class<a class="headerlink" href="#the-gabow-class" title="Link to this heading"></a></h1>
-<dd><p>Class implementing Gabow’s <span id="id1">[<a class="reference internal" href="../../biblio.html#id7" title="Harold N. Gabow. Path-based depth-first search for strong and biconnected components. Information Processing Letters, 74(34):107 - 114, 2000. URL: https://www.sciencedirect.com/science/article/pii/S002001900000051X, doi:https://dx.doi.org/10.1016/S0020-0190(00)00051-X.">Gab00</a>]</span> algorithm for computing strongly
+<dd><p>Class implementing Gabow’s <span id="id1">[<a class="reference internal" href="../../biblio.html#id14" title="Harold N. Gabow. Path-based depth-first search for strong and biconnected components. Information Processing Letters, 74(34):107 - 114, 2000. URL: https://www.sciencedirect.com/science/article/pii/S002001900000051X, doi:https://dx.doi.org/10.1016/S0020-0190(00)00051-X.">Gab00</a>]</span> algorithm for computing strongly
 connected components of a <a class="reference internal" href="word-graph.html#libsemigroups_pybind11.WordGraph" title="libsemigroups_pybind11.WordGraph"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WordGraph</span></code></a>.</p>
 <p>Instances of this class can be used to compute, and provide information about,
 the strongly connected components of the <a class="reference internal" href="word-graph.html#libsemigroups_pybind11.WordGraph" title="libsemigroups_pybind11.WordGraph"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WordGraph</span></code></a> used to construct the
@@ -141,7 +143,7 @@ at most <span class="math notranslate nohighlight">\(O(mn)\)</span> where <code 
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.Gabow" title="libsemigroups_pybind11.Gabow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gabow</span></code></a></p></td>
-<td><p>Class implementing Gabow's <span id="id2">[<a class="reference internal" href="../../biblio.html#id7" title="Harold N. Gabow. Path-based depth-first search for strong and biconnected components. Information Processing Letters, 74(34):107 - 114, 2000. URL: https://www.sciencedirect.com/science/article/pii/S002001900000051X, doi:https://dx.doi.org/10.1016/S0020-0190(00)00051-X.">Gab00</a>]</span> algorithm for computing strongly connected components of a <a class="reference internal" href="word-graph.html#libsemigroups_pybind11.WordGraph" title="libsemigroups_pybind11.WordGraph"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WordGraph</span></code></a>.</p></td>
+<td><p>Class implementing Gabow's <span id="id2">[<a class="reference internal" href="../../biblio.html#id14" title="Harold N. Gabow. Path-based depth-first search for strong and biconnected components. Information Processing Letters, 74(34):107 - 114, 2000. URL: https://www.sciencedirect.com/science/article/pii/S002001900000051X, doi:https://dx.doi.org/10.1016/S0020-0190(00)00051-X.">Gab00</a>]</span> algorithm for computing strongly connected components of a <a class="reference internal" href="word-graph.html#libsemigroups_pybind11.WordGraph" title="libsemigroups_pybind11.WordGraph"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WordGraph</span></code></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.Gabow.component" title="libsemigroups_pybind11.Gabow.component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gabow.component</span></code></a>(…)</p></td>
 <td><p>Returns a list containing the strongly connected component with given index.</p></td>

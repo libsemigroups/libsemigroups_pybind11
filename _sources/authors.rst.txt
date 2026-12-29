@@ -10,7 +10,7 @@
 Authors
 =======
 
-- `Reinis Cirpons`_ (rc234@st-andrews.ac.uk)
+- `Reinis Cirpons`_ (reinis.cirpons@inria.fr)
 - `Joseph Edwards`_ (jde1@st-andrews.ac.uk)
 - `James Mitchell`_ (jdm3@st-andrews.ac.uk)
 - `Maria Tsalakou`_ (mt200@st-andrews.ac.uk)
@@ -29,10 +29,10 @@ Contributors
 
 - `Nicolas Thiery`_ helped the authors understand the ecosystem for integrating
   C++ code into python, and to some preliminary versions of the python bindings
-  for libsemigroups_ using cython, and cppyy.
+  for libsemigroups_ using Cython_, and cppyy_.
 - Chinmaya Nagpal (chinmaya1011@gmail.com) resolved a great many issues with the
   packaging.
-- James Swent (jws20@st-andrews.ac.uk) contributed several implementations for
+- James Swent (jake@osprey21.com) contributed several implementations for
   the `to` function and several reduction ordering implementations.
 
 .. _nicolas thiery: https://nicolas.thiery.name/

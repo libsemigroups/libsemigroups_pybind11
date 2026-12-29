@@ -13,9 +13,7 @@ Congruence
 This page contains links to the documentation for the class :any:`Congruence`.
 
 Helper functions for the class :any:`Congruence` can be found in the submodule
-:doc:`helpers`. At present the helper functions in these two namespaces are
-identical, because there are no helper functions that only apply to the
-:any:`Congruence` class.
+:doc:`helpers`.
 
 .. toctree::
     :maxdepth: 1

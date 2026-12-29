@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>libsemigroups_pybind11 &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>libsemigroups_pybind11 &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="_static/libsemigroups_pybind11_logo.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -77,6 +77,7 @@
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -119,7 +120,7 @@
 </div>
 <section id="what-is-libsemigroups">
 <h1>What is <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>?<a class="headerlink" href="#what-is-libsemigroups" title="Link to this heading"></a></h1>
-<p>Before explaining what <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> is, it is first necessary to
+<p>Before explaining what <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a> is, it is first necessary to
 explain <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>. <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> is a C++17 library containing
 implementations of several algorithms for computing finite, and finitely
 presented, semigroups and monoids. The main algorithms implemented in
@@ -134,11 +135,10 @@ from
 <a class="reference external" href="https://doi.org/10.1016/j.jalgebra.2008.09.038">Small overlap monoids I: The word problem</a>,
 and the algorithm from
 <a class="reference external" href="https://doi.org/10.1016/j.jalgebra.2023.04.019">An explicit algorithm for normal forms in small overlap monoids</a>;</p></li>
-<li><p>the <a class="reference external" href="https://en.wikipedia.org/wiki/Knuth%E2%80%93Bendix_completion_algorithm">Knuth-Bendix algorithm</a> for finitely presented semigroups and monoids;
-a version of Sims’ low index subgroup algorithm for computing congruences of a
+<li><p>the <a class="reference external" href="https://en.wikipedia.org/wiki/Knuth%E2%80%93Bendix_completion_algorithm">Knuth-Bendix algorithm</a> for finitely presented semigroups and monoids;</p></li>
+<li><p>a version of Sims’ low index subgroup algorithm for computing congruences of a
 semigroup or monoid from
-<a class="reference external" href="https://arxiv.org/abs/2302.06295">Computing finite index congruences of finitely presented semigroups and monoids</a>
-in the classes;</p></li>
+<a class="reference external" href="https://arxiv.org/abs/2302.06295">Computing finite index congruences of finitely presented semigroups and monoids</a>;</p></li>
 <li><p>a generalized version of the algorithms described in
 <a class="reference external" href="https://link.springer.com/article/10.1007/BF02573672">Green’s equivalences in finite semigroups of binary relations</a> by
 Konieczny, and
@@ -162,31 +162,31 @@ see also <a class="reference external" href="https://doi.org/10.1007/s00233-024-
 <a class="reference external" href="https://www.irif.fr/~jep/PDF/Exposes/StAndrews.pdf">Expository Slides</a>, and <a class="reference external" href="https://www.irif.fr/~jep/Logiciels/Semigroupe2.0/semigroupe2.html">Semigroupe 2.01</a> by <a class="reference external" href="https://www.irif.fr/~jep/">Jean-Eric Pin</a>.</p>
 </section>
 <section id="what-is-libsemigroups-pybind11">
-<h1>What is <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>?<a class="headerlink" href="#what-is-libsemigroups-pybind11" title="Link to this heading"></a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> is a package for Python 3.9+ exposing much
+<h1>What is <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a>?<a class="headerlink" href="#what-is-libsemigroups-pybind11" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a> is a package for Python 3.9+ exposing much
 (but not all) of the functionality of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>. It is built with the help
 of the excellent library <a class="reference external" href="https://pybind11.readthedocs.io/en/stable/#">pybind11</a>, for which we are very grateful. A more
 detailed description of the structure of this package, along with some
 associated quirks, is described on the
 <a class="reference internal" href="libsemigroups-error.html"><span class="doc">exceptions page</span></a>.</p>
-<p>The development version of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> is available on <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11">github</a>,
+<p>The development version of <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a> is available on <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11">github</a>,
 and some related projects are <a class="reference external" href="https://github.com/libsemigroups">here</a>.</p>
 </section>
 <section id="how-to-install-libsemigroups-pybind11">
-<h1>How to install <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code><a class="headerlink" href="#how-to-install-libsemigroups-pybind11" title="Link to this heading"></a></h1>
-<p>To see the different ways <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> can be installed, see the
+<h1>How to install <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a><a class="headerlink" href="#how-to-install-libsemigroups-pybind11" title="Link to this heading"></a></h1>
+<p>To see the different ways <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a> can be installed, see the
 <a class="reference internal" href="install.html"><span class="doc">installation page</span></a>.</p>
 </section>
 <section id="issues">
 <h1>Issues<a class="headerlink" href="#issues" title="Link to this heading"></a></h1>
-<p>If you find any problems with <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>, or have any
+<p>If you find any problems with <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a>, or have any
 suggestions for features that you’d like to see, please use the
 <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/issues">issue tracker</a>.</p>
 </section>
 <section id="acknowledgements">
 <h1>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading"></a></h1>
 <p>In addition to <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, there are several excellent projects that are
-utilised in the development of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>, specifically:</p>
+utilised in the development of <a class="reference internal" href="#"><span class="doc">libsemigroups_pybind11</span></a>, specifically:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/codespell-project/codespell">codespell</a>, <a class="reference external" href="https://github.com/cpplint/cpplint">cpplint</a>, <a class="reference external" href="https://pylint.readthedocs.io/en/latest/">Pylint</a> and <a class="reference external" href="https://docs.astral.sh/ruff">Ruff</a> for code quality;</p></li>
 <li><p><a class="reference external" href="https://www.graphviz.org">Graphviz</a> for graph visualisation;</p></li>

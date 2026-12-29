@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presentation helpers &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Presentation helpers &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -26,7 +26,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Presentations for standard examples" href="examples.html" />
-    <link rel="prev" title="The InversePresentation class" href="inverse-present.html" /> 
+    <link rel="prev" title="Alphabet Helpers" href="alphabet-helpers.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -67,10 +67,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../hpcombi/index.html">HPCombi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../order/index.html">Orders</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Presentations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alphabet.html">The Alphabet class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="present.html">The Presentation class</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inverse-present.html">The InversePresentation class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alphabet-helpers.html">Alphabet Helpers</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Presentation helpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples.html">Presentations for standard examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="to-alphabet.html">Converting to an Alphabet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="to-present.html">Converting to a Presentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="to-inverse-present.html">Converting to an InversePresentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="obvinf.html">Obviously infinite</a></li>
@@ -88,6 +91,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -144,14 +148,26 @@ and words are fixed.</p>
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_commutes_rules" title="libsemigroups_pybind11.presentation.add_commutes_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_commutes_rules</span></code></a>(…)</p></td>
+<td><p>Overloaded function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_commutator_rule" title="libsemigroups_pybind11.presentation.add_commutator_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_commutator_rule</span></code></a>(…)</p></td>
+<td><p>Overloaded function.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_cyclic_conjugates" title="libsemigroups_pybind11.presentation.add_cyclic_conjugates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_cyclic_conjugates</span></code></a>(…)</p></td>
 <td><p>Add all cyclic permutations of a word as relators in a presentation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_identity_rules" title="libsemigroups_pybind11.presentation.add_identity_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_identity_rules</span></code></a>(…)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_idempotent_rules" title="libsemigroups_pybind11.presentation.add_idempotent_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_idempotent_rules</span></code></a>(…)</p></td>
+<td><p>Add rules that define idempotents.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_identity_rules" title="libsemigroups_pybind11.presentation.add_identity_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_identity_rules</span></code></a>(…)</p></td>
 <td><p>Add rules for an identity element.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_inverse_rules" title="libsemigroups_pybind11.presentation.add_inverse_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_inverse_rules</span></code></a>(…)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_inverse_rules" title="libsemigroups_pybind11.presentation.add_inverse_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_inverse_rules</span></code></a>(…)</p></td>
 <td><p>Add rules for inverses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_involution_rules" title="libsemigroups_pybind11.presentation.add_involution_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_involution_rules</span></code></a>(…)</p></td>
+<td><p>Add rules that define involutions.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.add_rule" title="libsemigroups_pybind11.presentation.add_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_rule</span></code></a>(…)</p></td>
 <td><p>Check and add a rule to the presentation.</p></td>
@@ -163,7 +179,7 @@ and words are fixed.</p>
 <td><p>Add rules for a zero element.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.are_rules_sorted" title="libsemigroups_pybind11.presentation.are_rules_sorted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">are_rules_sorted</span></code></a>(…)</p></td>
-<td><p>Check the rules are sorted relative to lenlex.</p></td>
+<td><p>Overloaded function.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.balance" title="libsemigroups_pybind11.presentation.balance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">balance</span></code></a>(…)</p></td>
 <td><p>Overloaded function.</p></td>
@@ -171,98 +187,113 @@ and words are fixed.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.change_alphabet" title="libsemigroups_pybind11.presentation.change_alphabet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">change_alphabet</span></code></a>(…)</p></td>
 <td><p>Change or re-order the alphabet.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.contains_rule" title="libsemigroups_pybind11.presentation.contains_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contains_rule</span></code></a>(…)</p></td>
-<td><p>Check if a presentation contains a rule.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.first_unused_letter" title="libsemigroups_pybind11.presentation.first_unused_letter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_unused_letter</span></code></a>(…)</p></td>
-<td><p>Return the first letter not in the alphabet of a presentation.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.greedy_reduce_length" title="libsemigroups_pybind11.presentation.greedy_reduce_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">greedy_reduce_length</span></code></a>(…)</p></td>
-<td><p>Greedily reduce the length of the presentation using <a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_subword_reducing_length" title="libsemigroups_pybind11.presentation.longest_subword_reducing_length"><code class="xref any py py-func docutils literal notranslate"><span class="pre">longest_subword_reducing_length</span></code></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.greedy_reduce_length_and_number_of_gens" title="libsemigroups_pybind11.presentation.greedy_reduce_length_and_number_of_gens"><code class="xref py py-obj docutils literal notranslate"><span class="pre">greedy_reduce_length_and_number_of_gens</span></code></a>(…)</p></td>
-<td><p>Greedily reduce the length and number of generators of the presentation.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.index_rule" title="libsemigroups_pybind11.presentation.index_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">index_rule</span></code></a>(…)</p></td>
-<td><p>Returns the index of a rule or <a class="reference internal" href="../constants/index.html#libsemigroups_pybind11.UNDEFINED" title="libsemigroups_pybind11.UNDEFINED"><code class="xref any py py-data docutils literal notranslate"><span class="pre">UNDEFINED</span></code></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_normalized" title="libsemigroups_pybind11.presentation.is_normalized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_normalized</span></code></a>(…)</p></td>
-<td><p>Check if the presentation is normalized.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_rule" title="libsemigroups_pybind11.presentation.is_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_rule</span></code></a>(…)</p></td>
-<td><p>Check whether a rule belongs to a presentation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_strongly_compressible" title="libsemigroups_pybind11.presentation.is_strongly_compressible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_strongly_compressible</span></code></a>(…)</p></td>
-<td><p>Return true if the <span class="math notranslate nohighlight">\(1\)</span>-relation presentation can be strongly compressed.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.length" title="libsemigroups_pybind11.presentation.length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">length</span></code></a>(…)</p></td>
-<td><p>Return the sum of the lengths of the rules.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_rule" title="libsemigroups_pybind11.presentation.longest_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_rule</span></code></a>(…)</p></td>
-<td><p>Return the index of the left-hand side of the longest rule.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_rule_length" title="libsemigroups_pybind11.presentation.longest_rule_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_rule_length</span></code></a>(…)</p></td>
-<td><p>Return the maximum length of a rule in the presentation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_subword_reducing_length" title="libsemigroups_pybind11.presentation.longest_subword_reducing_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_subword_reducing_length</span></code></a>(…)</p></td>
-<td><p>Return the longest common subword of the rules.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.make_semigroup" title="libsemigroups_pybind11.presentation.make_semigroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_semigroup</span></code></a>(…)</p></td>
-<td><p>Convert a monoid presentation to a semigroup presentation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.normalize_alphabet" title="libsemigroups_pybind11.presentation.normalize_alphabet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalize_alphabet</span></code></a>(…)</p></td>
-<td><p>Normalize the alphabet to <span class="math notranslate nohighlight">\(\{0, \ldots, n - 1\}\)</span>.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reduce_complements" title="libsemigroups_pybind11.presentation.reduce_complements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reduce_complements</span></code></a>(…)</p></td>
-<td><p>If there are rules <span class="math notranslate nohighlight">\(u = v\)</span> and <span class="math notranslate nohighlight">\(v = w\)</span> where <span class="math notranslate nohighlight">\(|w| &lt; |v|\)</span>, then replace <span class="math notranslate nohighlight">\(u = v\)</span> by <span class="math notranslate nohighlight">\(u = w\)</span>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reduce_to_2_generators" title="libsemigroups_pybind11.presentation.reduce_to_2_generators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reduce_to_2_generators</span></code></a>(…)</p></td>
-<td><p>Reduce the number of generators in a one relation presentation to 2.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_duplicate_rules" title="libsemigroups_pybind11.presentation.remove_duplicate_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_duplicate_rules</span></code></a>(…)</p></td>
-<td><p>Remove duplicate rules.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_redundant_generators" title="libsemigroups_pybind11.presentation.remove_redundant_generators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_redundant_generators</span></code></a>(…)</p></td>
-<td><p>Remove any trivially redundant generators.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_trivial_rules" title="libsemigroups_pybind11.presentation.remove_trivial_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_trivial_rules</span></code></a>(…)</p></td>
-<td><p>Remove rules consisting of identical words.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_subword" title="libsemigroups_pybind11.presentation.replace_subword"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_subword</span></code></a>(…)</p></td>
-<td><p>Replace non-overlapping instances of a subword by another word.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_word" title="libsemigroups_pybind11.presentation.replace_word"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_word</span></code></a>(…)</p></td>
-<td><p>Replace instances of a word on either side of a rule by another word.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_word_with_new_generator" title="libsemigroups_pybind11.presentation.replace_word_with_new_generator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_word_with_new_generator</span></code></a>(…)</p></td>
-<td><p>Replace non-overlapping instances of a word with a new generator.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reverse" title="libsemigroups_pybind11.presentation.reverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reverse</span></code></a>(…)</p></td>
-<td><p>Reverse every rule.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.shortest_rule" title="libsemigroups_pybind11.presentation.shortest_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shortest_rule</span></code></a>(…)</p></td>
-<td><p>Return the index of the left-hand side of the shortest rule.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.shortest_rule_length" title="libsemigroups_pybind11.presentation.shortest_rule_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shortest_rule_length</span></code></a>(…)</p></td>
-<td><p>Return the minimum length of a rule in the presentation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_each_rule" title="libsemigroups_pybind11.presentation.sort_each_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sort_each_rule</span></code></a>(…)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.commutator" title="libsemigroups_pybind11.presentation.commutator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">commutator</span></code></a>(…)</p></td>
 <td><p>Overloaded function.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_rules" title="libsemigroups_pybind11.presentation.sort_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sort_rules</span></code></a>(…)</p></td>
-<td><p>Sort all of the rules by lenlex.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.contains_rule" title="libsemigroups_pybind11.presentation.contains_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contains_rule</span></code></a>(…)</p></td>
+<td><p>Check if a presentation contains a rule.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.strongly_compress" title="libsemigroups_pybind11.presentation.strongly_compress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strongly_compress</span></code></a>(…)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.first_unused_letter" title="libsemigroups_pybind11.presentation.first_unused_letter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_unused_letter</span></code></a>(…)</p></td>
+<td><p>Return the first letter not in the alphabet of a presentation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.greedy_reduce_length" title="libsemigroups_pybind11.presentation.greedy_reduce_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">greedy_reduce_length</span></code></a>(…)</p></td>
+<td><p>Greedily reduce the length of the presentation using <a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_subword_reducing_length" title="libsemigroups_pybind11.presentation.longest_subword_reducing_length"><code class="xref any py py-func docutils literal notranslate"><span class="pre">longest_subword_reducing_length</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.greedy_reduce_length_and_number_of_gens" title="libsemigroups_pybind11.presentation.greedy_reduce_length_and_number_of_gens"><code class="xref py py-obj docutils literal notranslate"><span class="pre">greedy_reduce_length_and_number_of_gens</span></code></a>(…)</p></td>
+<td><p>Greedily reduce the length and number of generators of the presentation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.index_rule" title="libsemigroups_pybind11.presentation.index_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">index_rule</span></code></a>(…)</p></td>
+<td><p>Returns the index of a rule or <a class="reference internal" href="../constants/index.html#libsemigroups_pybind11.UNDEFINED" title="libsemigroups_pybind11.UNDEFINED"><code class="xref any py py-data docutils literal notranslate"><span class="pre">UNDEFINED</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.inverse_alphabet" title="libsemigroups_pybind11.presentation.inverse_alphabet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inverse_alphabet</span></code></a>(…)</p></td>
+<td><p>Return an inverse semigroup generating set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.invert" title="libsemigroups_pybind11.presentation.invert"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invert</span></code></a>(…)</p></td>
+<td><p>Invert a word.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_normalized" title="libsemigroups_pybind11.presentation.is_normalized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_normalized</span></code></a>(…)</p></td>
+<td><p>Check if the presentation is normalized.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_rule" title="libsemigroups_pybind11.presentation.is_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_rule</span></code></a>(…)</p></td>
+<td><p>Check whether a rule belongs to a presentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.is_strongly_compressible" title="libsemigroups_pybind11.presentation.is_strongly_compressible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_strongly_compressible</span></code></a>(…)</p></td>
+<td><p>Return true if the <span class="math notranslate nohighlight">\(1\)</span>-relation presentation can be strongly compressed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.length" title="libsemigroups_pybind11.presentation.length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">length</span></code></a>(…)</p></td>
+<td><p>Return the sum of the lengths of the rules.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_rule" title="libsemigroups_pybind11.presentation.longest_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_rule</span></code></a>(…)</p></td>
+<td><p>Return the index of the left-hand side of the longest rule.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_rule_length" title="libsemigroups_pybind11.presentation.longest_rule_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_rule_length</span></code></a>(…)</p></td>
+<td><p>Return the maximum length of a rule in the presentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.longest_subword_reducing_length" title="libsemigroups_pybind11.presentation.longest_subword_reducing_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">longest_subword_reducing_length</span></code></a>(…)</p></td>
+<td><p>Return the longest common subword of the rules.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.make_semigroup" title="libsemigroups_pybind11.presentation.make_semigroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_semigroup</span></code></a>(…)</p></td>
+<td><p>Convert a monoid presentation to a semigroup presentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.normalize_alphabet" title="libsemigroups_pybind11.presentation.normalize_alphabet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalize_alphabet</span></code></a>(…)</p></td>
+<td><p>Normalize the alphabet to <span class="math notranslate nohighlight">\(\{0, \ldots, n - 1\}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reduce_complements" title="libsemigroups_pybind11.presentation.reduce_complements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reduce_complements</span></code></a>(…)</p></td>
+<td><p>If there are rules <span class="math notranslate nohighlight">\(u = v\)</span> and <span class="math notranslate nohighlight">\(v = w\)</span> where <span class="math notranslate nohighlight">\(|w| &lt; |v|\)</span>, then replace <span class="math notranslate nohighlight">\(u = v\)</span> by <span class="math notranslate nohighlight">\(u = w\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reduce_to_2_generators" title="libsemigroups_pybind11.presentation.reduce_to_2_generators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reduce_to_2_generators</span></code></a>(…)</p></td>
+<td><p>Reduce the number of generators in a one relation presentation to 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_duplicate_rules" title="libsemigroups_pybind11.presentation.remove_duplicate_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_duplicate_rules</span></code></a>(…)</p></td>
+<td><p>Remove duplicate rules.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_redundant_generators" title="libsemigroups_pybind11.presentation.remove_redundant_generators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_redundant_generators</span></code></a>(…)</p></td>
+<td><p>Remove any trivially redundant generators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.remove_trivial_rules" title="libsemigroups_pybind11.presentation.remove_trivial_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_trivial_rules</span></code></a>(…)</p></td>
+<td><p>Remove rules consisting of identical words.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_subword" title="libsemigroups_pybind11.presentation.replace_subword"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_subword</span></code></a>(…)</p></td>
+<td><p>Replace non-overlapping instances of a subword by another word.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_word" title="libsemigroups_pybind11.presentation.replace_word"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_word</span></code></a>(…)</p></td>
+<td><p>Replace instances of a word on either side of a rule by another word.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.replace_word_with_new_generator" title="libsemigroups_pybind11.presentation.replace_word_with_new_generator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replace_word_with_new_generator</span></code></a>(…)</p></td>
+<td><p>Replace non-overlapping instances of a word with a new generator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.reverse" title="libsemigroups_pybind11.presentation.reverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reverse</span></code></a>(…)</p></td>
+<td><p>Reverse every rule.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.shortest_rule" title="libsemigroups_pybind11.presentation.shortest_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shortest_rule</span></code></a>(…)</p></td>
+<td><p>Return the index of the left-hand side of the shortest rule.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.shortest_rule_length" title="libsemigroups_pybind11.presentation.shortest_rule_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shortest_rule_length</span></code></a>(…)</p></td>
+<td><p>Return the minimum length of a rule in the presentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_each_rule" title="libsemigroups_pybind11.presentation.sort_each_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sort_each_rule</span></code></a>(…)</p></td>
+<td><p>Overloaded function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_rules" title="libsemigroups_pybind11.presentation.sort_rules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sort_rules</span></code></a>(…)</p></td>
+<td><p>Overloaded function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.strongly_compress" title="libsemigroups_pybind11.presentation.strongly_compress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strongly_compress</span></code></a>(…)</p></td>
 <td><p>Strongly compress a one relation presentation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.throw_if_bad_inverses" title="libsemigroups_pybind11.presentation.throw_if_bad_inverses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">throw_if_bad_inverses</span></code></a>(…)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.throw_if_bad_inverses" title="libsemigroups_pybind11.presentation.throw_if_bad_inverses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">throw_if_bad_inverses</span></code></a>(…)</p></td>
 <td><p>Validate if <em>vals</em> act as semigroup inverses in <em>p</em>.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.to_ace_string" title="libsemigroups_pybind11.presentation.to_ace_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_ace_string</span></code></a>(…)</p></td>
+<td><p>Returns a string containing the content of an <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> input file.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.to_gap_string" title="libsemigroups_pybind11.presentation.to_gap_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_gap_string</span></code></a>(…)</p></td>
-<td><p>Return the code that would create <em>p</em> in <a href="#id2"><span class="problematic" id="id3">GAP_</span></a>.</p></td>
+<td><p>Return the code that would create <em>p</em> in <a class="reference external" href="https://www.gap-system.org/">GAP</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.try_detect_inverses" title="libsemigroups_pybind11.presentation.try_detect_inverses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">try_detect_inverses</span></code></a>(…)</p></td>
 <td><p>Try to detect group inverses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.validate" title="libsemigroups_pybind11.presentation.validate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate</span></code></a>(…)</p></td>
+<td><p>Overloaded function.</p></td>
 </tr>
 </tbody>
 </table>
@@ -276,7 +307,19 @@ and words are fixed.</p>
 <dd><p>Overloaded function.</p>
 <dl class="py function">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alphabet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">alphabet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">inverses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
 <dd><p>Add a commutator rule.</p>
 <p>Adds the rule <span class="math notranslate nohighlight">\(x^{-1}y^{-1}xy = id\)</span> to <em>p</em>. The letter <code class="docutils literal notranslate"><span class="pre">a</span></code> with index
 <code class="docutils literal notranslate"><span class="pre">i</span></code> in <em>inverses</em> is the inverse of the letter in <em>alphabet</em> with index
@@ -305,7 +348,18 @@ contains a letter not belonging to <em>alphabet</em>.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">inverses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
 <dd><p>Add a commutator rule.</p>
 <p>Adds the rule <span class="math notranslate nohighlight">\(x^{-1}y^{-1}xy = id\)</span> to <em>p</em>. The letter <code class="docutils literal notranslate"><span class="pre">a</span></code> with index
 <code class="docutils literal notranslate"><span class="pre">i</span></code> in <em>inverses</em> is the inverse of the letter in <code class="docutils literal notranslate"><span class="pre">p.alphabet()</span></code> with
@@ -332,7 +386,17 @@ keyword-only argument.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">add_commutator_rule</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Word</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Letter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">UNDEFINED</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
 <dd><p>Add a commutator rule.</p>
 <p>Adds the rule <span class="math notranslate nohighlight">\(x^{-1}y^{-1}xy = id\)</span> to <em>p</em>, after attempting to detect
 inverses from the rules in <em>p</em>, using <a class="reference internal" href="#libsemigroups_pybind11.presentation.try_detect_inverses" title="libsemigroups_pybind11.presentation.try_detect_inverses"><code class="xref any py py-func docutils literal notranslate"><span class="pre">try_detect_inverses</span></code></a>. If
@@ -604,7 +668,11 @@ alphabet of <em>p</em>, and where <span class="math notranslate nohighlight">\(z
 
 <dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.are_rules_sorted">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">are_rules_sorted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.are_rules_sorted" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">are_rules_sorted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.presentation.are_rules_sorted" title="Link to this definition"></a></dt>
+<dd><p>Overloaded function.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">are_rules_sorted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
 <dd><p>Check the rules are sorted relative to lenlex.</p>
 <p>Check if the rules <span class="math notranslate nohighlight">\(u_1 = v_1, \ldots, u_n = v_n\)</span> satisfy
 <span class="math notranslate nohighlight">\(u_1v_1 &lt; \cdots &lt; u_nv_n\)</span> where <span class="math notranslate nohighlight">\(&lt;\)</span> is lenlex order.</p>
@@ -619,7 +687,7 @@ alphabet of <em>p</em>, and where <span class="math notranslate nohighlight">\(z
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd.</p>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -628,6 +696,45 @@ alphabet of <em>p</em>, and where <span class="math notranslate nohighlight">\(z
 <li><p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_rules" title="libsemigroups_pybind11.presentation.sort_rules"><code class="xref any py py-func docutils literal notranslate"><span class="pre">sort_rules</span></code></a>.</p></li>
 </ul>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">are_rules_sorted</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cmp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Word</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Word</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Check whether the rules are sorted according to <em>cmp</em>.</p>
+<p>For each rule <span class="math notranslate nohighlight">\(u = v\)</span>, the word compared by <em>cmp</em> is the
+concatenation <span class="math notranslate nohighlight">\(uv\)</span>. The order of the two sides is significant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation to check.</p></li>
+<li><p><strong>cmp</strong> (collections.abc.Callable[[<a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>, <a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>], bool]) – a comparison object such as <a class="reference internal" href="../order/lex-cmp.html#libsemigroups_pybind11.LexCmp" title="libsemigroups_pybind11.LexCmp"><code class="xref any py py-class docutils literal notranslate"><span class="pre">LexCmp</span></code></a>, or a Python callable
+returning <code class="docutils literal notranslate"><span class="pre">True</span></code> if its first word precedes its second.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the rules are sorted.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd or <em>cmp</em> rejects a letter.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_rules" title="libsemigroups_pybind11.presentation.sort_rules"><code class="xref any py py-func docutils literal notranslate"><span class="pre">sort_rules</span></code></a>.</p>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -978,6 +1085,39 @@ an exception.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.invert">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">invert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><span class="pre">InversePresentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">word</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.invert" title="Link to this definition"></a></dt>
+<dd><p>Invert a word.</p>
+<p>Returns the inverse of <em>word</em> according to the inverses specified by <em>p</em>.
+More precisely, if <em>word</em> is <span class="math notranslate nohighlight">\(x_1 \cdots x_n\)</span>, then the return value
+is <span class="math notranslate nohighlight">\(x_n^{-1} \cdots x_1^{-1}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> (<a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><em>InversePresentation</em></a>) – the inverse presentation specifying the inverse of every letter.</p></li>
+<li><p><strong>word</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) – the word to invert.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The inverse of <em>word</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a> | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <em>p</em> is not valid, or if <em>word</em> contains a letter that does not belong to
+the alphabet of <em>p</em>.</p>
+</dd>
+</dl>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">InversePresentation</span><span class="p">,</span> <span class="n">presentation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">InversePresentation</span><span class="p">(</span><span class="s2">&quot;aAbB&quot;</span><span class="p">,</span> <span class="s2">&quot;AaBb&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">invert</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">&quot;abA&quot;</span><span class="p">)</span>
+<span class="go">&#39;aBA&#39;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.is_normalized">
 <span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">is_normalized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.is_normalized" title="Link to this definition"></a></dt>
 <dd><p>Check if the presentation is normalized.</p>
@@ -1184,7 +1324,7 @@ initial presentation.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;xyX&quot;</span><span class="p">,</span> <span class="s2">&quot;Yx&quot;</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">normalize_alphabet</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">alphabet</span><span class="p">(),</span> <span class="n">p</span><span class="o">.</span><span class="n">rules</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">inverses</span><span class="p">()</span>
-<span class="go">(&#39;abcd&#39;, [&#39;acb&#39;, &#39;da&#39;], &#39;badc&#39;)</span>
+<span class="go">(&#39;\x00\x01\x02\x03&#39;, [&#39;\x00\x02\x01&#39;, &#39;\x03\x00&#39;], &#39;\x01\x00\x03\x02&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1447,7 +1587,7 @@ the right-hand side, and return <a class="reference external" href="https://docs
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd.</p>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd.</p>
 </dd>
 <dt class="field-odd">Complexity<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Linear in the number of rules.</p>
@@ -1457,16 +1597,23 @@ the right-hand side, and return <a class="reference external" href="https://docs
 
 <dl class="py function">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_each_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Word</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Word</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
-<dd><p>Sort the left-hand and right-hand side of each rule relative to cmp.</p>
-<p>Sort each rule <span class="math notranslate nohighlight">\(u = v\)</span> so that the left-hand side is greater than the
-right-hand side with respect to <code class="docutils literal notranslate"><span class="pre">cmp</span></code>, and return <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref any docutils literal notranslate"><span class="pre">True</span></code></a> if any of the
-rules are changed.</p>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_each_rule</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cmp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Word</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Word</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
+<dd><p>Order the two sides of each rule according to <em>cmp</em>.</p>
+<p>Swap the sides of each rule <span class="math notranslate nohighlight">\(u = v\)</span> for which <code class="docutils literal notranslate"><span class="pre">cmp(u,</span> <span class="pre">v)</span></code> is
+<code class="docutils literal notranslate"><span class="pre">True</span></code>. The order of the rules is unchanged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation whose rules should be sorted.</p></li>
-<li><p><strong>cmp</strong> (collections.abc.Callable[[<a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>, <a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>], bool]) – the comparison function.</p></li>
+<li><p><strong>cmp</strong> (collections.abc.Callable[[<a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>, <a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>], bool]) – a comparison object such as <a class="reference internal" href="../order/lex-cmp.html#libsemigroups_pybind11.LexCmp" title="libsemigroups_pybind11.LexCmp"><code class="xref any py py-class docutils literal notranslate"><span class="pre">LexCmp</span></code></a>, or a Python callable
+returning <code class="docutils literal notranslate"><span class="pre">True</span></code> if its first word precedes its second.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1476,19 +1623,32 @@ rules are changed.</p>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd.</p>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd or <em>cmp</em> rejects a letter.</p>
 </dd>
 <dt class="field-odd">Complexity<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Linear in the number of rules.</p>
 </dd>
 </dl>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">LexCmp</span><span class="p">,</span> <span class="n">Presentation</span><span class="p">,</span> <span class="n">presentation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Presentation</span><span class="p">(</span><span class="s2">&quot;ab&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;aa&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;bb&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">sort_each_rule</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">LexCmp</span><span class="p">())</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">rules</span>
+<span class="go">[&#39;b&#39;, &#39;aa&#39;, &#39;bb&#39;, &#39;a&#39;]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.sort_rules">
-<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.sort_rules" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.presentation.sort_rules" title="Link to this definition"></a></dt>
+<dd><p>Overloaded function.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
 <dd><p>Sort all of the rules by lenlex.</p>
 <p>Sort the rules <span class="math notranslate nohighlight">\(u_1 = v_1, \ldots, u_n = v_n\)</span> so that <span class="math notranslate nohighlight">\(u_1v_1 &lt;
 \cdots &lt; u_nv_n\)</span> where <span class="math notranslate nohighlight">\(&lt;\)</span> is the lenlex order.</p>
@@ -1497,9 +1657,57 @@ rules are changed.</p>
 <dd class="field-odd"><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation to sort.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd.</p>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd.</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">sort_rules</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cmp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">collections.abc.Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Word</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Word</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<dd><p>Sort the rules in place according to <em>cmp</em>.</p>
+<p>For each rule <span class="math notranslate nohighlight">\(u = v\)</span>, <em>cmp</em> compares the concatenation <span class="math notranslate nohighlight">\(uv\)</span>
+with the corresponding words of other rules. The two sides of each rule
+stay in their original order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation to sort.</p></li>
+<li><p><strong>cmp</strong> (collections.abc.Callable[[<a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>, <a class="reference internal" href="#pseudo-word-type-helper"><span class="std std-ref">Word</span></a>], bool]) – a comparison object such as <a class="reference internal" href="../order/lex-cmp.html#libsemigroups_pybind11.LexCmp" title="libsemigroups_pybind11.LexCmp"><code class="xref any py py-class docutils literal notranslate"><span class="pre">LexCmp</span></code></a>, or a Python callable
+returning <code class="docutils literal notranslate"><span class="pre">True</span></code> if its first word precedes its second.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">len(p.rules)</span></code> is odd or <em>cmp</em> rejects a letter.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#libsemigroups_pybind11.presentation.are_rules_sorted" title="libsemigroups_pybind11.presentation.are_rules_sorted"><code class="xref any py py-func docutils literal notranslate"><span class="pre">are_rules_sorted</span></code></a> and <a class="reference internal" href="#libsemigroups_pybind11.presentation.sort_each_rule" title="libsemigroups_pybind11.presentation.sort_each_rule"><code class="xref any py py-func docutils literal notranslate"><span class="pre">sort_each_rule</span></code></a>.</p>
+</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">LexCmp</span><span class="p">,</span> <span class="n">Presentation</span><span class="p">,</span> <span class="n">presentation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Presentation</span><span class="p">(</span><span class="s2">&quot;ab&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;aa&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">are_rules_sorted</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">are_rules_sorted</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">LexCmp</span><span class="p">())</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">sort_rules</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">cmp</span><span class="o">=</span><span class="n">LexCmp</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">rules</span>
+<span class="go">[&#39;aa&#39;, &#39;b&#39;, &#39;b&#39;, &#39;a&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presentation</span><span class="o">.</span><span class="n">are_rules_sorted</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">LexCmp</span><span class="p">())</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -1561,15 +1769,15 @@ checks that <span class="math notranslate nohighlight">\(v_i = x_j\)</span>, and
 <dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.to_ace_string">
 <span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">to_ace_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.to_ace_string" title="Link to this definition"></a></dt>
-<dd><p>Returns a string containing the content of an <a href="#id4"><span class="problematic" id="id5">ACE_</span></a> input file.</p>
-<p>This function returns the string of <a href="#id6"><span class="problematic" id="id7">ACE_</span></a> <span id="id1">[<a class="reference internal" href="../../biblio.html#id28" title="George Havas and Colin Ramsay. Coset enumeration: ACE. PhD thesis, University of Queensland, 1999.">HR99</a>]</span> input that could be
+<dd><p>Returns a string containing the content of an <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> input file.</p>
+<p>This function returns the string of <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> <span id="id1">[<a class="reference internal" href="../../biblio.html#id35" title="George Havas and Colin Ramsay. Coset enumeration: ACE. PhD thesis, University of Queensland, 1999.">HR99</a>]</span> input that could be
 used to create an object with the same alphabet and rules as <em>p</em>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The <a href="#id8"><span class="problematic" id="id9">ACE_</span></a> string.</p>
+<dd class="field-even"><p>The <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> string.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
@@ -1585,11 +1793,11 @@ transformed to a string using <a class="reference internal" href="../words/word-
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><a href="#id10"><span class="problematic" id="id11">ACE_</span></a> assumes that presentations are group presentations, where the the alphabet
+<p><a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> assumes that presentations are group presentations, where the the alphabet
 consists of lowercase letters, and inverses correspond to the equivalent
-uppercase letters. Therefore, a valid <a href="#id12"><span class="problematic" id="id13">ACE_</span></a> presentation may not be a valid
+uppercase letters. Therefore, a valid <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> presentation may not be a valid
 <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybdind11</span></code> <a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Presentation</span></code></a>; for example, it is possible
-for relations in an <a href="#id14"><span class="problematic" id="id15">ACE_</span></a> presentation to contain uppercase letters that are not
+for relations in an <a class="reference external" href="https://gap-packages.github.io/ace/">ACE</a> presentation to contain uppercase letters that are not
 explicitly named as generators, as long as their lowercase counterparts are
 listed as generators.</p>
 </div>
@@ -1598,19 +1806,19 @@ listed as generators.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.to_gap_string">
 <span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">to_gap_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.presentation.to_gap_string" title="Link to this definition"></a></dt>
-<dd><p>Return the code that would create <em>p</em> in <a href="#id16"><span class="problematic" id="id17">GAP_</span></a>.</p>
-<p>This function returns the string of <a href="#id18"><span class="problematic" id="id19">GAP_</span></a> code that could be used to create an
-object with the same alphabet and rules as <em>p</em> in <a href="#id20"><span class="problematic" id="id21">GAP_</span></a>. Presentations in <a href="#id22"><span class="problematic" id="id23">GAP_</span></a>
+<dd><p>Return the code that would create <em>p</em> in <a class="reference external" href="https://www.gap-system.org/">GAP</a>.</p>
+<p>This function returns the string of <a class="reference external" href="https://www.gap-system.org/">GAP</a> code that could be used to create an
+object with the same alphabet and rules as <em>p</em> in <a class="reference external" href="https://www.gap-system.org/">GAP</a>. Presentations in <a class="reference external" href="https://www.gap-system.org/">GAP</a>
 are created by taking quotients of free semigroups or monoids.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation.</p></li>
-<li><p><strong>var_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the name of the variable to be used in <a href="#id24"><span class="problematic" id="id25">GAP_</span></a> (defaults to <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>).</p></li>
+<li><p><strong>var_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the name of the variable to be used in <a class="reference external" href="https://www.gap-system.org/">GAP</a> (defaults to <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The <a href="#id26"><span class="problematic" id="id27">GAP_</span></a> string.</p>
+<dd class="field-even"><p>The <a class="reference external" href="https://www.gap-system.org/">GAP</a> string.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
@@ -1663,6 +1871,59 @@ position <code class="docutils literal notranslate"><span class="pre">i</span></
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.presentation.validate">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.presentation.validate" title="Link to this definition"></a></dt>
+<dd><p>Overloaded function.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><span class="pre">InversePresentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<dd><p>Check if an <a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">InversePresentation</span></code></a> is valid.</p>
+<p>This function checks whether if the <a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">InversePresentation</span></code></a> object <em>p</em> is
+valid, meaning that the alphabet is valid, the inverses are valid, there are an
+even number of rules in <code class="docutils literal notranslate"><span class="pre">p.rules</span></code> , no rule contains a letter that doesn’t
+belong to the alphabet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p</strong> (<a class="reference internal" href="inverse-present.html#libsemigroups_pybind11.InversePresentation" title="libsemigroups_pybind11.presentation.InversePresentation"><em>InversePresentation</em></a>) – the presentation to validate.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – validating the alphabet of the presentation throws;</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – the inverses are invalid;</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd;</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – any rule in <code class="docutils literal notranslate"><span class="pre">p.rules</span></code> contains a letter not in <code class="docutils literal notranslate"><span class="pre">p.alphabet()</span></code> ; or</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – any rule is empty and <code class="docutils literal notranslate"><span class="pre">p.contains_empty_word()</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.);</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">presentation.</span></span><span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><span class="pre">Presentation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<dd><p>Check if a <a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Presentation</span></code></a> is valid.</p>
+<p>This function checks whether if the <a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Presentation</span></code></a> object <em>p</em> is valid,
+meaning that the alphabet is valid, there are an even number of rules in
+<code class="docutils literal notranslate"><span class="pre">p.rules</span></code>, and no rule contains a letter that doesn’t belong to the
+alphabet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p</strong> (<a class="reference internal" href="present.html#libsemigroups_pybind11.Presentation" title="libsemigroups_pybind11.presentation.Presentation"><em>Presentation</em></a>) – the presentation to validate.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – validating the alphabet of the presentation throws;</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – <code class="docutils literal notranslate"><span class="pre">p.rules.size()</span></code> is odd;</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – any rule in <code class="docutils literal notranslate"><span class="pre">p.rules</span></code> contains a letter not in <code class="docutils literal notranslate"><span class="pre">p.alphabet()</span></code> ; or</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – any rule is empty and <code class="docutils literal notranslate"><span class="pre">p.contains_empty_word()</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.);</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 
@@ -1670,7 +1931,7 @@ position <code class="docutils literal notranslate"><span class="pre">i</span></
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="inverse-present.html" class="btn btn-neutral float-left" title="The InversePresentation class" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="alphabet-helpers.html" class="btn btn-neutral float-left" title="Alphabet Helpers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="examples.html" class="btn btn-neutral float-right" title="Presentations for standard examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

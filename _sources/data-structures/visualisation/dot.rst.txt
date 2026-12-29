@@ -34,8 +34,10 @@ Contents
     Dot.name
     Dot.node
     Dot.nodes
+    Dot.rm_node
     Dot.subgraphs
     Dot.to_string
+    Dot.view
 
 Full API
 --------
@@ -43,4 +45,4 @@ Full API
 .. autoclass:: Dot
     :class-doc-from: init
     :members:
-    :exclude-members: Kind, Node, Edge
+    :exclude-members: Kind, Node, Edge, Attr

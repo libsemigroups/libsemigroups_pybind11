@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exceptions &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Exceptions &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="_static/libsemigroups_pybind11_logo.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -115,32 +116,32 @@
              
   <section id="exceptions">
 <h1>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading"></a></h1>
-<p>This page describes the custom error type used in <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>,
+<p>This page describes the custom error type used in <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>,
 namely <a class="reference internal" href="#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><code class="xref any py py-exc docutils literal notranslate"><span class="pre">LibsemigroupsError</span></code></a>, and related functions. Other built-in
 exceptions, such as <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref any docutils literal notranslate"><span class="pre">ValueError</span></code></a> and <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref any docutils literal notranslate"><span class="pre">TypeError</span></code></a>, may also be raised
 in this project. See the
 <a class="reference external" href="https://docs.python.org/3/library/exceptions.html">Python documentation</a>
 for further details.</p>
-<p>The Python module <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> was designed to mirror the C++
+<p>The Python module <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> was designed to mirror the C++
 library <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> as closely as possible, whilst navigating the
 fundamental difference between Python and C++. This is done with the help of
 <a class="reference external" href="https://pybind11.readthedocs.io/en/stable/#">pybind11</a>.</p>
 <p>For various implementational reasons (mostly related to Python’s lack of an
 analogue for C++’s templating system), the Python code exposed by <code class="docutils literal notranslate"><span class="pre">pybind11</span></code>
 is less streamlined and concise than the C++ library. To try and address this,
-the authors of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> have further wrapped the Python code
+the authors of <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> have further wrapped the Python code
 produced by <code class="docutils literal notranslate"><span class="pre">pybind11</span></code> to make the Python and C++ user experience as similar
 as possible.</p>
 <p>The Python bindings of the <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> code produced by <code class="docutils literal notranslate"><span class="pre">pybind11</span></code>
 reside in an intermediate module called <code class="docutils literal notranslate"><span class="pre">_libsemigroups_pybind11</span></code> (note the
 leading underscore), and the public-facing nicely wrapped code resides in this
-module — <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>.</p>
-<p>Should this impact the way you, the user, use <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>? For
-the most part, no. It should be possible to use <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> in
+module — <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>.</p>
+<p>Should this impact the way you, the user, use <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>? For
+the most part, no. It should be possible to use <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> in
 the ways documented on this site without the knowledge that
 <code class="docutils literal notranslate"><span class="pre">_libsemigroups_pybind11</span></code> even exists. The notable exceptions to this relate
 to type names and error messages. A lot of the code in
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> has been imported from <code class="docutils literal notranslate"><span class="pre">_libsemigroups_pybind11</span></code>,
+<a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> has been imported from <code class="docutils literal notranslate"><span class="pre">_libsemigroups_pybind11</span></code>,
 and this is visible in qualified type names. For example:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordGraph</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">WordGraph</span>
@@ -149,7 +150,7 @@ and this is visible in qualified type names. For example:</p>
 </div>
 <p>Additionally, some functions or classes in the <code class="docutils literal notranslate"><span class="pre">_libsemigroups_pybind11</span></code>
 module have additional prefixes and suffixes relative to their
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> counterpart. These usually relate to the module that
+<a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> counterpart. These usually relate to the module that
 the function or class is contained within or a type the function or class is
 defined upon. These may appear in error messages. For example:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">aho_corasick</span><span class="p">,</span> <span class="n">AhoCorasick</span>
@@ -164,7 +165,7 @@ defined upon. These may appear in error messages. For example:</p>
 <span class="x">Invoked with: &lt;AhoCorasick with 1 node&gt;, False</span>
 </pre></div>
 </div>
-<p>The authors of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> have gone to a lot of effort to try
+<p>The authors of <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> have gone to a lot of effort to try
 and make error messages clear, specific and intelligible; however, if you
 encounter any errors with unclear messages, please let us know on the
 <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/issues">issue tracker</a>.</p>
@@ -175,7 +176,7 @@ encounter any errors with unclear messages, please let us know on the
 <em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">LibsemigroupsError</span></span><a class="headerlink" href="#libsemigroups_pybind11.LibsemigroupsError" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p>This is the main type of exception raised by the custom data-structures and
-algorithms of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>. It is raised when the underlying
+algorithms of <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>. It is raised when the underlying
 C++ code from <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> raises a <code class="docutils literal notranslate"><span class="pre">LibsemigroupsException</span></code>.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">FroidurePin</span><span class="p">,</span> <span class="n">Perm</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gens</span> <span class="o">=</span> <span class="p">[</span><span class="n">Perm</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">Perm</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">Perm</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">])]</span>
@@ -206,8 +207,8 @@ but you think it should, please let us known by opening an issue on the
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">error_message_with_prefix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span></dt>
 <dd><p>Return whether <a class="reference internal" href="#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><code class="xref any py py-exc docutils literal notranslate"><span class="pre">LibsemigroupsError</span></code></a> messages have a C++ prefix.</p>
-<p>Since <a href="#id1"><span class="problematic" id="id2">|libsemigroups_pybind11|</span></a> is built on top of the C++ library
-<a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, many of the errors thrown in <a href="#id3"><span class="problematic" id="id4">|libsemigroups_pybind11|</span></a>
+<p>Since <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> is built on top of the C++ library
+<a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, many of the errors thrown in <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>
 emanate from C++. This function returns whether <a class="reference internal" href="#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><code class="xref any py py-exc docutils literal notranslate"><span class="pre">LibsemigroupsError</span></code></a>
 messages contain a prefix that indicates which C++ function raised the
 exception.</p>
@@ -226,8 +227,8 @@ C++ function that raised the exception.</p>
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">error_message_with_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
 <dd><p>Specify whether <a class="reference internal" href="#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><code class="xref any py py-exc docutils literal notranslate"><span class="pre">LibsemigroupsError</span></code></a> messages have a C++ prefix.</p>
-<p>Since <a href="#id5"><span class="problematic" id="id6">|libsemigroups_pybind11|</span></a> is built on top of the C++ library
-<a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, many of the errors thrown in <a href="#id7"><span class="problematic" id="id8">|libsemigroups_pybind11|</span></a>
+<p>Since <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> is built on top of the C++ library
+<a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, many of the errors thrown in <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a>
 emanate from C++. This function specifies whether <a class="reference internal" href="#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><code class="xref any py py-exc docutils literal notranslate"><span class="pre">LibsemigroupsError</span></code></a>
 messages should contain a prefix that indicates which C++ function raised the
 exception. By default, this information is not included.</p>

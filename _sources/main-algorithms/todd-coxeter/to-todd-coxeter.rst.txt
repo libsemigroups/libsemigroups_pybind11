@@ -11,13 +11,13 @@ Converting to a ToddCoxeter
 ===========================
 
 This page contains documentation relating to converting
-``libsemigroups_pybind11`` objects into :any:`ToddCoxeter` instances using the
+|libsemigroups_pybind11| objects into :any:`ToddCoxeter` instances using the
 :any:`to` function.
 
 .. seealso::
 
     :doc:`/data-structures/to-function` for an overview of possible conversions
-    between ``libsemigroups_pybind11`` types.
+    between |libsemigroups_pybind11| types.
 
 Various uses
 ------------
@@ -50,6 +50,10 @@ Additionally, specify one of the following for *rtype*:
       type ``str``.
     - ``(ToddCoxeter, list[int])`` for constructing a :any:`ToddCoxeter` on
       words with type ``list[int]``.
+
+The word type must be specified explicitly for this conversion. Using
+``rtype=(ToddCoxeter,)`` raises a :any:`TypeError`, since the word type cannot
+be inferred from *fpb* and *wg*.
 
 This function converts the :any:`FroidurePin` object *fpb* into a
 :any:`ToddCoxeter` object using the :any:`WordGraph` *wg* (which should be
@@ -106,6 +110,8 @@ following values for *args*:
 Additionally, specify the following for *rtype*:
 
     - ``(ToddCoxeter,)`` for constructing a :any:`ToddCoxeter`.
+
+The word type is inferred from *kb*.
 
 This function converts the :any:`KnuthBendix` object *kb* into a
 :any:`ToddCoxeter` object using the right Cayley graph of the semigroup

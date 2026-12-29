@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog - version 1 &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Changelog - version 1 &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="_static/libsemigroups_pybind11_logo.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -115,10 +116,93 @@
              
   <section id="changelog-version-1">
 <h1>Changelog - version 1<a class="headerlink" href="#changelog-version-1" title="Link to this heading"></a></h1>
+<section id="v1-5-0-released-29-12-2026">
+<h2>v1.5.0 (released 29/12/2026)<a class="headerlink" href="#v1-5-0-released-29-12-2026" title="Link to this heading"></a></h2>
+<p>This release contains many new features, improvements, and bug fixes, many of which are included in the <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> v3.7.0 release.</p>
+<p>## What’s Changed
+* cong: modify tests for upstream change by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/399">https://github.com/libsemigroups/libsemigroups_pybind11/pull/399</a>
+* Add read-only permission to workflows by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/401">https://github.com/libsemigroups/libsemigroups_pybind11/pull/401</a>
+* cong: fix tests for upstream changes by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/412">https://github.com/libsemigroups/libsemigroups_pybind11/pull/412</a>
+* Consistent constants by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/419">https://github.com/libsemigroups/libsemigroups_pybind11/pull/419</a>
+* Add commutator functions by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/431">https://github.com/libsemigroups/libsemigroups_pybind11/pull/431</a>
+* examples: add <code class="docutils literal notranslate"><span class="pre">catalan_monoid</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/437">https://github.com/libsemigroups/libsemigroups_pybind11/pull/437</a>
+* Dot updates by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/434">https://github.com/libsemigroups/libsemigroups_pybind11/pull/434</a>
+* Refactor import behaviour by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/441">https://github.com/libsemigroups/libsemigroups_pybind11/pull/441</a>
+* Doc: add missing tables of contents by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/442">https://github.com/libsemigroups/libsemigroups_pybind11/pull/442</a>
+* Add missing presentation functions by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/443">https://github.com/libsemigroups/libsemigroups_pybind11/pull/443</a>
+* Rename <code class="docutils literal notranslate"><span class="pre">parse_relations</span></code> to <code class="docutils literal notranslate"><span class="pre">parse</span></code> by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/444">https://github.com/libsemigroups/libsemigroups_pybind11/pull/444</a>
+* Add <code class="docutils literal notranslate"><span class="pre">to_ace_string</span></code> by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/446">https://github.com/libsemigroups/libsemigroups_pybind11/pull/446</a>
+* <code class="docutils literal notranslate"><span class="pre">Stephen</span></code> facade by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/445">https://github.com/libsemigroups/libsemigroups_pybind11/pull/445</a>
+* Add <code class="docutils literal notranslate"><span class="pre">ToddCoxeter</span></code> alphabet order example by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/448">https://github.com/libsemigroups/libsemigroups_pybind11/pull/448</a>
+* konieczny: add support for <code class="docutils literal notranslate"><span class="pre">MaxPlusTrunc</span></code> matrices by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/452">https://github.com/libsemigroups/libsemigroups_pybind11/pull/452</a>
+* Update <code class="docutils literal notranslate"><span class="pre">KnuthBendix</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/449">https://github.com/libsemigroups/libsemigroups_pybind11/pull/449</a>
+* <code class="docutils literal notranslate"><span class="pre">Alphabet</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/456">https://github.com/libsemigroups/libsemigroups_pybind11/pull/456</a>
+* Orders using alphabets by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/459">https://github.com/libsemigroups/libsemigroups_pybind11/pull/459</a>
+* Use <code class="docutils literal notranslate"><span class="pre">to</span></code>  instead of constructing <code class="docutils literal notranslate"><span class="pre">ToddCoxeter</span></code> from <code class="docutils literal notranslate"><span class="pre">WordGraph</span></code> by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/462">https://github.com/libsemigroups/libsemigroups_pybind11/pull/462</a>
+* Update output relating to RPO by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/463">https://github.com/libsemigroups/libsemigroups_pybind11/pull/463</a>
+* schreier-sims: avoid allocating on stack in <code class="docutils literal notranslate"><span class="pre">copy</span></code> and <code class="docutils literal notranslate"><span class="pre">__copy__</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/467">https://github.com/libsemigroups/libsemigroups_pybind11/pull/467</a>
+* To gap string by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/465">https://github.com/libsemigroups/libsemigroups_pybind11/pull/465</a>
+* Add support for <code class="docutils literal notranslate"><span class="pre">du_narendran_rusinowitch</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/466">https://github.com/libsemigroups/libsemigroups_pybind11/pull/466</a>
+* Add support for <code class="docutils literal notranslate"><span class="pre">wr_cmp</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/469">https://github.com/libsemigroups/libsemigroups_pybind11/pull/469</a>
+* Add order alphabet doc by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/471">https://github.com/libsemigroups/libsemigroups_pybind11/pull/471</a>
+* order: add <code class="docutils literal notranslate"><span class="pre">wt_lex_cmp</span></code> + <code class="docutils literal notranslate"><span class="pre">wt_lenlex_cmp</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/472">https://github.com/libsemigroups/libsemigroups_pybind11/pull/472</a>
+* word-range: shortlex -&gt; lenlex in <code class="docutils literal notranslate"><span class="pre">to_human_readable_repr</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/479">https://github.com/libsemigroups/libsemigroups_pybind11/pull/479</a>
+* order: add rev_* orders by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/473">https://github.com/libsemigroups/libsemigroups_pybind11/pull/473</a>
+* Add order objects by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/474">https://github.com/libsemigroups/libsemigroups_pybind11/pull/474</a>
+* Codex/stephen dot improvements by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/481">https://github.com/libsemigroups/libsemigroups_pybind11/pull/481</a>
+* Remove detail stuff removed upstream by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/484">https://github.com/libsemigroups/libsemigroups_pybind11/pull/484</a>
+* Update rpo and rev_rpo by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/485">https://github.com/libsemigroups/libsemigroups_pybind11/pull/485</a>
+* dev: add pre-commit hooks by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/482">https://github.com/libsemigroups/libsemigroups_pybind11/pull/482</a>
+* word-graph: remove use of v4 namespace by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/486">https://github.com/libsemigroups/libsemigroups_pybind11/pull/486</a>
+* Add missing include to <code class="docutils literal notranslate"><span class="pre">paths.cpp</span></code> by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/487">https://github.com/libsemigroups/libsemigroups_pybind11/pull/487</a>
+* Fix <code class="docutils literal notranslate"><span class="pre">InversePresentation</span></code> keyword argument forwarding by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/488">https://github.com/libsemigroups/libsemigroups_pybind11/pull/488</a>
+* Validate <code class="docutils literal notranslate"><span class="pre">Presentation</span></code> constructor keyword arguments by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/489">https://github.com/libsemigroups/libsemigroups_pybind11/pull/489</a>
+* Avoid temporary objects in copy bindings by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/490">https://github.com/libsemigroups/libsemigroups_pybind11/pull/490</a>
+* Fix <code class="docutils literal notranslate"><span class="pre">Sims</span></code> deadlocks with Python callbacks in worker threads by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/492">https://github.com/libsemigroups/libsemigroups_pybind11/pull/492</a>
+* Label merged fixes as resolved-pending-release by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/494">https://github.com/libsemigroups/libsemigroups_pybind11/pull/494</a>
+* docs: add AGENTS.md by &#64;jswent in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/497">https://github.com/libsemigroups/libsemigroups_pybind11/pull/497</a>
+* Fix inherited <code class="docutils literal notranslate"><span class="pre">Reporter</span></code> methods on <code class="docutils literal notranslate"><span class="pre">Runner</span></code> subclasses by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/501">https://github.com/libsemigroups/libsemigroups_pybind11/pull/501</a>
+* docs: link references to external software by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/491">https://github.com/libsemigroups/libsemigroups_pybind11/pull/491</a>
+* Preserve generic arguments and quote strings in conversion type names by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/498">https://github.com/libsemigroups/libsemigroups_pybind11/pull/498</a>
+* Suggest return types when conversions fail by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/496">https://github.com/libsemigroups/libsemigroups_pybind11/pull/496</a>
+* Codex/presentation rules view by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/505">https://github.com/libsemigroups/libsemigroups_pybind11/pull/505</a>
+* doc: fix some minor typos by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/510">https://github.com/libsemigroups/libsemigroups_pybind11/pull/510</a>
+* Revert docutils to 0.21.2 and stop Dependabot bumping it by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/526">https://github.com/libsemigroups/libsemigroups_pybind11/pull/526</a>
+* Fix word graph test by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/532">https://github.com/libsemigroups/libsemigroups_pybind11/pull/532</a>
+* Add Python 3.15 to the CI and project metadata by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/537">https://github.com/libsemigroups/libsemigroups_pybind11/pull/537</a>
+* Update CONTRIBUTING.rst to include a section about building from source with <code class="docutils literal notranslate"><span class="pre">uv</span></code> by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/536">https://github.com/libsemigroups/libsemigroups_pybind11/pull/536</a>
+* ci: make the libsemigroups branch configurable via reusable workflows by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/540">https://github.com/libsemigroups/libsemigroups_pybind11/pull/540</a>
+* Determine which version of libsemigroups to use by &#64;Joseph-Edwards in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/543">https://github.com/libsemigroups/libsemigroups_pybind11/pull/543</a>
+* ci: add reusable workflow by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/541">https://github.com/libsemigroups/libsemigroups_pybind11/pull/541</a>
+* presentation: fixes for upstream changes by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/545">https://github.com/libsemigroups/libsemigroups_pybind11/pull/545</a>
+* Bind <code class="docutils literal notranslate"><span class="pre">Forest</span></code> to <code class="docutils literal notranslate"><span class="pre">WordGraph</span></code> conversion by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/549">https://github.com/libsemigroups/libsemigroups_pybind11/pull/549</a>
+* Document dot <code class="docutils literal notranslate"><span class="pre">view</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/556">https://github.com/libsemigroups/libsemigroups_pybind11/pull/556</a>
+* Fix issue 555 by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/558">https://github.com/libsemigroups/libsemigroups_pybind11/pull/558</a>
+* sims: add support for <code class="docutils literal notranslate"><span class="pre">dot_poset</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/559">https://github.com/libsemigroups/libsemigroups_pybind11/pull/559</a>
+* presentation-examples: add new presentations from upstream by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/557">https://github.com/libsemigroups/libsemigroups_pybind11/pull/557</a>
+* Knuth bendix any order by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/548">https://github.com/libsemigroups/libsemigroups_pybind11/pull/548</a>
+* knuth-bendix-iterator: add support by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/547">https://github.com/libsemigroups/libsemigroups_pybind11/pull/547</a>
+* Update <code class="docutils literal notranslate"><span class="pre">sort_rules</span></code>, <code class="docutils literal notranslate"><span class="pre">sort_each_rule</span></code>, <code class="docutils literal notranslate"><span class="pre">are_rules_sorted</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/560">https://github.com/libsemigroups/libsemigroups_pybind11/pull/560</a>
+* ci: temporarily disable most of the mac os jobs by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/563">https://github.com/libsemigroups/libsemigroups_pybind11/pull/563</a>
+* Add support for <code class="docutils literal notranslate"><span class="pre">WordGraph</span></code> helpers <code class="docutils literal notranslate"><span class="pre">is_standardized</span></code>, <code class="docutils literal notranslate"><span class="pre">standardize</span></code>, and <code class="docutils literal notranslate"><span class="pre">ancestors_of</span></code>  by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/562">https://github.com/libsemigroups/libsemigroups_pybind11/pull/562</a>
+* Robust overloads by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/564">https://github.com/libsemigroups/libsemigroups_pybind11/pull/564</a>
+* reporter: further future proof mem fn by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/567">https://github.com/libsemigroups/libsemigroups_pybind11/pull/567</a>
+* Codex/reduce knuth bendix build time by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/566">https://github.com/libsemigroups/libsemigroups_pybind11/pull/566</a>
+* knuth-bendix: add missing docs for constructor by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/568">https://github.com/libsemigroups/libsemigroups_pybind11/pull/568</a>
+* Bump libsemigroups -&gt; v3.7.0 by &#64;libsemigroups-bot in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/569">https://github.com/libsemigroups/libsemigroups_pybind11/pull/569</a>
+* knuth-bendix: fix default param for init by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/571">https://github.com/libsemigroups/libsemigroups_pybind11/pull/571</a>
+* Fix inverse presentation helpers by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/570">https://github.com/libsemigroups/libsemigroups_pybind11/pull/570</a>
+* <code class="docutils literal notranslate"><span class="pre">Konieczny</span></code> fixes by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/572">https://github.com/libsemigroups/libsemigroups_pybind11/pull/572</a>
+* Return python wrapping objects instead of the underlying C++ objects in <code class="docutils literal notranslate"><span class="pre">Stephen</span></code>, <code class="docutils literal notranslate"><span class="pre">SchreierSims</span></code>, and <code class="docutils literal notranslate"><span class="pre">Matrix</span></code> by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/573">https://github.com/libsemigroups/libsemigroups_pybind11/pull/573</a>
+* Add missing alphabet features by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/574">https://github.com/libsemigroups/libsemigroups_pybind11/pull/574</a>
+* Add missing presentation features by &#64;james-d-mitchell in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/575">https://github.com/libsemigroups/libsemigroups_pybind11/pull/575</a></p>
+<p>## New Contributors
+* &#64;libsemigroups-bot made their first contribution in <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/pull/435">https://github.com/libsemigroups/libsemigroups_pybind11/pull/435</a></p>
+<p><strong>Full Changelog</strong>: <a class="reference external" href="https://github.com/libsemigroups/libsemigroups_pybind11/compare/v1.4.4...v1.5.0">https://github.com/libsemigroups/libsemigroups_pybind11/compare/v1.4.4…v1.5.0</a></p>
+</section>
 <section id="v1-4-5-released-28-11-2026">
 <h2>v1.4.5 (released 28/11/2026)<a class="headerlink" href="#v1-4-5-released-28-11-2026" title="Link to this heading"></a></h2>
-<p>This release contains a small number of improvements and bugfixes, including
-bumping the required version of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> to the latest release (v3.6.2).</p>
+<p>This release contains a small number of improvements and bugfixes, including bumping the required version of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a> to the latest release (v3.6.2).</p>
 </section>
 <section id="v1-4-4-released-08-05-2026">
 <h2>v1.4.4 (released 08/05/2026)<a class="headerlink" href="#v1-4-4-released-08-05-2026" title="Link to this heading"></a></h2>
@@ -210,13 +294,13 @@ first time!</p>
 <section id="v1-0-0-released-12-08-2025">
 <h2>v1.0.0 (released 12/08/2025)<a class="headerlink" href="#v1-0-0-released-12-08-2025" title="Link to this heading"></a></h2>
 <p>This is a major release that significantly expands the API of
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> to expose much of the functionality implemented in
+<a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> to expose much of the functionality implemented in
 version 3 of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>. The extent of the changes made in this release
 means that it is likely that any code written with earlier versions of
-<code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> will no longer work.</p>
-<p>The structure of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> is very tightly linked to the
+<a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> will no longer work.</p>
+<p>The structure of <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> is very tightly linked to the
 structure of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>. Therefore, some of the differences between
-v0.10.1 and v1.0.0 of <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> will be related to the
+v0.10.1 and v1.0.0 of <a class="reference internal" href="index.html"><span class="doc">libsemigroups_pybind11</span></a> will be related to the
 differences between v2 and v3 of <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/">libsemigroups</a>, such as changes to class names
 and interfaces. These changes can be found in the
 <a class="reference external" href="https://libsemigroups.github.io/libsemigroups/md_changelog-v3.html">libsemigroups changelog</a>.</p>

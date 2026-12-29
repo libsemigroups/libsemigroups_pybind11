@@ -11,13 +11,13 @@ Converting to a KnuthBendix
 ===========================
 
 This page contains documentation relating to converting
-``libsemigroups_pybind11`` objects into :any:`KnuthBendix` instances using the
+|libsemigroups_pybind11| objects into :any:`KnuthBendix` instances using the
 :any:`to` function.
 
 .. seealso::
 
     :doc:`/data-structures/to-function` for an overview of possible conversions
-    between ``libsemigroups_pybind11`` types.
+    between |libsemigroups_pybind11| types.
 
 Various uses
 ------------
@@ -33,8 +33,8 @@ possible:
 
 .. _todd-coxeter-to-knuth-bendix-default:
 
-Converting a :any:`ToddCoxeter` to a :any:`KnuthBendix` (default rewriter)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Converting a :any:`ToddCoxeter` to a :any:`KnuthBendix` (default rewriting system and order)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To construct a :any:`KnuthBendix` from a :any:`ToddCoxeter` using the default
 rewriter, specify all of the following values for *args*:
@@ -51,7 +51,7 @@ Additionally, specify the following for *rtype*:
 
 This function converts a :any:`ToddCoxeter` object *tc* to a :any:`KnuthBendix`
 object using :any:`ToddCoxeter.presentation`. This is equivalent to specifying
-``(KnuthBendix, 'RewriteTrie')`` as described below.
+``(KnuthBendix, 'Trie', LenLexCmp())`` as described below.
 
 This returned :any:`KnuthBendix` object represents the trivial congruence over
 the semigroup defined by *tc*.
@@ -97,12 +97,20 @@ following values for *args*:
     - **tc** (:any:`ToddCoxeter`) -- the :any:`ToddCoxeter` object being
       converted.
 
-Additionally, specify one of the following for *rtype*:
+Additionally, specify *rtype* to be a tuple with first item :any:`KnuthBendix`, second item one of
 
-    - ``(KnuthBendix, 'RewriteTrie')`` for constructing a :any:`KnuthBendix`
-      with the ``RewriteTrie`` rewriter.
-    - ``(KnuthBendix, 'RewriteFromLeft')`` for constructing a :any:`KnuthBendix`
-      with the ``RewriteFromLeft`` rewriter.
+    - ``'Trie'`` for constructing a :any:`KnuthBendix`
+      with a trie based rewriting system.
+    - ``'Set'`` for constructing a :any:`KnuthBendix`
+      with a set based rewriting system.
+
+and the third item a comparison object without an alphabet. All ten
+:ref:`KnuthBendix reduction orders <knuth-bendix-reduction-orders>` are supported.
+
+Pass an instance such as ``LenLexCmp()``, ``WtLenLexCmp([1, 3])`` or
+``WrCmp([1, 2])``. When constructing the comparison object, supply any weights
+or levels in the order of the letters of the presentation. For a one-sided
+congruence, append one more value for its internal generator.
 
 This function converts a :any:`ToddCoxeter` object *tc* to a :any:`KnuthBendix`
 object with the rewriter as specified above, using
@@ -117,6 +125,7 @@ the semigroup defined by *tc*.
     ...     congruence_kind,
     ...     to,
     ...     KnuthBendix,
+    ...     WtLenLexCmp,
     ...     Presentation,
     ...     presentation,
     ...     ToddCoxeter,
@@ -132,7 +141,7 @@ the semigroup defined by *tc*.
     >>> kb = to(
     ...     congruence_kind.twosided,               # knd
     ...     tc,                                     # tc
-    ...     rtype=(KnuthBendix, 'RewriteFromLeft')
+    ...     rtype=(KnuthBendix, 'Set', WtLenLexCmp([1, 3]))
     ... )
     >>> kb.run()
 
@@ -152,20 +161,10 @@ following values for *args*:
     - **fpb** (:any:`FroidurePin`) -- the :any:`FroidurePin` object being
       converted.
 
-Additionally, specify one of the following for *rtype*:
-
-    - ``(KnuthBendix, str, 'RewriteTrie')`` for constructing a
-      :any:`KnuthBendix` on words with type ``str`` using the ``RewriteTrie``
-      rewriter.
-    - ``(KnuthBendix, list[int], 'RewriteTrie')`` for constructing a
-      :any:`KnuthBendix` on words with type ``list[int]`` using the
-      ``RewriteTrie`` rewriter.
-    - ``(KnuthBendix, str, 'RewriteFromLeft')`` for constructing a
-      :any:`KnuthBendix` on words with type ``str`` using the
-      ``RewriteFromLeft`` rewriter.
-    - ``(KnuthBendix, list[int], 'RewriteFromLeft')`` for constructing a
-      :any:`KnuthBendix` on words with type ``list[int]`` using the
-      ``RewriteFromLeft`` rewriter.
+Specify ``rtype=(KnuthBendix, word, system, order)``, where *word* is
+``str`` or ``list[int]``, *system* is ``'Trie'`` or ``'Set'``, and *order* is any
+of the :ref:`ten reduction orders <knuth-bendix-reduction-orders>` described
+above. Weights and levels correspond to the generators of *fpb* in order.
 
 This function converts a :any:`FroidurePin` object *fpb* to a :any:`KnuthBendix`
 object with the word type and rewriter as specified above. This is done using
@@ -179,12 +178,13 @@ the semigroup defined by *fpb*.
 
     >>> from libsemigroups_pybind11 import (
     ...     Bipartition,
-    ...     congruence_kind,
     ...     FroidurePin,
-    ...     to,
     ...     KnuthBendix,
     ...     Presentation,
+    ...     WrCmp,
+    ...     congruence_kind,
     ...     presentation,
+    ...     to,
     ... )
 
     >>> b1 = Bipartition([[1, -1], [2, -2], [3, -3], [4, -4]])
@@ -195,8 +195,8 @@ the semigroup defined by *fpb*.
 
     >>> kb = to(
     ...     congruence_kind.twosided,                           # knd
-    ...     S,                                                  # tc
-    ...     rtype=(KnuthBendix, list[int], 'RewriteFromLeft')
+    ...     S,                                                  # fpb
+    ...     rtype=(KnuthBendix, list[int], 'Set', WrCmp([1, 1, 1, 1]))
     ... )
     >>> kb.run()
 

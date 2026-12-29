@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The to function &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>The to function &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -116,12 +117,12 @@
   <section id="the-to-function">
 <h1>The <code class="docutils literal notranslate"><span class="pre">to</span></code> function<a class="headerlink" href="#the-to-function" title="Link to this heading"></a></h1>
 <p>This page contains links to the documentation of the uses of the function
-<a class="reference internal" href="#libsemigroups_pybind11.to" title="libsemigroups_pybind11.to"><code class="xref any py py-func docutils literal notranslate"><span class="pre">to</span></code></a> for converting from one type of object in <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>
+<a class="reference internal" href="#libsemigroups_pybind11.to" title="libsemigroups_pybind11.to"><code class="xref any py py-func docutils literal notranslate"><span class="pre">to</span></code></a> for converting from one type of object in <a class="reference internal" href="../index.html"><span class="doc">libsemigroups_pybind11</span></a>
 to another type. These mostly only apply to the types implementing the main
-algorithms in <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code>.</p>
+algorithms in <a class="reference internal" href="../index.html"><span class="doc">libsemigroups_pybind11</span></a>.</p>
 <p>For example, to convert a <a class="reference internal" href="../main-algorithms/todd-coxeter/class/init.html#libsemigroups_pybind11.ToddCoxeter" title="libsemigroups_pybind11.ToddCoxeter"><code class="xref any py py-class docutils literal notranslate"><span class="pre">ToddCoxeter</span></code></a> object <code class="docutils literal notranslate"><span class="pre">tc</span></code> to a
 <a class="reference internal" href="../main-algorithms/froidure-pin/class.html#libsemigroups_pybind11.FroidurePin" title="libsemigroups_pybind11.FroidurePin"><code class="xref any py py-class docutils literal notranslate"><span class="pre">FroidurePin</span></code></a> object, you can simply do <code class="docutils literal notranslate"><span class="pre">to(tc,</span> <span class="pre">rtype=(FroidurePin,))</span></code>.</p>
-<p>A summary of the possible conversions available in <code class="docutils literal notranslate"><span class="pre">libsemigroups_pybind11</span></code> of
+<p>A summary of the possible conversions available in <a class="reference internal" href="../index.html"><span class="doc">libsemigroups_pybind11</span></a> of
 <code class="docutils literal notranslate"><span class="pre">to(FromType,</span> <span class="pre">rtype=(ToType,))</span></code> are given below, where the rows correspond to
 <code class="docutils literal notranslate"><span class="pre">ToType</span></code> and the columns to <code class="docutils literal notranslate"><span class="pre">FromType</span></code>:</p>
 <img alt="A table containing the possible conversions of libsemigroups_pybind11 types." class="align-center" src="../_images/to-table.svg" />
@@ -133,9 +134,14 @@ yet implemented.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.to">
 <span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.to" title="Link to this definition"></a></dt>
-<dd><p>Convert from one type of <a href="#id1"><span class="problematic" id="id2">|libsemigroups_pybind11|</span></a> object to another.</p>
-<p>This function converts the arguments specified in <em>args</em> to an object of
-type <em>rtype</em>.</p>
+<dd><p>Convert from one type of <a class="reference internal" href="../index.html"><span class="doc">libsemigroups_pybind11</span></a> object to another.</p>
+<p>The first entry of <em>rtype</em> is the target class. Subsequent entries select
+options such as the word type.</p>
+<p>To choose a <a class="reference internal" href="../main-algorithms/knuth-bendix/knuth-bendix.html#knuth-bendix-reduction-orders"><span class="std std-ref">reduction order</span></a> for
+<a class="reference internal" href="../main-algorithms/knuth-bendix/knuth-bendix.html#libsemigroups_pybind11.KnuthBendix" title="libsemigroups_pybind11.KnuthBendix"><code class="xref any py py-class docutils literal notranslate"><span class="pre">KnuthBendix</span></code></a>, use <code class="docutils literal notranslate"><span class="pre">(KnuthBendix,</span> <span class="pre">system,</span> <span class="pre">order)</span></code> with a
+<a class="reference internal" href="../main-algorithms/todd-coxeter/class/init.html#libsemigroups_pybind11.ToddCoxeter" title="libsemigroups_pybind11.ToddCoxeter"><code class="xref any py py-class docutils literal notranslate"><span class="pre">ToddCoxeter</span></code></a> or <code class="docutils literal notranslate"><span class="pre">(KnuthBendix,</span> <span class="pre">word,</span> <span class="pre">system,</span> <span class="pre">order)</span></code> with a
+<a class="reference internal" href="../main-algorithms/froidure-pin/class.html#libsemigroups_pybind11.FroidurePin" title="libsemigroups_pybind11.FroidurePin"><code class="xref any py py-class docutils literal notranslate"><span class="pre">FroidurePin</span></code></a>. Pass a comparison object such as <code class="docutils literal notranslate"><span class="pre">WtLenLexCmp([2,</span> <span class="pre">1])</span></code>
+so that the conversion uses its weights or levels to orient the rules.</p>
 <p>If a converter raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref any docutils literal notranslate"><span class="pre">TypeError</span></code></a>, the error message lists the possible
 values of <em>rtype</em> for the requested output class. Which values can be used
 depends on <em>args</em>. The original exception is retained as the cause.</p>
@@ -143,11 +149,15 @@ depends on <em>args</em>. The original exception is retained as the cause.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>args</strong> – the objects to convert.</p></li>
-<li><p><strong>rtype</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a>) – the type of object to convert to.</p></li>
+<li><p><strong>rtype</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a>) – the target class and any options for the conversion.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>an object of type <em>rtype</em>.</p>
+<dd class="field-even"><p>an instance of the first entry of <em>rtype</em>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if <em>rtype</em> or <em>args</em> do not match a supported conversion,
+or if a reduction order has an explicit alphabet.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -156,13 +166,14 @@ depends on <em>args</em>. The original exception is retained as the cause.</p>
 cases of this function:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><span class="xref std std-doc">/data-structures/presentations/to-alphabet</span>;</p></li>
+<li><p><a class="reference internal" href="presentations/to-alphabet.html"><span class="doc">Converting to an Alphabet</span></a>;</p></li>
 <li><p><a class="reference internal" href="../main-algorithms/congruence/to-cong.html"><span class="doc">Converting to a Congruence</span></a>;</p></li>
 <li><p><a class="reference internal" href="../main-algorithms/froidure-pin/to-froidure-pin.html"><span class="doc">Converting to a FroidurePin</span></a>;</p></li>
 <li><p><a class="reference internal" href="presentations/to-inverse-present.html"><span class="doc">Converting to an InversePresentation</span></a>;</p></li>
 <li><p><a class="reference internal" href="../main-algorithms/knuth-bendix/to-knuth-bendix.html"><span class="doc">Converting to a KnuthBendix</span></a>;</p></li>
-<li><p><a class="reference internal" href="presentations/to-present.html"><span class="doc">Converting to a Presentation</span></a>; and</p></li>
-<li><p><a class="reference internal" href="../main-algorithms/todd-coxeter/to-todd-coxeter.html"><span class="doc">Converting to a ToddCoxeter</span></a>.</p></li>
+<li><p><a class="reference internal" href="presentations/to-present.html"><span class="doc">Converting to a Presentation</span></a>;</p></li>
+<li><p><a class="reference internal" href="../main-algorithms/todd-coxeter/to-todd-coxeter.html"><span class="doc">Converting to a ToddCoxeter</span></a>; and</p></li>
+<li><p><a class="reference internal" href="word-graph/to-word-graph.html"><span class="doc">Converting to a WordGraph</span></a>.</p></li>
 </ul>
 </div></blockquote>
 </div>
@@ -171,6 +182,7 @@ cases of this function:</p>
 <span class="gp">... </span>    <span class="n">FroidurePin</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">KnuthBendix</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">Presentation</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">WtLenLexCmp</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">presentation</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">to</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
@@ -188,6 +200,12 @@ cases of this function:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fp</span>
 <span class="go">&lt;fully enumerated FroidurePin with 2 generators, 3 elements, Cayley graph ⌀ 2, &amp; 3 rules&gt;</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">weighted</span> <span class="o">=</span> <span class="n">to</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">congruence_kind</span><span class="o">.</span><span class="n">twosided</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">rtype</span><span class="o">=</span><span class="p">(</span><span class="n">KnuthBendix</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;Trie&quot;</span><span class="p">,</span> <span class="n">WtLenLexCmp</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">weighted</span><span class="o">.</span><span class="n">number_of_classes</span><span class="p">()</span>
+<span class="go">3</span>
 </pre></div>
 </div>
 </dd></dl>

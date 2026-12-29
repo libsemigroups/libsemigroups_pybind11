@@ -34,20 +34,27 @@ Contents
 .. autosummary::
     :signatures: short
 
+    add_commutes_rules
+    add_commutator_rule
     add_cyclic_conjugates
+    add_idempotent_rules
     add_identity_rules
     add_inverse_rules
+    add_involution_rules
     add_rule
     add_rules
     add_zero_rules
     are_rules_sorted
     balance
     change_alphabet
+    commutator
     contains_rule
     first_unused_letter
     greedy_reduce_length
     greedy_reduce_length_and_number_of_gens
     index_rule
+    inverse_alphabet
+    invert
     is_normalized
     is_rule
     is_strongly_compressible
@@ -72,8 +79,13 @@ Contents
     sort_rules
     strongly_compress
     throw_if_bad_inverses
+    to_ace_string
     to_gap_string
     try_detect_inverses
+    validate 
+
+.. TODO  "validate" is really in libsemigroups namespace and as such should be
+   on its own page probably, like "to"
 
 Full API
 --------

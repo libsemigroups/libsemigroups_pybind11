@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Dot.Node class &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>The Dot.Node class &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Word Graphs" href="../word-graph/index.html" />
-    <link rel="prev" title="The Dot.Kind class" href="dot.kind.html" /> 
+    <link rel="prev" title="The Dot.Kind enum" href="dot.kind.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -71,8 +71,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../tries/index.html">Tries</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Visualisation</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="dot.html">The Dot class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dot.attr.html">The Dot.Attr enum</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dot.edge.html">The Dot.Edge class</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dot.kind.html">The Dot.Kind class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dot.kind.html">The Dot.Kind enum</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">The Dot.Node class</a></li>
 </ul>
 </li>
@@ -84,6 +85,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
@@ -128,7 +130,16 @@
 <dd><p>This nested class represents a node in the represented graph.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="libsemigroups_pybind11.Dot.Node.add_attr">
-<span class="sig-name descname"><span class="pre">add_attr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.Dot.Node" title="libsemigroups_pybind11.Dot.Node"><span class="pre">Dot.Node</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dot.html#libsemigroups_pybind11.Dot.Attr" title="libsemigroups_pybind11.Dot.Attr"><span class="pre">Dot.Attr</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Dot.Attr.string</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#libsemigroups_pybind11.Dot.Node" title="libsemigroups_pybind11.Dot.Node"><span class="pre">Dot.Node</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.Dot.Node.add_attr" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">add_attr</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.Dot.Node" title="libsemigroups_pybind11.Dot.Node"><span class="pre">Dot.Node</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dot.attr.html#libsemigroups_pybind11.Dot.Attr" title="libsemigroups_pybind11.Dot.Attr"><span class="pre">Dot.Attr</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Dot.Attr.string</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#libsemigroups_pybind11.Dot.Node" title="libsemigroups_pybind11.Dot.Node"><span class="pre">Dot.Node</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.Dot.Node.add_attr" title="Link to this definition"></a></dt>
 <dd><p>Add an attribute to a node.</p>
 <p>This function adds a new attribute, or replaces the value of an existing
 attribute of a <a class="reference internal" href="#libsemigroups_pybind11.Dot.Node" title="libsemigroups_pybind11.Dot.Node"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Dot.Node</span></code></a>.</p>
@@ -137,7 +148,7 @@ attribute of a <a class="reference internal" href="#libsemigroups_pybind11.Dot.N
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the name of the attribute.</p></li>
 <li><p><strong>val</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – the value of the attribute.</p></li>
-<li><p><strong>kind</strong> (<a class="reference internal" href="dot.html#libsemigroups_pybind11.Dot.Attr" title="libsemigroups_pybind11.Dot.Attr"><em>Dot.Attr</em></a>) – whether to add quotes to <em>val</em> or not.</p></li>
+<li><p><strong>kind</strong> (<a class="reference internal" href="dot.attr.html#libsemigroups_pybind11.Dot.Attr" title="libsemigroups_pybind11.Dot.Attr"><em>Dot.Attr</em></a>) – whether to add quotes to <em>val</em> or not.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -169,7 +180,7 @@ attribute of a <a class="reference internal" href="#libsemigroups_pybind11.Dot.N
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="dot.kind.html" class="btn btn-neutral float-left" title="The Dot.Kind class" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dot.kind.html" class="btn btn-neutral float-left" title="The Dot.Kind enum" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../word-graph/index.html" class="btn btn-neutral float-right" title="Word Graphs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

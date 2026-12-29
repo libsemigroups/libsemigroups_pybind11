@@ -51,6 +51,7 @@ Contents
     Konieczny.number_of_regular_L_classes
     Konieczny.number_of_regular_R_classes
     Konieczny.number_of_regular_elements
+    Konieczny.regular_D_classes
     Konieczny.size
 
 Full API
@@ -64,4 +65,4 @@ Full API
         kill, last_report, report, report_every, report_prefix,
         report_why_we_stopped, reset_last_report, reset_start_time, run, run_for,
         run_until, running, running_for, running_until, start_time, started, state,
-        stopped, stopped_by_predicate, success, timed_out, DClass
+        stopped, stopped_by_predicate, success, timed_out, DClass, RegularDClass

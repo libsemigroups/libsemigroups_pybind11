@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Konieczny.DClass class &mdash; libsemigroups_pybind11 1.4.5.dev142+g98a0270ff documentation</title>
+  <title>Konieczny D-classes &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=2207fe74" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
 
   
     <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=126b1dcf"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -79,12 +79,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../action/index.html">Actions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../congruence/index.html">Congruence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../froidure-pin/index.html">Froidure-Pin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../kambites/index.html">Kambites</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../knuth-bendix/index.html">Knuth-Bendix</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Konieczny</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="konieczny.html">The Konieczny class</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">The Konieczny.DClass class</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Konieczny D-classes</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../low-index/index.html">Low-index congruences</a></li>
@@ -109,7 +110,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Konieczny</a></li>
-      <li class="breadcrumb-item active">The Konieczny.DClass class</li>
+      <li class="breadcrumb-item active">Konieczny D-classes</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../_sources/main-algorithms/konieczny/konieczny.dclass.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -119,9 +120,15 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="the-konieczny-dclass-class">
-<h1>The Konieczny.DClass class<a class="headerlink" href="#the-konieczny-dclass-class" title="Link to this heading"></a></h1>
-<p>This page contains documentation for the nested class <a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass" title="libsemigroups_pybind11.Konieczny.DClass"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Konieczny.DClass</span></code></a>.</p>
+  <section id="konieczny-d-classes">
+<h1>Konieczny D-classes<a class="headerlink" href="#konieczny-d-classes" title="Link to this heading"></a></h1>
+<p>Use <a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.D_classes" title="libsemigroups_pybind11.Konieczny.D_classes"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.D_classes</span></code></a> to iterate over all <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-classes
+or <a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.regular_D_classes" title="libsemigroups_pybind11.Konieczny.regular_D_classes"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.regular_D_classes</span></code></a> to iterate over only the regular classes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Calling <a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.init" title="libsemigroups_pybind11.Konieczny.init"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.init</span></code></a> deletes the classes that the object has found.
+Do not use those classes or their iterators after this call.</p>
+</div>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
@@ -153,6 +160,9 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass.size_H_class" title="libsemigroups_pybind11.Konieczny.DClass.size_H_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Konieczny.DClass.size_H_class</span></code></a>(…)</p></td>
 <td><p>Returns the size of the <span class="math notranslate nohighlight">\(\mathscr{H}\)</span>-classes.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.Konieczny.RegularDClass" title="libsemigroups_pybind11.Konieczny.RegularDClass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RegularDClass</span></code></a></p></td>
+<td><p>A regular <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class of a semigroup.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -163,7 +173,7 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Konieczny.</span></span><span class="sig-name descname"><span class="pre">DClass</span></span><a class="headerlink" href="#libsemigroups_pybind11.Konieczny.DClass" title="Link to this definition"></a></dt>
 <dd><p>Class representing a <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class.</p>
 <p>The class <a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass" title="libsemigroups_pybind11.Konieczny.DClass"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Konieczny.DClass</span></code></a> represents a <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class via a frame as
-computed in Konieczny’s algorithm; see <span id="id1">[<a class="reference internal" href="../../biblio.html#id47" title="Janusz Konieczny. Green's equivalences in finite semigroups of binary relations. Semigroup Forum, 48(2):235–252, 1994. doi:10.1007/bf02573672.">Kon94</a>]</span> for more
+computed in Konieczny’s algorithm; see <span id="id1">[<a class="reference internal" href="../../biblio.html#id54" title="Janusz Konieczny. Green's equivalences in finite semigroups of binary relations. Semigroup Forum, 48(2):235–252, 1994. doi:10.1007/bf02573672.">Kon94</a>]</span> for more
 details. <a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass" title="libsemigroups_pybind11.Konieczny.DClass"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Konieczny.DClass</span></code></a> objects cannot be directly constructed; instead you
 should obtain a <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class by calling
 <a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.D_class_of_element" title="libsemigroups_pybind11.Konieczny.D_class_of_element"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.D_class_of_element</span></code></a>.</p>
@@ -303,6 +313,30 @@ not already known.</p>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.Konieczny.RegularDClass">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Konieczny.</span></span><span class="sig-name descname"><span class="pre">RegularDClass</span></span><a class="headerlink" href="#libsemigroups_pybind11.Konieczny.RegularDClass" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass" title="libsemigroups_pybind11.konieczny.Konieczny.DClass"><code class="xref py py-class docutils literal notranslate"><span class="pre">DClass</span></code></a></p>
+<p>A regular <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class of a semigroup.</p>
+<p>A regular <span class="math notranslate nohighlight">\(\mathscr{D}\)</span>-class contains at least one idempotent.
+This class inherits the methods of <a class="reference internal" href="#libsemigroups_pybind11.Konieczny.DClass" title="libsemigroups_pybind11.Konieczny.DClass"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Konieczny.DClass</span></code></a>. Use
+<a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.regular_D_classes" title="libsemigroups_pybind11.Konieczny.regular_D_classes"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.regular_D_classes</span></code></a> or
+<a class="reference internal" href="konieczny.html#libsemigroups_pybind11.Konieczny.current_regular_D_classes" title="libsemigroups_pybind11.Konieczny.current_regular_D_classes"><code class="xref any py py-meth docutils literal notranslate"><span class="pre">Konieczny.current_regular_D_classes</span></code></a> to obtain instances.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Konieczny</span><span class="p">,</span> <span class="n">Transf</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">k</span> <span class="o">=</span> <span class="n">Konieczny</span><span class="p">([</span><span class="n">Transf</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">current_regular_D_classes</span><span class="p">())</span>
+<span class="go">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">regular_D_classes</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">Konieczny</span><span class="o">.</span><span class="n">RegularDClass</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="n">d</span><span class="o">.</span><span class="n">number_of_idempotents</span><span class="p">()</span>
+<span class="go">(2, 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">rep</span><span class="p">()</span> <span class="ow">in</span> <span class="n">d</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </section>

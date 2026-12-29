@@ -1,0 +1,411 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The RevRPOCmp class &mdash; libsemigroups_pybind11 1.4.5.dev194+g04547dcbc.d20261229 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=f986a190" />
+
+  
+    <link rel="shortcut icon" href="../../_static/libsemigroups_pybind11_logo.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c0d6fd22"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=35a8b989"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The WrCmp class" href="wr-cmp.html" />
+    <link rel="prev" title="The RPOCmp class" href="rpo-cmp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980B9" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            libsemigroups_pybind11
+              <img src="../../_static/libsemigroups_pybind11_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Package Info</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Authors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../biblio.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog-v1.html">Changelog - version 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog-v0.html">Changelog - version 0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../libsemigroups-error.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Structures</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../adapters/index.html">Adapters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../constants/index.html">Constants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../elements/index.html">Elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../enums/index.html">Enums</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hpcombi/index.html">HPCombi</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Orders</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="lex-cmp.html">The LexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-lex-cmp.html">The RevLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lenlex-cmp.html">The LenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-lenlex-cmp.html">The RevLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rpo-cmp.html">The RPOCmp class</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">The RevRPOCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wr-cmp.html">The WrCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wr-cmp.html">The RevWrCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wt-lenlex-cmp.html">The WtLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wt-lenlex-cmp.html">The RevWtLenLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wt-lex-cmp.html">The WtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-wt-lex-cmp.html">The RevWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="len-wt-lex-cmp.html">The LenWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rev-len-wt-lex-cmp.html">The RevLenWtLexCmp class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions for orders</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../presentations/index.html">Presentations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../suffix-trees/index.html">Suffix Trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../to-function.html">The <code class="docutils literal notranslate"><span class="pre">to</span></code> function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tries/index.html">Tries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../visualisation/index.html">Visualisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../word-graph/index.html">Word Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../words/index.html">Words</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Main Algorithms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/action/index.html">Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/congruence/index.html">Congruence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/core-classes/index.html">Core classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/du-narendran-rusinowitch/index.html">Du-Narendran-Rusinowitch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/froidure-pin/index.html">Froidure-Pin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/kambites/index.html">Kambites</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/knuth-bendix/index.html">Knuth-Bendix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/konieczny/index.html">Konieczny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/low-index/index.html">Low-index congruences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/radoszewski-rytter/index.html">Radoszewski-Rytter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/schreier-sims/index.html">Schreier-Sims</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/stephen/index.html">Stephen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../main-algorithms/todd-coxeter/index.html">Todd-Coxeter</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">libsemigroups_pybind11</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Orders</a></li>
+      <li class="breadcrumb-item active">The RevRPOCmp class</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/data-structures/order/rev-rpo-cmp.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-revrpocmp-class">
+<h1>The RevRPOCmp class<a class="headerlink" href="#the-revrpocmp-class" title="Link to this heading"></a></h1>
+<dd><p>Compare words using reversed recursive-path ordering.</p>
+<p>This is recursive-path ordering applied to words that are read from right to
+left. Use <code class="docutils literal notranslate"><span class="pre">RevRPOCmp()</span></code> to compare either <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">list[int]</span></code> words
+using the natural order of their letters. Use <code class="docutils literal notranslate"><span class="pre">RevRPOCmp(alphabet)</span></code> to
+compare words by the positions of their letters in <em>alphabet</em>. The latter form
+copies <em>alphabet</em> and only accepts words with the same type as <em>alphabet</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The constructor fixes whether this object is alphabet-aware (i.e. constructed
+from an <a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a> object). It also fixes the word type of an
+alphabet-aware object. In particular, <code class="docutils literal notranslate"><span class="pre">RevRPOCmp()</span></code> cannot be changed into
+an alphabet-aware object by calling <code class="docutils literal notranslate"><span class="pre">init(alphabet)</span></code>. Similarly,
+<code class="docutils literal notranslate"><span class="pre">RevRPOCmp(alphabet).init(new_alphabet)</span></code> requires <em>new_alphabet</em> to have
+the same word type as <em>alphabet</em>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a></p>
+</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alphabet</span><span class="p">,</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">()(</span><span class="s2">&quot;ba&quot;</span><span class="p">,</span> <span class="s2">&quot;ab&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">()([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">(</span><span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ba&quot;</span><span class="p">))(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd><section id="contents">
+<h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RevRPOCmp</span></code></a></p></td>
+<td><p>Compare words using reversed recursive-path ordering.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp.__call__" title="libsemigroups_pybind11.RevRPOCmp.__call__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RevRPOCmp.__call__</span></code></a>(…)</p></td>
+<td><p>Compare two words using reversed recursive-path ordering.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp.alphabet" title="libsemigroups_pybind11.RevRPOCmp.alphabet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RevRPOCmp.alphabet</span></code></a>(…)</p></td>
+<td><p>Return the alphabet used to compare letters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp.copy" title="libsemigroups_pybind11.RevRPOCmp.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RevRPOCmp.copy</span></code></a>(…)</p></td>
+<td><p>Copy a comparison object.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp.init" title="libsemigroups_pybind11.RevRPOCmp.init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RevRPOCmp.init</span></code></a>(…)</p></td>
+<td><p>Reinitialize the comparison object.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="full-api">
+<h2>Full API<a class="headerlink" href="#full-api" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre"></span></span><span class="sig-name descname"><span class="pre">RevRPOCmp</span></span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp" title="Link to this definition"></a></dt>
+<dd><dl class="py function">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp.RevRPOCmp.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp.RevRPOCmp.__init__" title="Link to this definition"></a></dt>
+<dd><p>Overloaded function.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">alphabet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><span class="pre">Alphabet</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<dd><p>Construct a reversed recursive-path comparison object from an alphabet.</p>
+<p>Constructs an object whose call operator compares words using reversed
+recursive-path ordering and orders letters by their positions in <em>alphabet</em>.
+The type of letters in <em>alphabet</em> also fixes the accepted word type for the
+call operator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>alphabet</strong> (<a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><em>Alphabet</em></a>) – the optional alphabet defining the order of letters.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if more than one argument is given or the argument is not an <a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a>.</p>
+</dd>
+</dl>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alphabet</span><span class="p">,</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">(</span><span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ba&quot;</span><span class="p">))(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span></dt>
+<dd><p>Construct a comparison object.</p>
+<p>Constructs an object whose call operator compares either <code class="docutils literal notranslate"><span class="pre">str</span></code> or
+<code class="docutils literal notranslate"><span class="pre">list[int]</span></code> words using the natural order of their letters.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">()(</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp.__call__" title="Link to this definition"></a></dt>
+<dd><p>Compare two words using reversed recursive-path ordering.</p>
+<p>This is recursive-path ordering applied to <em>x</em> and <em>y</em> read from right to left.
+If <em>self</em> was constructed as <code class="docutils literal notranslate"><span class="pre">RevRPOCmp()</span></code>, then <em>x</em> and <em>y</em> must
+either both be strings or both be lists of integers, and letters are compared
+using their natural order. If <em>self</em> was constructed using an <a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a>,
+then <em>x</em> and <em>y</em> must have the same type of words as <em>alphabet</em>, and letters are
+compared by their positions in the alphabet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) – the first word.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) – the second word.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether <em>x</em> is less than <em>y</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if <em>x</em> and <em>y</em> are not both strings or both lists of integers, or if their
+type does not match the alphabet used to construct <em>self</em>.</p></li>
+<li><p><a class="reference internal" href="../../libsemigroups-error.html#libsemigroups_pybind11.LibsemigroupsError" title="libsemigroups_pybind11.LibsemigroupsError"><strong>LibsemigroupsError</strong></a> – if <em>self</em> is alphabet-aware and either word contains a letter that does not
+belong to its alphabet.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">()(</span><span class="s2">&quot;ba&quot;</span><span class="p">,</span> <span class="s2">&quot;ab&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">()([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp.alphabet">
+<span class="sig-name descname"><span class="pre">alphabet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><span class="pre">Alphabet</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp.alphabet" title="Link to this definition"></a></dt>
+<dd><p>Return the alphabet used to compare letters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The stored alphabet.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet">Alphabet</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> – if <em>self</em> was constructed without an alphabet.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method only works if <em>self</em> was constructed as
+<code class="docutils literal notranslate"><span class="pre">RevRPOCmp(alphabet)</span></code>. An object constructed as <code class="docutils literal notranslate"><span class="pre">RevRPOCmp()</span></code> does not
+have a stored alphabet.</p>
+</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alphabet</span><span class="p">,</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alphabet</span> <span class="o">=</span> <span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ba&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">(</span><span class="n">alphabet</span><span class="p">)</span><span class="o">.</span><span class="n">alphabet</span><span class="p">()</span> <span class="o">==</span> <span class="n">alphabet</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp.copy" title="Link to this definition"></a></dt>
+<dd><p>Copy a comparison object.</p>
+<p>The copy has the same word type as <em>self</em>; and for an alphabet-aware
+object, the stored alphabet is also copied, so subsequently reinitializing one
+comparison object does not affect the other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A copy of <em>self</em>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp">RevRPOCmp</a></p>
+</dd>
+</dl>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alphabet</span><span class="p">,</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">RevRPOCmp</span><span class="p">(</span><span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ba&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libsemigroups_pybind11.RevRPOCmp.init">
+<span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">alphabet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><span class="pre">Alphabet</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp"><span class="pre">RevRPOCmp</span></a></span></span><a class="headerlink" href="#libsemigroups_pybind11.RevRPOCmp.init" title="Link to this definition"></a></dt>
+<dd><p>Reinitialize the comparison object.</p>
+<p>If <em>self</em> was constructed using an <a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Alphabet</span></code></a>, then
+<code class="docutils literal notranslate"><span class="pre">init(new_alphabet)</span></code> puts <em>self</em> back into the same state it would have been
+had it been newly constructed from <em>alphabet</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>alphabet</strong> (<a class="reference internal" href="../presentations/alphabet.html#libsemigroups_pybind11.Alphabet" title="libsemigroups_pybind11.Alphabet"><em>Alphabet</em></a>) – the replacement alphabet.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The first argument <em>self</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#libsemigroups_pybind11.RevRPOCmp" title="libsemigroups_pybind11.RevRPOCmp">RevRPOCmp</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – if the type of the words in the new alphabet is not the same as the existing
+alphabet.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> – if <em>self</em> was constructed without an alphabet.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method only works if <em>self</em> was constructed as
+<code class="docutils literal notranslate"><span class="pre">RevRPOCmp(alphabet)</span></code>. An object constructed as <code class="docutils literal notranslate"><span class="pre">RevRPOCmp()</span></code> does not
+have a stored alphabet.</p>
+</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">libsemigroups_pybind11</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alphabet</span><span class="p">,</span> <span class="n">RevRPOCmp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compare</span> <span class="o">=</span> <span class="n">RevRPOCmp</span><span class="p">(</span><span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ab&quot;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compare</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">Alphabet</span><span class="p">(</span><span class="s2">&quot;ba&quot;</span><span class="p">))</span> <span class="ow">is</span> <span class="n">compare</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">compare</span><span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rpo-cmp.html" class="btn btn-neutral float-left" title="The RPOCmp class" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wr-cmp.html" class="btn btn-neutral float-right" title="The WrCmp class" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021-2026, Reinis Cirpons, Joseph Edwards, James Mitchell, Maria Tsalakou, Murray Whyte.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
