@@ -738,9 +738,13 @@ the maximum value that its letter type supports.
 :returns: Whether or not ``alphabet`` can be normalized.
 :rtype: bool
 
+.. note::
+  The value returned by this function is system dependent, and may not match
+  the values in the example below.
+
 .. seealso::  :any:`is_normalized`.
 
-.. doctest:: python
+.. code-block:: pycon
 
     >>> from libsemigroups_pybind11 import Alphabet, alphabet
     >>> alphabet.can_be_normalized(Alphabet("\0\1\2"))
