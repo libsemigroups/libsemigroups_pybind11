@@ -5,7 +5,7 @@
 import re
 from inspect import getdoc
 
-from sphinx.addnodes import desc, desc_content, index
+from sphinx.addnodes import desc, desc_content, index, pending_xref
 from sphinx.ext.autodoc.directive import AutodocDirective
 from sphinx.util import logging
 from sphinx.util.display import progress_message
@@ -424,6 +424,17 @@ def document_class(app, what, name, obj, options, lines):
         return
 
 
+def resolve_bmat8_references(app, doctree):
+    """Disambiguate BMat8 from hpcombi.BMat8 in the constructor and helpers."""
+    for ref in doctree.findall(pending_xref):
+        if ref.get("reftarget") == "BMat8" and ref.get("py:module") in {
+            "libsemigroups_pybind11.BMat8",
+            "libsemigroups_pybind11.bmat8",
+        }:
+            # Qualify only the target so the displayed name stays short.
+            ref["reftarget"] = "libsemigroups_pybind11.BMat8"
+
+
 commands = {
     r":param \w+:": 1,
     r":type \w+:": 1,
@@ -491,5 +502,6 @@ def setup(app):
     app.connect("autodoc-process-docstring", fix_overloads)
     app.connect("autodoc-process-signature", change_sig)
     app.connect("autodoc-process-docstring", remove_doc_annotations)
+    app.connect("doctree-read", resolve_bmat8_references)
     app.connect("env-updated", print_command_order_info)
     app.connect("env-check-consistency", check_string_replacements)
