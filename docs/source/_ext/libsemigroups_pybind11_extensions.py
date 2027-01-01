@@ -447,7 +447,7 @@ commands = {
     r"\.\. seealso": 8,
     r"\.\. doctest": 9,
 }
-commands_wrong_order = False
+COMMANDS_WRONG_ORDER = False  # pylint: disable=invalid-name
 CORRECT_ORDER = """1. :param: or :type:
 2. :returns:
 3. :rtype:
@@ -463,7 +463,7 @@ CORRECT_ORDER = """1. :param: or :type:
 def check_order(app, what, name, obj, options, lines):
     """Check that the sections of the doc are in the correct order."""
     # pylint: disable=global-statement
-    global commands_wrong_order
+    global COMMANDS_WRONG_ORDER
     highest_level = 0
     for i, line in enumerate(lines):
         if re.search(r"^\s*\d+\. ", line):
@@ -480,14 +480,14 @@ def check_order(app, what, name, obj, options, lines):
             logger.warning(
                 f"{baddness[0]} is not in the correct place in docstring line {i + 1} of {name}."
             )
-            commands_wrong_order = True
+            COMMANDS_WRONG_ORDER = True
 
 
 def print_command_order_info(app, env):
     """If the sections of the doc are in the wrong order, print the correct
     order
     """
-    if commands_wrong_order:
+    if COMMANDS_WRONG_ORDER:
         logger.warning(f"The correct ordering is:\n{CORRECT_ORDER}")
 
 
